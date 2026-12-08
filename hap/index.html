@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Decode Hap</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Decode Hap using the &lt;video&gt; tag</h1>
+    <p>Hap is Vidvox's family of codecs for real-time playback in VJ and media-server software: every frame is a GPU texture (DXT1, DXT5, scaled YCoCg, RGTC1), usually compressed again with Snappy, stored in a QuickTime file. <a href="https://github.com/Bevara/libhap">libhap_1</a>, built on the <a href="https://github.com/Vidvox/hap">Vidvox Hap library</a>, Snappy and bcdec, turns each frame into RGB. The chain has five filters: <a href="https://github.com/Bevara/isobmff">isobmff_1</a> reads the <code>.mov</code> and hands over the Hap frames, libhap_1 decodes them, <a href="https://github.com/Bevara/rgbyuv">rgbyuv_1</a> converts RGB to 4:2:0, and <a href="https://github.com/Bevara/libx264">libx264_1</a> with isobmff_1 produce the MP4 the &lt;video&gt; element plays. Alpha is not shown.</p>
+    <table>
+        <tbody>
+        <tr>
+            <td>Hap<br><small><code>Hap1</code>, DXT1, no second-stage compressor &mdash; 1.4 Mo</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_hap.mov" using="mm_solver_1.0.8" with="isobmff_1;libhap_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls></video></td>
+        </tr>
+        <tr>
+            <td>Hap Alpha<br><small><code>Hap5</code>, DXT5, Snappy in 4 chunks &mdash; 429 Ko</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_hap_alpha.mov" using="mm_solver_1.0.8" with="isobmff_1;libhap_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls></video></td>
+        </tr>
+        <tr>
+            <td>Hap Q<br><small><code>HapY</code>, scaled YCoCg DXT5, Snappy &mdash; 379 Ko</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_hapq.mov" using="mm_solver_1.0.8" with="isobmff_1;libhap_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls></video></td>
+        </tr>
+        <tr>
+            <td>Hap Q Alpha<br><small><code>HapM</code>, scaled YCoCg DXT5 + RGTC1 alpha &mdash; 465 Ko</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_hapq_alpha.mov" using="mm_solver_1.0.8" with="isobmff_1;libhap_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls></video></td>
+        </tr>
+        <tr>
+            <td>Hap Alpha-only<br><small><code>HapA</code>, RGTC1, shown as grey &mdash; 86 Ko</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_hap_a.mov" using="mm_solver_1.0.8" with="isobmff_1;libhap_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls></video></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>Code snippet</h2>
+    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard_hapq.mov" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.8</a>"
+        with="<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/libhap">libhap_1</a>;<a href="https://github.com/Bevara/rgbyuv">rgbyuv_1</a>;<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>" use-worker controls&gt; &lt;/video&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>All five files hold the same 50 frames of 320x180 at 25 fps, a test pattern with an alpha ramp. Hap, Hap Alpha and Hap Q are written by ffmpeg's Hap encoder; Hap Q Alpha and Hap Alpha-only, which ffmpeg does not write, by the Vidvox library's own encoder. The decoded frames match ffmpeg's Hap decoder to within 2 (Hap Alpha-only identically); the small differences are ffmpeg truncating the texture interpolation that the formats round.</p>
+    <table style="width: 300px">
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>5, 86 Ko to 1.4 Mo</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_1.0.8</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-video_1.js"></script>
+</body>
+</html>
