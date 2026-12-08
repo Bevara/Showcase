@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play xHE-AAC (USAC) audio</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            color: #0b3d91;
+        }
+
+        code {
+            background: #eee;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+        }
+
+        table {
+            width: 300px;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .total-row {
+            border-top: 2px solid black;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play xHE-AAC (MPEG-D USAC) audio using the &lt;audio&gt; tag</h1>
+    <p>xHE-AAC is the newest member of the AAC family, built to hold up at low bitrates for speech and music alike. It is used by Digital Radio Mondiale and by streaming services such as Netflix, and Android decodes it since version 9; most browsers do not play it. Here <a href="https://github.com/Bevara/isobmff">isobmff_1</a> demuxes the M4A and hands the USAC packets to <a href="https://github.com/Bevara/libfdkaac">libfdkaac_1</a>, which decodes them with the <a href="https://github.com/mstorsjo/fdk-aac">Fraunhofer FDK AAC</a> library. Both files were checked against Apple's decoder: same length, no offset, no sample off by more than 1.</p>
+    <table style="width: auto">
+        <tbody>
+        <tr>
+            <td>Core coder<br><small>51 kbit/s, 44.1 kHz stereo, 10 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard_xhe.m4a" using="mm_solver_1.0.8" with="isobmff_1;libfdkaac_1" use-worker controls></audio></td>
+        </tr>
+        <tr>
+            <td>With eSBR<br><small>39 kbit/s, 44.1 kHz stereo, 10 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard_xhe_esbr.m4a" using="mm_solver_1.0.8" with="isobmff_1;libfdkaac_1" use-worker controls></audio></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>Code snippet</h2>
+    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard_xhe.m4a" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.8</a>"
+        with="<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/libfdkaac">libfdkaac_1</a>" use-worker controls&gt; &lt;/audio&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>Both files are encoded from the same 10 s recording with <a href="https://gitlab.com/ecodis/exhale">exhale</a> 1.2.2, an open-source xHE-AAC encoder: preset 1 for the core coder alone, preset b for enhanced SBR. Loudness normalisation and dynamic range control are switched off in the decoder, so what plays is the coded signal.</p>
+    <p>xHE-AAC is covered by patents licensed through the Via LA AAC pool, and the FDK licence grants no patent rights: a patent licence may be required to use this decoder.</p>
+    <table style="width: 300px">
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>2, 62 Ko and 47 Ko</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_1.0.8</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-audio_1.js"></script>
+</body>
+
+</html>
