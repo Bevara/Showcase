@@ -169,6 +169,16 @@ async function checkCopies(demos) {
         if (t.src && !/^(https?:|blob:|data:)/.test(t.src) && !t.src.startsWith('..') && !(await present(d.name, t.src))) missing.push(t.src);
         continue;
       }
+      /* A script-directory that is a URL - the art-player demo points it at
+       * the registry, its tag predating registry="..." - must serve them all. */
+      if (t.scriptDirectory && /^https?:/i.test(t.scriptDirectory)) {
+        for (const f of need) {
+          const url = t.scriptDirectory.replace(/\/*$/, '/') + f;
+          if (!seen.has(url)) seen.set(url, fetch(url, { method: 'HEAD' }).then(r => r.ok, () => false));
+          if (!(await seen.get(url))) missing.push(f);
+        }
+        continue;
+      }
       // a page that sets script-directory resolves elsewhere on purpose
       if (t.scriptDirectory) continue;
       // A source inside the demo's own folder is committed and must be there.
@@ -300,10 +310,11 @@ function manyColours(png) {
 
 /* ---------- pass 2: decode, in the page ---------- */
 
-/* Runs inside the demo page. Resolves to one entry per universal-* element. */
+/* Runs inside the demo page. Resolves to one entry per universal-* element,
+ * art-player_1 included: it is a universal canvas inside an ArtPlayer. */
 const IN_PAGE = `async (timeout) => {
   const els = [...document.querySelectorAll('[is]')]
-    .filter(e => (e.getAttribute('is') || '').startsWith('universal'));
+    .filter(e => /^(universal|art-player)/.test(e.getAttribute('is') || ''));
   const out = [];
   for (const el of els) {
     const label = el.tagName.toLowerCase() + ' ' + (el.getAttribute('src') || el.getAttribute('data-src') || el.getAttribute('data-url') || '?').split('/').pop();

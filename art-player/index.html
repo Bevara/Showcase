@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play DivX in ArtPlayer (Canvas)</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            color: #0b3d91;
+        }
+
+        code {
+            background: #eee;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+        }
+
+        table {
+            width: 300px;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play a DivX movie in ArtPlayer</h1>
+
+    <p>The <a href="https://download.blender.org/durian/trailer/">Sintel trailer</a> in its DivX release: MPEG-4 Part 2
+        video and MP3 sound in an AVI file, which no browser plays. The <code>art-player_1</code> tag decodes it with
+        the Bevara pipeline into a &lt;canvas&gt;, as the <a href="../xvid-canvas/">universal canvas</a> does, and wraps
+        that canvas in an <a href="https://artplayer.org/">ArtPlayer</a>: play and pause, volume, fullscreen, and a
+        progress bar to seek through the movie.</p>
+
+    <canvas is="art-player_1" script-directory="https://registry.bevara.ddns.net/accessors/" src="https://bevara.github.io/Showcase/test_sequences/Sintel_Trailer.480p.DivX_Home_Theater.divx" using="mm_solver_1.0.7" with="avidmx_1;libxvid_1;libmad_1" style="width: 720px; max-width: 100%; aspect-ratio: 720 / 372"></canvas>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;canvas is="<a href="https://github.com/Bevara/ArtPlayer">art-player_1</a>" script-directory="https://registry.bevara.ddns.net/accessors/"
+     src="Sintel_Trailer.480p.DivX_Home_Theater.divx" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.7</a>"
+     with="<a href="https://github.com/Bevara/avidmx">avidmx_1</a>;<a href="https://github.com/Bevara/libxvid">libxvid_1</a>;<a href="https://github.com/Bevara/libmad">libmad_1</a>"&gt; &lt;/canvas&gt;
+&lt;script src="https://registry.bevara.ddns.net/accessors/art-player_1.js"&gt;&lt;/script&gt;
+</code></pre>
+
+    <p><code>art-player_1.js</code> carries everything: the universal canvas, ArtPlayer and the bridge between them.
+        The element reads its source from <code>src</code>, and takes ArtPlayer options as JSON in
+        <code>options='{"theme": "#e1001a"}'</code>. It loads the solver and the accessors from its
+        <code>script-directory</code>, here the registry.</p>
+
+    <p>Seeking lands on the closest key frame before the chosen time, then plays on from there.</p>
+
+    <h2> Specifications : </h2>
+
+    <p>The specifications of the test sequence are : </p>
+    <table>
+        <colgroup>
+            <col>
+            <col>
+        </colgroup>
+        <tbody>
+            <tr>
+                <td>Format</td>
+                <td>AVI (DivX 5)</td>
+            </tr>
+            <tr>
+                <td>Video</td>
+                <td>MPEG-4 Part 2, 720×372</td>
+            </tr>
+            <tr>
+                <td>Audio</td>
+                <td>MP3, 48 kHz stereo</td>
+            </tr>
+            <tr>
+                <td>Duration</td>
+                <td>52 s</td>
+            </tr>
+            <tr>
+                <td>FileSize</td>
+                <td>10 Mo</td>
+            </tr>
+            <tr>
+                <td>Tag</td>
+                <td>art-player_1</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_1.0.7</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script src="https://registry.bevara.ddns.net/accessors/art-player_1.js"></script>
+</body>
+
+</html>
