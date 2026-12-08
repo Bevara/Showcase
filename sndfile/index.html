@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play libsndfile formats</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play libsndfile formats using the &lt;audio&gt; tag</h1>
+    <p>Ten containers that no other accessor reads, opened by one: <a href="https://github.com/libsndfile/libsndfile">libsndfile</a>, decoded in memory to 16-bit PCM by <a href="https://github.com/Bevara/libsndfile">libsndfile_1</a>. The CAF file with Apple Lossless is decoded by libsndfile too. Every file below was checked against an independent decoder (ffmpeg, or a stand-alone reader for PAF and XI): not one sample differs.</p>
+    <table>
+        <tbody>
+        <tr>
+            <td>Creative Voice (VOC)<br><small>8-bit unsigned PCM, 22.2 kHz mono, 10 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.voc" using="mm_solver_minimal_1.0.1" with="libsndfile_1" controls></audio></td>
+        </tr>
+        <tr>
+            <td>Amiga 8SVX<br><small>8-bit signed PCM, 22.05 kHz mono, 10 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.8svx" using="mm_solver_minimal_1.0.1" with="libsndfile_1" controls></audio></td>
+        </tr>
+        <tr>
+            <td>Sony Wave64 (W64)<br><small>16-bit PCM, 44.1 kHz stereo, 5 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.w64" using="mm_solver_minimal_1.0.1" with="libsndfile_1" controls></audio></td>
+        </tr>
+        <tr>
+            <td>RF64<br><small>16-bit PCM, 44.1 kHz stereo, 5 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.rf64" using="mm_solver_minimal_1.0.1" with="libsndfile_1" controls></audio></td>
+        </tr>
+        <tr>
+            <td>NIST SPHERE<br><small>16-bit PCM, 16 kHz mono, 10 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.sph" using="mm_solver_minimal_1.0.1" with="libsndfile_1" controls></audio></td>
+        </tr>
+        <tr>
+            <td>Berkeley/IRCAM/CARL<br><small>16-bit PCM, 44.1 kHz stereo, 5 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.ircam" using="mm_solver_minimal_1.0.1" with="libsndfile_1" controls></audio></td>
+        </tr>
+        <tr>
+            <td>Audio Visual Research (AVR)<br><small>16-bit PCM, 22.05 kHz mono, 10 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.avr" using="mm_solver_minimal_1.0.1" with="libsndfile_1" controls></audio></td>
+        </tr>
+        <tr>
+            <td>Ensoniq PARIS (PAF)<br><small>16-bit PCM, 44.1 kHz stereo, 5 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.paf" using="mm_solver_minimal_1.0.1" with="libsndfile_1" controls></audio></td>
+        </tr>
+        <tr>
+            <td>FastTracker 2 instrument (XI)<br><small>16-bit delta PCM, 44.1 kHz mono, 5 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.xi" using="mm_solver_minimal_1.0.1" with="libsndfile_1" controls></audio></td>
+        </tr>
+        <tr>
+            <td>Core Audio Format (CAF)<br><small>16-bit big-endian PCM, 44.1 kHz stereo, 5 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.caf" using="mm_solver_minimal_1.0.1" with="libsndfile_1" controls></audio></td>
+        </tr>
+        <tr>
+            <td>CAF with Apple Lossless<br><small>ALAC 16-bit, 44.1 kHz stereo, 5 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard_alac.caf" using="mm_solver_minimal_1.0.1" with="libsndfile_1" controls></audio></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>Code snippet</h2>
+    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.voc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
+        with="<a href="https://github.com/Bevara/libsndfile">libsndfile_1</a>" controls&gt; &lt;/audio&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>The test sequences are cut from the same 10 s recording. Ten of them are written by tools independent of libsndfile (ffmpeg, SoX, Apple's afconvert, a stand-alone XI writer); PAF, which nothing else writes, comes from libsndfile itself.</p>
+    <table style="width: 300px">
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>11, from 215 Ko to 863 Ko</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_minimal_1.0.1</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-audio_1.js"></script>
+</body>
+
+</html>
