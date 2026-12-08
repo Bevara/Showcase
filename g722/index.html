@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play G.722</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play G.722 using the &lt;audio&gt; tag</h1>
+    <p>ITU-T G.722, the 16 kHz wideband ADPCM codec of HD voice, VoIP desk phones and DECT, decoded in memory to 16-bit PCM by <a href="https://github.com/Bevara/libg722">libg722_1</a>, built on <a href="https://github.com/sippy/libg722">libg722</a>. A <code>.g722</code> file carries no header; the accessor reads it as 64 kbit/s, one code word per octet, as RTP and ffmpeg write it. Both files below decode identically, sample for sample, to the ITU-T reference decoder (G.191 Software Tool Library).</p>
+    <table>
+        <tbody>
+        <tr>
+            <td>G.722, ffmpeg default encoder<br><small>64 kbit/s, 16 kHz mono, 10 s &mdash; identical to the ITU-T reference encoder</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.g722" using="mm_solver_minimal_1.0.1" with="libg722_1" controls></audio></td>
+        </tr>
+        <tr>
+            <td>G.722, ffmpeg trellis encoder<br><small>64 kbit/s, 16 kHz mono, 10 s &mdash; <code>-trellis 8</code>, a different bitstream</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard_trellis.g722" using="mm_solver_minimal_1.0.1" with="libg722_1" controls></audio></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>Code snippet</h2>
+    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.g722" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
+        with="<a href="https://github.com/Bevara/libg722">libg722_1</a>" controls&gt; &lt;/audio&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>The test sequences are the same 10 s recording, down-mixed to mono at 16 kHz and encoded by ffmpeg twice: with its default encoder, whose output matches the ITU-T reference encoder byte for byte, and with a trellis search, which picks different code words for the same audio.</p>
+    <table style="width: 300px">
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>2, 78 Ko each</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_minimal_1.0.1</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-audio_1.js"></script>
+</body>
+
+</html>
