@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play video game audio with vgmstream</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play video game audio using the &lt;audio&gt; tag</h1>
+    <p>Hundreds of console and PC game audio formats, opened by one accessor: <a href="https://github.com/vgmstream/vgmstream">vgmstream</a>, decoded in memory to 16-bit PCM by <a href="https://github.com/Bevara/libvgmstream">libvgmstream_1</a>. Loops are ignored: each file plays once. Seven of those formats below; every one was checked against a second implementation (ffmpeg, or each format's reference arithmetic): not one sample differs.</p>
+    <table>
+        <tbody>
+        <tr>
+            <td>CRI ADX<br><small>4-bit ADPCM (type 3, v4), 44.1 kHz stereo, 5 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.adx" using="mm_solver_minimal_1.0.1" with="libvgmstream_1" controls></audio></td>
+        </tr>
+        <tr>
+            <td>Nintendo AST<br><small>16-bit big-endian PCM, 44.1 kHz stereo, 5 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.ast" using="mm_solver_minimal_1.0.1" with="libvgmstream_1" controls></audio></td>
+        </tr>
+        <tr>
+            <td>Nintendo BRSTM<br><small>DSP 4-bit ADPCM, 44.1 kHz stereo, 5 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.brstm" using="mm_solver_minimal_1.0.1" with="libvgmstream_1" controls></audio></td>
+        </tr>
+        <tr>
+            <td>Sony VAG<br><small>PS-ADPCM, 22.05 kHz mono, 5 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.vag" using="mm_solver_minimal_1.0.1" with="libvgmstream_1" controls></audio></td>
+        </tr>
+        <tr>
+            <td>Ubisoft APM<br><small>IMA ADPCM, 44.1 kHz stereo, 5 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.apm" using="mm_solver_minimal_1.0.1" with="libvgmstream_1" controls></audio></td>
+        </tr>
+        <tr>
+            <td>Argonaut ASF<br><small>Argonaut 4-bit ADPCM, 44.1 kHz stereo, 5 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.asf" using="mm_solver_minimal_1.0.1" with="libvgmstream_1" controls></audio></td>
+        </tr>
+        <tr>
+            <td>High Voltage ALP (TUN)<br><small>IMA ADPCM, 22.05 kHz mono, 5 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.tun" using="mm_solver_minimal_1.0.1" with="libvgmstream_1" controls></audio></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>Code snippet</h2>
+    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.brstm" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
+        with="<a href="https://github.com/Bevara/libvgmstream">libvgmstream_1</a>" controls&gt; &lt;/audio&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>The test sequences are cut from the same recording. AST, APM, ASF and TUN are written by ffmpeg; ADX, VAG and BRSTM, which no common tool writes the way their native decoders read them, by a small stand-alone encoder (test_signals/tools/write_vgm.py). vgmstream itself writes nothing.</p>
+    <table style="width: 300px">
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>7, from 54 Ko to 863 Ko</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_minimal_1.0.1</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-audio_1.js"></script>
+</body>
+
+</html>
