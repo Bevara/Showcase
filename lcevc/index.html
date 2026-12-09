@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Decode LCEVC</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Decode LCEVC using the &lt;video&gt; tag</h1>
+    <p>LCEVC (MPEG-5 Part 2, Low Complexity Enhancement Video Coding) is not a codec of its own but an enhancement layer: residuals carried inside an H.264 or HEVC stream that rebuild, from the decoded base picture, a picture twice as large or sharper. A player that ignores them still shows the base. <a href="https://github.com/Bevara/liblcevc">liblcevc_1</a> is V-Nova's <a href="https://github.com/v-novaltd/LCEVCdec">LCEVCdec</a> built for WebAssembly, with an H.264/HEVC-only subset of FFmpeg as its base decoder; it outputs the enhanced pictures in 8-bit 4:2:0. The chain has four filters: <a href="https://github.com/Bevara/isobmff">isobmff_1</a> reads the MP4 and hands over the H.264 or HEVC samples, liblcevc_1 decodes base and enhancement, and <a href="https://github.com/Bevara/libx264">libx264_1</a> with isobmff_1 produce the MP4 the &lt;video&gt; element plays.</p>
+    <table>
+        <tbody>
+        <tr>
+            <td>HEVC base, 640x360 &rarr; 1280x720<br><small>enhancement doubles both dimensions &mdash; 1.6 Mo</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="ElFuente_hevc_360p_to_720p.mp4" using="mm_solver_1.0.8" with="isobmff_1;liblcevc_1;isobmff_1;libx264_1" use-worker controls></video></td>
+        </tr>
+        <tr>
+            <td>HEVC base, 320x180 &rarr; 1280x720<br><small>enhancement 4x each way &mdash; 0.8 Mo</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="ElFuente_hevc_180p_to_720p.mp4" using="mm_solver_1.0.8" with="isobmff_1;liblcevc_1;isobmff_1;libx264_1" use-worker controls></video></td>
+        </tr>
+        <tr>
+            <td>H.264 base, 640x360 &rarr; 1280x720<br><small>4:2:2 10-bit, shown as 8-bit 4:2:0 &mdash; 3.0 Mo</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="ElFuente_avc422_10bit_360p_to_720p.mp4" using="mm_solver_1.0.8" with="isobmff_1;liblcevc_1;isobmff_1;libx264_1" use-worker controls></video></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>Code snippet</h2>
+    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" force src="ElFuente_hevc_360p_to_720p.mp4" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.8</a>"
+        with="<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/liblcevc">liblcevc_1</a>;<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>" use-worker controls&gt; &lt;/video&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>The three clips are V-Nova's LCEVC encodes of <i>El Fuente</i> (&copy; Netflix, Netflix Open Content, CC BY 4.0), taken from the LCEVCdec test assets and put in MP4 with MP4Box. The decoding is byte for byte the same as a native build of LCEVCdec, which itself reproduces V-Nova's reference checksums; the enhanced pictures are 4.7 to 5.9 dB closer to the source than the base upscaled with a bicubic filter. LCEVC is covered by V-Nova patents, and the H.264 and HEVC bases by their own pools.</p>
+    <table style="width: 300px">
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>3, 0.8 Mo to 3.0 Mo</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_1.0.8</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-video_1.js"></script>
+</body>
+</html>
