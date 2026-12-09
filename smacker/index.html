@@ -23,20 +23,20 @@
         <tbody>
         <tr>
             <td>SMK2, 320x240, 25 fps<br><small>palette rewritten halfway, 16-bit stereo DPCM sound &mdash; 0.29 Mo</small></td>
-            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_smk2.smk" using="mm_solver_1.0.8" with="libsmacker_1;rgbyuv_1;isobmff_1;libx264_1;libopusenc_1" use-worker controls></video></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_smk2.smk" using="mm_solver_1.0.9" with="libsmacker_1;rgbyuv_1;isobmff_1;libx264_1;libopusenc_1" use-worker controls></video></td>
         </tr>
         <tr>
             <td>SMK4, 320x120 interlaced &rarr; 320x240, 20 fps<br><small>a black line between two stored ones, 8-bit mono raw sound &mdash; 0.09 Mo</small></td>
-            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_smk4_interlace.smk" using="mm_solver_1.0.8" with="libsmacker_1;rgbyuv_1;isobmff_1;libx264_1;libopusenc_1" use-worker controls></video></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_smk4_interlace.smk" using="mm_solver_1.0.9" with="libsmacker_1;rgbyuv_1;isobmff_1;libx264_1;libopusenc_1" use-worker controls></video></td>
         </tr>
         <tr>
             <td>SMK4, 320x120 doubled &rarr; 320x240, 20 fps<br><small>each line repeated, 8-bit stereo DPCM sound &mdash; 0.14 Mo</small></td>
-            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_smk4_double.smk" using="mm_solver_1.0.8" with="libsmacker_1;rgbyuv_1;isobmff_1;libx264_1;libopusenc_1" use-worker controls></video></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_smk4_double.smk" using="mm_solver_1.0.9" with="libsmacker_1;rgbyuv_1;isobmff_1;libx264_1;libopusenc_1" use-worker controls></video></td>
         </tr>
         </tbody>
     </table>
     <h2>Code snippet</h2>
-    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard_smk2.smk" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.8</a>"
+    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard_smk2.smk" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.9</a>"
         with="<a href="https://github.com/Bevara/libsmacker">libsmacker_1</a>;<a href="https://github.com/Bevara/rgbyuv">rgbyuv_1</a>;<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>;<a href="https://github.com/Bevara/libopusenc">libopusenc_1</a>" use-worker controls&gt; &lt;/video&gt;
 </code></pre>
     <p>Without <code>libopusenc_1</code>, the sound is stored in the MP4 as PCM, which browsers do not play.</p>
@@ -50,7 +50,7 @@
             </tr>
             <tr>
                 <td>Solver</td>
-                <td>mm_solver_1.0.8</td>
+                <td>mm_solver_1.0.9</td>
             </tr>
         </tbody>
     </table>
