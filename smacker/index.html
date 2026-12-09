@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play Smacker</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play Smacker using the &lt;video&gt; tag</h1>
+    <p>Smacker is the video format of RAD Game Tools, used from 1994 for the cutscenes of thousands of PC and console games: 256-colour pictures coded in 4x4 blocks with four Huffman trees, a palette that can change from one frame to the next, and up to seven sound tracks, raw or DPCM-compressed. <a href="https://github.com/Bevara/libsmacker">libsmacker_1</a> is Greg Kennedy's <a href="https://github.com/greg-kennedy/libsmacker">libsmacker</a> built for WebAssembly. It reads both versions, SMK2 and SMK4, and gives RGB pictures with the palette applied and the line-doubled modes expanded as RAD's player shows them, along with the first sound track. <a href="https://github.com/Bevara/rgbyuv">rgbyuv_1</a> converts the pictures for <a href="https://github.com/Bevara/libx264">libx264_1</a>, <a href="https://github.com/Bevara/libopusenc">libopusenc_1</a> encodes the sound to Opus, and <a href="https://github.com/Bevara/isobmff">isobmff_1</a> writes the MP4 the &lt;video&gt; element plays.</p>
+    <table>
+        <tbody>
+        <tr>
+            <td>SMK2, 320x240, 25 fps<br><small>palette rewritten halfway, 16-bit stereo DPCM sound &mdash; 0.29 Mo</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_smk2.smk" using="mm_solver_1.0.8" with="libsmacker_1;rgbyuv_1;isobmff_1;libx264_1;libopusenc_1" use-worker controls></video></td>
+        </tr>
+        <tr>
+            <td>SMK4, 320x120 interlaced &rarr; 320x240, 20 fps<br><small>a black line between two stored ones, 8-bit mono raw sound &mdash; 0.09 Mo</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_smk4_interlace.smk" using="mm_solver_1.0.8" with="libsmacker_1;rgbyuv_1;isobmff_1;libx264_1;libopusenc_1" use-worker controls></video></td>
+        </tr>
+        <tr>
+            <td>SMK4, 320x120 doubled &rarr; 320x240, 20 fps<br><small>each line repeated, 8-bit stereo DPCM sound &mdash; 0.14 Mo</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_smk4_double.smk" using="mm_solver_1.0.8" with="libsmacker_1;rgbyuv_1;isobmff_1;libx264_1;libopusenc_1" use-worker controls></video></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>Code snippet</h2>
+    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard_smk2.smk" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.8</a>"
+        with="<a href="https://github.com/Bevara/libsmacker">libsmacker_1</a>;<a href="https://github.com/Bevara/rgbyuv">rgbyuv_1</a>;<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>;<a href="https://github.com/Bevara/libopusenc">libopusenc_1</a>" use-worker controls&gt; &lt;/video&gt;
+</code></pre>
+    <p>Without <code>libopusenc_1</code>, the sound is stored in the MP4 as PCM, which browsers do not play.</p>
+    <h2> Specifications : </h2>
+    <p>No free Smacker encoder exists, and the files found on the web come from commercial games: these three clips are written by a small encoder of ours (<code>gen_smk_samples.py</code>), from FFmpeg's <code>testsrc2</code> pattern and two tone sweeps. The decoding is byte for byte the same as FFmpeg's Smacker decoders, pictures and sound, on these clips and on RAD-encoded game files. Bink audio, used by some late Smacker files, is not decoded by libsmacker: those files play without sound.</p>
+    <table style="width: 300px">
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>3, 0.09 Mo to 0.29 Mo, 2 s each</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_1.0.8</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-video_1.js"></script>
+</body>
+</html>
