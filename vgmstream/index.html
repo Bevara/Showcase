@@ -18,7 +18,7 @@
 <body>
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Play video game audio using the &lt;audio&gt; tag</h1>
-    <p>Hundreds of console and PC game audio formats, opened by one accessor: <a href="https://github.com/vgmstream/vgmstream">vgmstream</a>, decoded in memory to 16-bit PCM by <a href="https://github.com/Bevara/libvgmstream">libvgmstream_1</a>. Loops are ignored: each file plays once. Seven of those formats below; every one was checked against a second implementation (ffmpeg, or each format's reference arithmetic): not one sample differs.</p>
+    <p>Hundreds of console and PC game audio formats, opened by one accessor: <a href="https://github.com/vgmstream/vgmstream">vgmstream</a>, decoded in memory to 16-bit PCM by <a href="https://github.com/Bevara/libvgmstream">libvgmstream_1</a>. Loops are ignored: each file plays once. Eight of those formats below, each checked against a second implementation. The seven ADPCM and PCM ones (against ffmpeg, or each format's reference arithmetic) match to the sample; ATRAC9, a transform codec, matches ffmpeg's decoder to within 0.15 on the 16-bit scale.</p>
     <table>
         <tbody>
         <tr>
@@ -46,6 +46,10 @@
             <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.asf" using="mm_solver_minimal_1.0.1" with="libvgmstream_1" controls></audio></td>
         </tr>
         <tr>
+            <td>Sony ATRAC9 (AT9)<br><small>PS4 / PS Vita transform codec, 48 kHz stereo, 288 kbit/s, 3 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard_at9_48k_stereo.at9" using="mm_solver_minimal_1.0.1" with="libvgmstream_1" controls></audio></td>
+        </tr>
+        <tr>
             <td>High Voltage ALP (TUN)<br><small>IMA ADPCM, 22.05 kHz mono, 5 s</small></td>
             <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.tun" using="mm_solver_minimal_1.0.1" with="libvgmstream_1" controls></audio></td>
         </tr>
@@ -56,12 +60,12 @@
         with="<a href="https://github.com/Bevara/libvgmstream">libvgmstream_1</a>" controls&gt; &lt;/audio&gt;
 </code></pre>
     <h2> Specifications : </h2>
-    <p>The test sequences are cut from the same recording. AST, APM, ASF and TUN are written by ffmpeg; ADX, VAG and BRSTM, which no common tool writes the way their native decoders read them, by a small stand-alone encoder (test_signals/tools/write_vgm.py). vgmstream itself writes nothing.</p>
+    <p>The test sequences are cut from the same recording. AST, APM, ASF and TUN are written by ffmpeg; ADX, VAG and BRSTM, which no common tool writes the way their native decoders read them, by a small stand-alone encoder (test_signals/tools/write_vgm.py). No free ATRAC9 encoder exists, so its file comes from one written for these tests on top of vgmstream's own decoder core (test_signals/tools/gen_at9_samples.c), a sweep against a chord. vgmstream itself writes nothing.</p>
     <table style="width: 300px">
         <tbody>
             <tr>
                 <td>Files</td>
-                <td>7, from 54 Ko to 863 Ko</td>
+                <td>8, from 54 Ko to 863 Ko</td>
             </tr>
             <tr>
                 <td>Solver</td>
