@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play Windows Media Audio with Rockbox's libwma</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play Windows Media Audio using the &lt;audio&gt; tag</h1>
+    <p>Windows Media Audio versions 1 and 2 in ASF (<code>.wma</code>), decoded to 16-bit PCM by <a href="https://github.com/Bevara/libwma">libwma_1</a>, built on the fixed-point libwma of <a href="https://www.rockbox.org">Rockbox</a>. Checked against ffmpeg's decoder, an independent floating-point implementation: every sample within 1 on the 16-bit scale, 2 on WMA v1 at 44.1 kHz. WMA Pro, Lossless and Voice are other codecs and are not read.</p>
+    <table>
+        <tbody>
+        <tr>
+            <td>WMA v2<br><small>44.1 kHz stereo, 128 kbit/s, 5 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard_v2_44k_stereo.wma" using="mm_solver_minimal_1.0.1" with="libwma_1" controls></audio></td>
+        </tr>
+        <tr>
+            <td>WMA v2<br><small>16 kHz mono, 24 kbit/s, 5 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard_v2_16k_mono.wma" using="mm_solver_minimal_1.0.1" with="libwma_1" controls></audio></td>
+        </tr>
+        <tr>
+            <td>WMA v1<br><small>22.05 kHz stereo, 32 kbit/s, 5 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard_v1_22k_stereo.wma" using="mm_solver_minimal_1.0.1" with="libwma_1" controls></audio></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>Code snippet</h2>
+    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard_v2_44k_stereo.wma" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
+        with="<a href="https://github.com/Bevara/libwma">libwma_1</a>" controls&gt; &lt;/audio&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>The test sequences are cut from the same recording and encoded by ffmpeg's wmav1 and wmav2 encoders (test_signals/tools/gen_wma_samples.sh).</p>
+    <table style="width: 300px">
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>3, from 20 Ko to 85 Ko</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_minimal_1.0.1</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-audio_1.js"></script>
+</body>
+
+</html>
