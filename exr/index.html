@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Display OpenEXR images</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        img[is="universal-img_1"] { display: inline-block; vertical-align: top; max-width: 420px; max-height: 512px; width: auto; height: auto; margin: 0 8px 8px 0; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: top; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Display OpenEXR images using the &lt;img&gt; tag</h1>
+    <p>OpenEXR is the high-dynamic-range image format of visual effects and 3D rendering: linear light stored as 16- or 32-bit floats, with a dozen compression methods. Decoded here with <a href="https://github.com/Bevara/libexr">libexr_1</a>, on OpenEXRCore, the C library of OpenEXR 3. The picture is shown as an image viewer shows it at exposure 0: the display window, values clamped to [0, 1], then the sRGB curve.</p>
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="Desk.exr" using="mm_solver_minimal_1.0.1" with="libexr_1" alt="OpenEXR photograph, PIZ compression" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_piz.exr" using="mm_solver_minimal_1.0.1" with="libexr_1" alt="OpenEXR test card, PIZ compression" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_dwab.exr" using="mm_solver_minimal_1.0.1" with="libexr_1" alt="OpenEXR test card, DWAB compression" />
+    <h2>Code snippet</h2>
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="Desk.exr" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
+     with="<a href="https://github.com/Bevara/libexr">libexr_1</a>"&gt; &lt;/img&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <table>
+        <tbody>
+            <tr>
+                <td>Desk.exr</td>
+                <td>644&times;874, RGBA half floats, PIZ (lossless). From OpenEXR's own test images (<a href="https://github.com/AcademySoftwareFoundation/openexr-images">openexr-images</a>, BSD-3-Clause, see LICENSE-openexr-images)</td>
+            </tr>
+            <tr>
+                <td>testcard_piz.exr</td>
+                <td>256&times;256, RGB half floats, PIZ (lossless). The photo under an exposure ramp from &minus;2 to +2 stops, so its right side goes over 1.0 and clips; a grey ramp from 2<sup>&minus;10</sup> to 2<sup>6</sup>; patches at 1.0, 16.0 and &minus;0.25</td>
+            </tr>
+            <tr>
+                <td>testcard_dwab.exr</td>
+                <td>The same picture with DWAB, OpenEXR's lossy DCT compression: 77 KB instead of 212 KB</td>
+            </tr>
+            <tr>
+                <td>Not supported</td>
+                <td>HTJ2K compression, deep images, luminance/chroma (Y, RY, BY) images: refused with a message</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>
+</body>
+
+</html>
