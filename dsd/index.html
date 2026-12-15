@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play DSD (DSF, DFF) with dsd2pcm</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play DSD using the &lt;audio&gt; tag</h1>
+    <p>Direct Stream Digital, the 1-bit audio of Super Audio CD, in DSF (<code>.dsf</code>) and DSDIFF (<code>.dff</code>) files, converted to 16-bit PCM at 88.2 kHz by <a href="https://github.com/Bevara/libdsd">libdsd_1</a>, with <a href="https://github.com/clivem/dsd2pcm">dsd2pcm</a> and a second lowpass filter. The bits read are those <a href="https://www.wavpack.com">WavPack</a> reads, and below 18 kHz the result is within one 16-bit step of the exact sound of those bits. DFF files compressed with DST are not read.</p>
+    <table>
+        <tbody>
+        <tr>
+            <td>DSF, DSD64<br><small>2.8224 MHz stereo, 2 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard_dsd64_stereo.dsf" using="mm_solver_minimal_1.0.1" with="libdsd_1" controls></audio></td>
+        </tr>
+        <tr>
+            <td>DSF, DSD128<br><small>5.6448 MHz stereo, 2 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard_dsd128_stereo.dsf" using="mm_solver_minimal_1.0.1" with="libdsd_1" controls></audio></td>
+        </tr>
+        <tr>
+            <td>DFF, DSD64 5.1<br><small>2.8224 MHz, a different signal on every channel, 1 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard_dsd64_51.dff" using="mm_solver_minimal_1.0.1" with="libdsd_1" controls></audio></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>Code snippet</h2>
+    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard_dsd64_stereo.dsf" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
+        with="<a href="https://github.com/Bevara/libdsd">libdsd_1</a>" controls&gt; &lt;/audio&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>The test sequences come from the same recording, through a sigma-delta modulator written for them (test_signals/tools/gen_dsd_samples.sh).</p>
+    <table style="width: 300px">
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>3, from 1.4 MB to 2.8 MB</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_minimal_1.0.1</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-audio_1.js"></script>
+</body>
+
+</html>
