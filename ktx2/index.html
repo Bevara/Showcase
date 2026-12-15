@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Display KTX2 and Basis Universal textures</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        img[is="universal-img_1"] { display: inline-block; vertical-align: top; max-width: 420px; max-height: 512px; width: auto; height: auto; margin: 0 8px 8px 0; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: top; }
+    </style>
+</head>
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Display KTX2 and Basis Universal textures using the &lt;img&gt; tag</h1>
+    <p>Basis Universal is the compressed texture format of 3D on the web: glTF models carry their textures in KTX2 files whose Basis data a GPU-side transcoder turns into ETC, ASTC or BC blocks. Browsers do not show these files as images. Decoded here with <a href="https://github.com/Bevara/libbasis">libbasis_1</a>, on Binomial's transcoder (Basis Universal 2.50): the full-resolution picture of the first layer and face, alpha dropped. HDR textures are shown as an image viewer shows them at exposure 0: values clamped to [0, 1], then the sRGB curve.</p>
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_etc1s.ktx2" using="mm_solver_minimal_1.0.1" with="libbasis_1" alt="KTX2 texture, ETC1S" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_uastc.ktx2" using="mm_solver_minimal_1.0.1" with="libbasis_1" alt="KTX2 texture, UASTC LDR 4x4" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_xuastc_6x6.ktx2" using="mm_solver_minimal_1.0.1" with="libbasis_1" alt="KTX2 texture, XUASTC LDR 6x6" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="desk_uastc_hdr_6x6i.ktx2" using="mm_solver_minimal_1.0.1" with="libbasis_1" alt="KTX2 HDR texture, UASTC HDR 6x6" />
+    <h2>Code snippet</h2>
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard_etc1s.ktx2" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
+     with="<a href="https://github.com/Bevara/libbasis">libbasis_1</a>"&gt; &lt;/img&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <table>
+        <tbody>
+            <tr>
+                <td>testcard_etc1s.ktx2</td>
+                <td>256&times;256, ETC1S with BasisLZ supercompression: 10 KB. The smallest Basis mode, a subset of ETC1</td>
+            </tr>
+            <tr>
+                <td>testcard_uastc.ktx2</td>
+                <td>The same picture in UASTC LDR 4&times;4, supercompressed with Zstandard: 63 KB, near lossless</td>
+            </tr>
+            <tr>
+                <td>testcard_xuastc_6x6.ktx2</td>
+                <td>The same picture in XUASTC LDR 6&times;6, Basis 2.0's supercompressed ASTC: 27 KB</td>
+            </tr>
+            <tr>
+                <td>desk_uastc_hdr_6x6i.ktx2</td>
+                <td>644&times;874, UASTC HDR 6&times;6: 232 KB. Made from Desk.exr of OpenEXR's test images (<a href="https://github.com/AcademySoftwareFoundation/openexr-images">openexr-images</a>, BSD-3-Clause, see <a href="LICENSE-openexr-images">LICENSE-openexr-images</a>)</td>
+            </tr>
+            <tr>
+                <td>Also read</td>
+                <td>.basis files; ETC1S with mipmaps or alpha; ASTC LDR and HDR of every block size; XUASTC up to 12&times;12, with the deblocking filter the file asks for; XUBC7</td>
+            </tr>
+            <tr>
+                <td>Not supported</td>
+                <td>KTX2 files whose texels are in a plain Vulkan format, without Basis data: refused with a message</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>
+</body>
+</html>
