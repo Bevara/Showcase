@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play FLI, FLC and FLX animations</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play FLI, FLC and FLX animations using the &lt;video&gt; tag</h1>
+    <p>Autodesk Animator (1989) and Animator Pro (1991) wrote these files, then 3D Studio and many games did. A file is a palette, a first picture in runs of the same colour, then only the pixels that change. Browsers have never read them. <a href="https://github.com/Bevara/flic">flic_1</a> decodes them; the pictures go through <a href="https://github.com/Bevara/rgbyuv">rgbyuv_1</a>, are encoded to H.264 by <a href="https://github.com/Bevara/libx264">libx264_1</a> and put in an MP4 by <a href="https://github.com/Bevara/isobmff">isobmff_1</a>.</p>
+    <table>
+        <tbody>
+        <tr>
+            <td>FLI<br><small>320x200 and 256 colours of 64 levels, the first version &mdash; 0.21 Mo</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard.fli" using="mm_solver_1.0.9" with="flic_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
+        </tr>
+        <tr>
+            <td>FLC<br><small>256 colours that change halfway, and the tall pixels of 320x200 screens &mdash; 0.22 Mo</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard.flc" using="mm_solver_1.0.9" with="flic_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
+        </tr>
+        <tr>
+            <td>FLX<br><small>15 bits per pixel &mdash; 0.55 Mo</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard.flx" using="mm_solver_1.0.9" with="flic_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
+        </tr>
+        <tr>
+            <td>FLC in 16 bits<br><small>as Dave's Targa Animator writes it &mdash; 0.42 Mo</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_16bit.flc" using="mm_solver_1.0.9" with="flic_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>Code snippet</h2>
+    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.flc" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.9</a>"
+        with="<a href="https://github.com/Bevara/flic">flic_1</a>;<a href="https://github.com/Bevara/rgbyuv">rgbyuv_1</a>;<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>" use-worker controls&gt; &lt;/video&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>The clips show FFmpeg's <code>testsrc2</code> pattern. No free encoder exists, so a small one was written for them (<code>gen_flic_samples.py</code>). The format is exact, and the decoder was compared with FFmpeg's picture by picture: all are identical on these files. Not supported: the variants of the games Magic Carpet and X-COM.</p>
+    <table style="width: 300px">
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>4, 0.21 Mo to 0.55 Mo, 2 s each</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_1.0.9</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-video_1.js"></script>
+</body>
+</html>
