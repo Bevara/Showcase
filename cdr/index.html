@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Display CorelDRAW documents</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        img[is="universal-img_1"] { display: inline-block; vertical-align: top; max-width: 100%; width: auto; height: auto; margin: 0 8px 8px 0; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: top; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Display CorelDRAW documents using the &lt;img&gt; tag</h1>
+    <p>CorelDRAW is a vector drawing program, and the CDR files it has written since 1989 are undocumented. Drawn here with <a href="https://github.com/Bevara/libcdr">libcdr_1</a>, on <a href="https://wiki.documentfoundation.org/DLP/Libraries/libcdr">libcdr</a>, the Document Liberation Project's library, and a renderer of its own: the first page, at 150 dpi.</p>
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard-x4.cdr" using="mm_solver_minimal_1.0.1" with="libcdr_1" alt="CorelDRAW X4 test card" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard-v9.cdr" using="mm_solver_minimal_1.0.1" with="libcdr_1" alt="CorelDRAW 9 test card" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard.cmx" using="mm_solver_minimal_1.0.1" with="libcdr_1" alt="Corel Presentation Exchange test card" />
+    <h2>Code snippet</h2>
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard-x4.cdr" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
+     with="<a href="https://github.com/Bevara/libcdr">libcdr_1</a>"&gt; &lt;/img&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <table>
+        <tbody>
+            <tr>
+                <td>testcard-x4.cdr</td>
+                <td>CorelDRAW X4 (version 14): a RIFF stream in a ZIP archive. 200&times;140 mm: solid, fountain and pattern fills, shapes, dashes and arrowheads, pictures, texts</td>
+            </tr>
+            <tr>
+                <td>testcard-v9.cdr</td>
+                <td>The same card in CorelDRAW 9's format, a single RIFF file, its Greek and Cyrillic texts in one-byte code pages</td>
+            </tr>
+            <tr>
+                <td>testcard.cmx</td>
+                <td>The shapes of the card in Corel Presentation Exchange, the format of Corel's clip art: 1.7 KB</td>
+            </tr>
+            <tr>
+                <td>Also read</td>
+                <td>CorelDRAW 1 and later, templates (CDT)</td>
+            </tr>
+            <tr>
+                <td>Not as in CorelDRAW</td>
+                <td>Texts use the module's own fonts (Latin, Greek, Cyrillic). The texts of CMX files, PostScript fills and lenses other than transparency are not drawn</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>
+</body>
+
+</html>
