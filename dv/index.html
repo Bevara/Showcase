@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play DV (MiniDV, Digital8)</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play DV (MiniDV, Digital8) using the &lt;video&gt; tag</h1>
+    <p>DV is what MiniDV and Digital8 camcorders recorded from 1995 on: every picture is compressed on its own, always to the same size, with its sound inside, for 25 Mb/s in all. A capture by FireWire is a raw .dv file, or an AVI or QuickTime file around the same frames. Browsers open none of them. <a href="https://github.com/Bevara/libdv">libdv_1</a> cuts the raw file into frames, and decodes picture and sound with <a href="https://libdv.sourceforge.net/">libdv</a>; the result is encoded to H.264 by <a href="https://github.com/Bevara/libx264">libx264_1</a> and to Opus by <a href="https://github.com/Bevara/libopusenc">libopusenc_1</a>, in the MP4 that <a href="https://github.com/Bevara/isobmff">isobmff_1</a> writes.</p>
+    <table>
+        <tbody>
+        <tr>
+            <td>Raw DV, 720x576 shown in 4:3, 25 fps<br><small>interlaced, 48 kHz 16-bit sound &mdash; 7.20 Mo</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_pal.dv" using="mm_solver_1.0.9" with="libdv_1;isobmff_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
+        </tr>
+        <tr>
+            <td>AVI of type 1, the same capture<br><small>one stream only: the sound stays in the frames, as Windows Movie Maker left it &mdash; 7.20 Mo</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_type1.avi" using="mm_solver_1.0.9" with="avidmx_1;libdv_1;isobmff_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>Code snippet</h2>
+    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard_pal.dv" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.9</a>"
+        with="<a href="https://github.com/Bevara/libdv">libdv_1</a>;<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>;<a href="https://github.com/Bevara/libopusenc">libopusenc_1</a>" use-worker controls&gt; &lt;/video&gt;
+</code></pre>
+    <p>For an AVI file, put <code>avidmx_1</code> first. A QuickTime file needs nothing more.</p>
+    <h2> Specifications : </h2>
+    <p>The clip is FFmpeg's <code>testsrc2</code> pattern, with 440 Hz on the left and 880 Hz on the right (<code>gen_dv_samples.sh</code>). Compared with FFmpeg's decoder, the sound is identical sample for sample, and the pictures differ by rounding only. Both 525/60 and 625/50, 4:3 and 16:9, are read, and 12-bit sound too. Not read: DVCPRO50 and DVCPRO HD.</p>
+    <table style="width: 300px">
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>2, 7.20 Mo to 7.20 Mo, 2 s each</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_1.0.9</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-video_1.js"></script>
+</body>
+</html>
