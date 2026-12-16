@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play MPEG-TS, M2TS and VOB</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play MPEG-TS, M2TS and VOB using the &lt;video&gt; tag</h1>
+    <p>MPEG-2 Systems has two ways of putting sound and picture together. The transport stream (.ts, .m2ts, .mts) is cut in small packets that survive a bad reception: digital television, HLS, AVCHD camcorders and Blu-ray discs use it. The program stream (.vob, .mpg) is meant for a safe medium: DVD and Video CD. Browsers open neither. <a href="https://github.com/Bevara/mpegdmx">mpegdmx_1</a> is GPAC's two demultiplexers built for WebAssembly; it reads the picture size and the sound format at the head of each stream, so that what follows is set up in time. H.264 pictures go as they are into the MP4 that <a href="https://github.com/Bevara/isobmff">isobmff_1</a> writes. MPEG-2 pictures are decoded by <a href="https://github.com/Bevara/libmpeg2">libmpeg2_1</a> and encoded by <a href="https://github.com/Bevara/libx264">libx264_1</a>; MP2 and AC-3 sound is decoded by <a href="https://github.com/Bevara/libmad">libmad_1</a> and <a href="https://github.com/Bevara/liba52">liba52_1</a> and encoded to Opus by <a href="https://github.com/Bevara/libopusenc">libopusenc_1</a>.</p>
+    <table>
+        <tbody>
+        <tr>
+            <td>TS, H.264 + AAC, 640x360, 25 fps<br><small>what HLS streaming serves; the pictures are copied, not decoded &mdash; 0.39 Mo</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_hls.ts" using="mm_solver_1.0.9" with="mpegdmx_1;isobmff_1;libx264_1;libfaad_1" use-worker controls style="max-width: 480px"></video></td>
+        </tr>
+        <tr>
+            <td>TS, MPEG-2 + MP2, 720x576 shown in 16:9, 25 fps<br><small>standard-definition broadcast, interlaced &mdash; 1.49 Mo</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_dvb.ts" using="mm_solver_1.0.9" with="mpegdmx_1;isobmff_1;libx264_1;libmpeg2_1;libmad_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
+        </tr>
+        <tr>
+            <td>M2TS, H.264 + AC-3, 1920x1080, 25 fps<br><small>192-byte packets, as camcorders and Blu-ray discs write them &mdash; 2.44 Mo</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_avchd.m2ts" using="mm_solver_1.0.9" with="mpegdmx_1;isobmff_1;libx264_1;liba52_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
+        </tr>
+        <tr>
+            <td>VOB, MPEG-2 + AC-3, 720x576 shown in 16:9, 25 fps<br><small>as on a DVD, where only a few pictures carry a time &mdash; 1.45 Mo</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard.vob" using="mm_solver_1.0.9" with="mpegdmx_1;isobmff_1;libx264_1;libmpeg2_1;liba52_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>Code snippet</h2>
+    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.vob" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.9</a>"
+        with="<a href="https://github.com/Bevara/mpegdmx">mpegdmx_1</a>;<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>;<a href="https://github.com/Bevara/libmpeg2">libmpeg2_1</a>;<a href="https://github.com/Bevara/liba52">liba52_1</a>;<a href="https://github.com/Bevara/libopusenc">libopusenc_1</a>" use-worker controls&gt; &lt;/video&gt;
+</code></pre>
+    <p>The filters after <code>libx264_1</code> depend on what the file holds. For H.264 with AAC, <code>libfaad_1</code> is enough.</p>
+    <h2> Specifications : </h2>
+    <p>The four clips come from FFmpeg's <code>testsrc2</code> pattern, with one second of silence and then a tone on each side (<code>gen_mpeg_samples.sh</code>). Compared with FFmpeg's reading of the same files, all 100 pictures come out, in order and at the same times, and the sound is within 2 ms of its place. Not read: LPCM sound, encrypted streams (most commercial DVDs are) and, when a transport stream carries several programs, the pictures of all but the first.</p>
+    <table style="width: 300px">
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>4, 0.39 Mo to 2.44 Mo, 4 s each</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_1.0.9</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-video_1.js"></script>
+</body>
+</html>
