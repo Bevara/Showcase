@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play aptX and aptX HD</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play aptX and aptX HD using the &lt;audio&gt; tag</h1>
+
+    <p>aptX and aptX HD are the Bluetooth codecs of many headphones: 4:1 ADPCM on four sub-bands, 16 or 24 bits a sample. A raw file is the bare stream as it goes over the air, without any header. Browsers do not decode it; this one goes through <a href="https://github.com/Bevara/libfreeaptx">libfreeaptx_1</a>, built on libfreeaptx, which tells the two variants apart from the data.</p>
+
+    <table>
+        <tbody>
+        <tr>
+            <td>aptX<br><small>16 bits, 352 kbit/s &mdash; 0.48 Mo</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.aptx" using="mm_solver_minimal_1.0.1" with="libfreeaptx_1" controls></audio></td>
+        </tr>
+        <tr>
+            <td>aptX HD<br><small>24 bits, 576 kbit/s &mdash; 0.72 Mo</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.aptxhd" using="mm_solver_minimal_1.0.1" with="libfreeaptx_1" controls></audio></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.aptx" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
+     with="<a href="https://github.com/Bevara/libfreeaptx">libfreeaptx_1</a>" controls&gt; &lt;/audio&gt;
+</code></pre>
+
+    <h2> Specifications : </h2>
+    <p>Ten seconds of Geminiani, encoded by FFmpeg. The decoder gives the same samples as FFmpeg's, without its 90-sample codec delay. The file does not carry its rate: 48 kHz is assumed, as FFmpeg does.</p>
+    <table style="width: 300px">
+        <tbody>
+            <tr><td>Audio</td><td>stereo, 48 kHz, 10 s</td></tr>
+            <tr><td>Solver</td><td>mm_solver_minimal_1.0.1</td></tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-audio_1.js"></script>
+</body>
+</html>

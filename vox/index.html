@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play Dialogic VOX</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play Dialogic VOX using the &lt;audio&gt; tag</h1>
+
+    <p>VOX files come from telephone voice servers and answering machines: OKI ADPCM, four bits a sample, with no header at all. Browsers do not decode them; this one goes through <a href="https://github.com/Bevara/libvox">libvox_1</a>, a decoder written from Dialogic's application note.</p>
+
+    <audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.vox" using="mm_solver_minimal_1.0.1" with="libvox_1" controls></audio>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.vox" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
+     with="<a href="https://github.com/Bevara/libvox">libvox_1</a>" controls&gt; &lt;/audio&gt;
+</code></pre>
+
+    <h2> Specifications : </h2>
+    <p>Ten seconds encoded by SoX. The decoder gives the same samples as SoX and FFmpeg. The file does not carry its rate: 8 kHz is assumed, as SoX does.</p>
+    <table style="width: 300px">
+        <tbody>
+            <tr><td>Audio</td><td>16-bit mono, 8 kHz, 10 s</td></tr>
+            <tr><td>FileSize</td><td>40 Ko</td></tr>
+            <tr><td>Solver</td><td>mm_solver_minimal_1.0.1</td></tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-audio_1.js"></script>
+</body>
+</html>
