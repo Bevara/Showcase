@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Display comic books</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        img[is="universal-img_1"] { display: inline-block; vertical-align: top; max-width: 100%; width: auto; height: auto; margin: 0 8px 8px 0; border: 1px solid #ccc; box-sizing: border-box; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: top; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Display comic books using the &lt;img&gt; tag</h1>
+    <p>A comic book file is an archive of pictures, one per page, in the order of their names. Opened here with <a href="https://github.com/Bevara/libmupdf">libmupdf_1</a>, on <a href="https://mupdf.com/">MuPDF</a> (AGPL): the first page, at its own size.</p>
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard.cbz" using="mm_solver_minimal_1.0.1" with="libmupdf_1" alt="ZIP comic book" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard.cbt" using="mm_solver_minimal_1.0.1" with="libmupdf_1" alt="TAR comic book" />
+    <h2>Code snippet</h2>
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.cbz" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
+     with="<a href="https://github.com/Bevara/libmupdf">libmupdf_1</a>"&gt; &lt;/img&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <table>
+        <tbody>
+            <tr>
+                <td>testcard.cbz</td>
+                <td>Three JPEG pages in a ZIP archive</td>
+            </tr>
+            <tr>
+                <td>testcard.cbt</td>
+                <td>Two PNG pages in a TAR archive. Page 9 comes first: page 10 is after it in the order of numbers, not of letters</td>
+            </tr>
+            <tr>
+                <td>Not read</td>
+                <td>CBR (RAR) and CB7 (7z) archives</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Display electronic books: EPUB, FictionBook, Mobipocket</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        img[is="universal-img_1"] { display: inline-block; vertical-align: top; max-width: 100%; width: auto; height: auto; margin: 0 8px 8px 0; border: 1px solid #ccc; box-sizing: border-box; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: top; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Display electronic books: EPUB, FictionBook, Mobipocket using the &lt;img&gt; tag</h1>
+    <p>An electronic book has no pages of its own: the reader lays them out. Done here with <a href="https://github.com/Bevara/libmupdf">libmupdf_1</a>, on <a href="https://mupdf.com/">MuPDF</a> (AGPL), with its own fonts: the first page, of A5 size.</p>
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard.epub" using="mm_solver_minimal_1.0.1" with="libmupdf_1" alt="EPUB test page" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard.fb2" using="mm_solver_minimal_1.0.1" with="libmupdf_1" alt="FictionBook test page" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard.mobi" using="mm_solver_minimal_1.0.1" with="libmupdf_1" alt="Mobipocket test page" />
+    <h2>Code snippet</h2>
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.epub" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
+     with="<a href="https://github.com/Bevara/libmupdf">libmupdf_1</a>"&gt; &lt;/img&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <table>
+        <tbody>
+            <tr>
+                <td>testcard.epub</td>
+                <td>EPUB 3: XHTML and CSS in a ZIP archive. A picture, a table, and texts in ten languages</td>
+            </tr>
+            <tr>
+                <td>testcard.fb2</td>
+                <td>The same page in FictionBook 2.0, a single XML file</td>
+            </tr>
+            <tr>
+                <td>testcard.mobi</td>
+                <td>The same page in Mobipocket 6, the format of the first Kindles, with its PalmDOC compression</td>
+            </tr>
+            <tr>
+                <td>Not read</td>
+                <td>Protected books (DRM), Mobipocket&rsquo;s HUFF/CDIC compression, AZW3 and KFX</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>
+</body>
+
+</html>
