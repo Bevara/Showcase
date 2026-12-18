@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Display JPEG XT images</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        img[is="universal-img_1"] { display: inline-block; vertical-align: top; max-width: 100%; width: auto; height: auto; margin: 0 8px 8px 0; border: 1px solid #ccc; box-sizing: border-box; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: top; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Display JPEG XT images using the &lt;img&gt; tag</h1>
+    <p>JPEG XT (ISO/IEC 18477) extends JPEG while staying readable by any JPEG decoder, which shows the base layer. Its extension layers add high dynamic range, more bits, lossless coding and an opacity. Decoded here with <a href="https://github.com/Bevara/libjpegxt">libjpegxt_1</a>, on <a href="https://github.com/thorfdbg/libjpeg">libjpeg-xt</a> (GPL), Thomas Richter's reference software, which also reads the JPEG processes that most decoders refuse: 12 bits, lossless and hierarchical.</p>
+    <h2>High dynamic range, shown at exposure 0</h2>
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="desk_profileD.jpg" using="mm_solver_minimal_1.0.1" with="libjpegxt_1" alt="HDR picture, profile D" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="desk_profileC.jpg" using="mm_solver_minimal_1.0.1" with="libjpegxt_1" alt="HDR picture, profile C" />
+    <h2>Lossless, 16 bits and opacity</h2>
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_lossless_dct.jpg" using="mm_solver_minimal_1.0.1" with="libjpegxt_1" alt="Lossless JPEG XT" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_16bit.jpg" using="mm_solver_minimal_1.0.1" with="libjpegxt_1" alt="16-bit JPEG XT" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_alpha.jpg" using="mm_solver_minimal_1.0.1" with="libjpegxt_1" alt="JPEG XT with an opacity, on white" />
+    <h2>JPEG beyond baseline</h2>
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_12bit.jpg" using="mm_solver_minimal_1.0.1" with="libjpegxt_1" alt="12-bit JPEG" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_lossless.jpg" using="mm_solver_minimal_1.0.1" with="libjpegxt_1" alt="Lossless JPEG" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_hierarchical.jpg" using="mm_solver_minimal_1.0.1" with="libjpegxt_1" alt="Hierarchical JPEG" />
+    <h2>Code snippet</h2>
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="desk_profileD.jpg" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
+     with="<a href="https://github.com/Bevara/libjpegxt">libjpegxt_1</a>"&gt; &lt;/img&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <table>
+        <tbody>
+            <tr>
+                <td>desk_profileD.jpg, desk_profileC.jpg</td>
+                <td>322&times;437, high dynamic range (part 7), from the Desk picture of OpenEXR: profile D codes the extra range in refinement bits, profile C in a residual image; values above diffuse white are clipped on display</td>
+            </tr>
+            <tr>
+                <td>testcard_lossless_dct.jpg</td>
+                <td>256&times;256, lossless by an integer DCT (part 8)</td>
+            </tr>
+            <tr>
+                <td>testcard_16bit.jpg</td>
+                <td>256&times;256, 16 bits per sample: an 8-bit JPEG and a lossless residual (part 6), shown at 8 bits</td>
+            </tr>
+            <tr>
+                <td>testcard_alpha.jpg</td>
+                <td>256&times;256, with an opacity that fades to the right (part 9), shown on white</td>
+            </tr>
+            <tr>
+                <td>testcard_12bit.jpg, testcard_lossless.jpg, testcard_hierarchical.jpg</td>
+                <td>256&times;256, the extended (12-bit), lossless and hierarchical processes of the original JPEG standard (ITU-T T.81)</td>
+            </tr>
+            <tr>
+                <td>Not read</td>
+                <td>CMYK pictures, and those of more than three components</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>
+</body>
+
+</html>
