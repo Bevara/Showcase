@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>360 video (H.264 High) in a canvas</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            color: #0b3d91;
+        }
+
+        code {
+            background: #eee;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+        }
+
+        canvas[is="universal-canvas_1"] {
+            display: block;
+            max-width: 768px;
+            max-height: 512px;
+            width: auto;
+            height: auto;
+        }
+
+        table {
+            width: 300px;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .total-row {
+            border-top: 2px solid black;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play a 360 video (H.264 High, MP4) in a &lt;canvas&gt;</h1>
+    <p>An equirectangular 360 recording, 1920x1080, in H.264 High profile with AAC sound. <a href="https://github.com/Bevara/edge264">edge264_1</a> decodes the video - CABAC, B frames, weighted prediction, the 8x8 transform - and the compositor maps each picture onto a sphere seen from the inside. The <code>#LIVE360</code> at the end of the address is what asks for the sphere: the file carries no spherical metadata. Click the picture, then turn the view with the arrow keys.</p>
+    <canvas id="v360" is="universal-canvas_1" registry="https://registry.bevara.ddns.net" force using="mm_solver_1.0.9" with="isobmff_1;edge264_1;libfaad_1" interactive width="960" height="540"></canvas>
+    <script>
+    /* data-url must be absolute: the compositor resolves it inside GPAC's own
+       virtual filesystem, where a relative path has nothing to resolve against. */
+    document.getElementById('v360').setAttribute('data-url', new URL('../test_sequences/NBA_score_table_2_hd.mp4#LIVE360', location.href).href);
+    </script>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;canvas is="<a href="https://github.com/Bevara/player">universal-canvas_1</a>" registry="https://registry.bevara.ddns.net" force interactive
+     data-url="<a href="https://bevara.github.io/Showcase/test_sequences/NBA_score_table_2_hd.mp4">NBA_score_table_2_hd.mp4</a>#LIVE360" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/edge264">edge264_1</a>;<a href="https://github.com/Bevara/libfaad">libfaad_1</a>"&gt; &lt;/canvas&gt;
+</code></pre>
+    <p>Cisco's OpenH264 is available too, as <a href="https://github.com/Bevara/openh264">openh264_1</a>: it is exact on Constrained Baseline, but drifts on the B frames of a stream like this one, so the demo uses edge264.</p>
+
+    <h2> Specifications : </h2>
+    <p>The specifications of the test sequence are : </p>
+    <table>
+        <colgroup><col><col></colgroup>
+        <tbody>
+            <tr><td>Format</td><td>MP4 (H.264 High, AAC), equirectangular 360</td></tr>
+            <tr><td>Size</td><td>1920x1080, 109 s</td></tr>
+            <tr><td>FileSize</td><td>96.4 Mo</td></tr>
+            <tr><td>Solver</td><td>mm_solver_1.0.9</td></tr>
+        </tbody>
+    </table>
+
+    <script src="https://registry.bevara.ddns.net/accessors/universal-canvas_1.js"></script>
+</body>
+
+</html>
