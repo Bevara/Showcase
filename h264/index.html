@@ -17,7 +17,8 @@
         }
 
         h1,
-        h2 {
+        h2,
+        h3 {
             color: #0b3d91;
         }
 
@@ -33,50 +34,154 @@
             margin-bottom: 10px;
         }
 
+        table.compare {
+            width: 100%;
+        }
+
         th,
         td {
             border: 1px solid #aaa;
             padding: 8px;
             text-align: left;
+            vertical-align: top;
         }
 
-        .total-row {
-            border-top: 2px solid black;
-            font-weight: bold;
+        th {
+            background: #e8edf5;
+        }
+
+        figure {
+            margin: 1rem 0;
+        }
+
+        figure img {
+            width: 100%;
+            height: auto;
+            border: 1px solid #ccc;
+        }
+
+        figcaption {
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .demo {
+            margin-bottom: 2rem;
         }
     </style>
-
 </head>
 
 <body>
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Decode H.264 video using the &lt;video&gt; tag</h1>
-    <p>H.264 - MPEG-4 AVC - is the one format in this family every browser already decodes, so what this demo shows is not that the file plays but where the pixels come from: <a href="https://github.com/Bevara/isobmff">isobmff_1</a> demultiplexes the MP4, <a href="https://github.com/Bevara/h264bsd">h264bsd_1</a> decodes each picture in WebAssembly, and <a href="https://github.com/Bevara/libx264">libx264_1</a> re-encodes the result. The browser plays the output of that chain, never the input file. The decode matches a native FFmpeg one at 61.7 dB PSNR over all 50 frames.</p>
-    <video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard.mp4" using="mm_solver_1.0.9" with="isobmff_1;h264bsd_1;libx264_1" controls></video>
-    <h2>Code snippet</h2>
-    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.mp4" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.9</a>"
-        with="<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/h264bsd">h264bsd_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>" controls&gt; &lt;/video&gt;
-</code></pre>
-    <h2> Specifications : </h2>
-    <p>The specifications of the test sequence are : </p>
-    <table>
-        <colgroup>
-            <col>
-            <col>
-        </colgroup>
+    <p>H.264 - MPEG-4 AVC - is the one format in this family every browser already decodes, so what these demos show is not that the file plays but where the pixels come from: <a href="https://github.com/Bevara/isobmff">isobmff_1</a> demultiplexes the MP4, a decoder compiled to WebAssembly turns each sample into a picture, and <a href="https://github.com/Bevara/libx264">libx264_1</a> re-encodes the result. The browser plays the output of that chain, never the input file.</p>
+    <p>Three H.264 decoders are available, and they do not cover the same ground. H.264 is a family of <em>profiles</em>: Constrained Baseline, the simplest, is what video calls use; Main and High, which add B pictures, CABAC entropy coding and the 8x8 transform, are what almost every file, broadcast and stream uses.</p>
+
+    <h2>The three decoders</h2>
+    <table class="compare">
+        <thead>
+            <tr>
+                <th></th>
+                <th><a href="https://github.com/Bevara/h264bsd">h264bsd_1</a></th>
+                <th><a href="https://github.com/Bevara/edge264">edge264_1</a></th>
+                <th><a href="https://github.com/Bevara/openh264">openh264_1</a></th>
+            </tr>
+        </thead>
         <tbody>
             <tr>
-                <td>Format</td>
-                <td>H.264 Constrained Baseline in MP4, 320x180, 25 fps, 50 frames</td>
+                <td>Library</td>
+                <td>h264bsd, from the Android project (Hantro decoder)</td>
+                <td><a href="https://github.com/tvlabs/edge264">edge264</a>, written for SIMD</td>
+                <td>Cisco's <a href="https://github.com/cisco/openh264">OpenH264</a> 2.7.0</td>
             </tr>
             <tr>
-                <td>FileSize</td>
-                <td>49 Ko</td>
+                <td>Profiles</td>
+                <td>Constrained Baseline only</td>
+                <td>Constrained Baseline, Main, High</td>
+                <td>Constrained Baseline, Main, High</td>
             </tr>
             <tr>
-                <td>Solver</td>
-                <td>mm_solver_1.0.9</td>
+                <td>Coding tools</td>
+                <td>CAVLC, P pictures</td>
+                <td>CAVLC and CABAC, B pictures, weighted prediction, 8x8 transform, scaling matrices</td>
+                <td>CAVLC and CABAC, B pictures, weighted prediction, 8x8 transform</td>
             </tr>
+            <tr>
+                <td>Agreement with the standard (compared with FFmpeg)</td>
+                <td><strong>Identical, byte for byte</strong>, on Constrained Baseline (50 frames)</td>
+                <td><strong>Identical, byte for byte</strong>, on every stream tried: Constrained Baseline, Main, High, and a 1080p broadcast recording</td>
+                <td>Identical on Constrained Baseline. <strong>Not on B pictures</strong>: some macroblocks predicted in direct mode come out wrong, and the error spreads to the pictures that refer to them</td>
+            </tr>
+            <tr>
+                <td>Damaged files</td>
+                <td>not measured</td>
+                <td>Decodes to the end: 12 damaged copies of a High stream, all complete</td>
+                <td>After a lost reference, gives no picture until the next clean one: 8 of the same 12 copies gave none</td>
+            </tr>
+            <tr>
+                <td>Not decoded</td>
+                <td>everything beyond Constrained Baseline</td>
+                <td colspan="2">interlaced coding (PAFF, MBAFF), 4:2:2, 4:4:4, more than 8 bits: refused before decoding starts, so the player can try another decoder</td>
+            </tr>
+            <tr>
+                <td>Module size</td>
+                <td>348 kB</td>
+                <td>159 kB, needs WebAssembly SIMD (every current browser)</td>
+                <td>362 kB, plain WebAssembly</td>
+            </tr>
+            <tr>
+                <td>Licence</td>
+                <td>Apache-2.0 + LGPL (GPAC)</td>
+                <td>BSD-3-Clause + LGPL (GPAC)</td>
+                <td>BSD-2-Clause + LGPL (GPAC)</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>All three need the H.264 patent licence (Via LA) wherever it applies. Cisco pays it for the OpenH264 binaries it distributes itself, but that offer does not extend to a build made from the source code, such as this one.</p>
+    <p>In short: <strong>edge264</strong> is the decoder to use for ordinary H.264 files; <strong>openh264</strong> is exact on Constrained Baseline, the profile of the video calls it was written for; <strong>h264bsd</strong> reads Constrained Baseline only.</p>
+
+    <h2>Where OpenH264 differs</h2>
+    <figure>
+        <img src="openh264_difference.jpg" alt="A 360 video picture of a basketball arena, decoded by edge264, next to the same picture with the macroblocks that OpenH264 decodes differently marked in red">
+        <figcaption>The second picture of a 1080p recording in H.264 High (CABAC, three B pictures, spatial direct prediction, weighted bi-prediction), from the <a href="../h264-360/">360 video demo</a>. Left, as edge264 decodes it - the same bytes as FFmpeg. Right, in red, the 47 macroblocks out of 8,160 where OpenH264's picture is different, by up to 23 levels out of 255. Over the first 4 seconds, 91 pictures out of 96 differ; the worst is at 66 dB PSNR, the average at 93 dB, so the difference is rarely visible, but the pictures are not the ones the stream describes. A native build of OpenH264 gives the same pictures as the WebAssembly one: this is the library's behaviour, not the port's.</figcaption>
+    </figure>
+
+    <h2>Live decoding</h2>
+
+    <div class="demo">
+        <h3>Constrained Baseline, with h264bsd</h3>
+        <video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard.mp4" using="mm_solver_1.0.9" with="isobmff_1;h264bsd_1;libx264_1" controls></video>
+        <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.mp4" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.9</a>"
+        with="<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/h264bsd">h264bsd_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>" controls&gt; &lt;/video&gt;</code></pre>
+    </div>
+
+    <div class="demo">
+        <h3>High profile, with edge264</h3>
+        <video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_high.mp4" using="mm_solver_1.0.9" with="isobmff_1;edge264_1;libx264_1" controls></video>
+        <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard_high.mp4" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.9</a>"
+        with="<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/edge264">edge264_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>" controls&gt; &lt;/video&gt;</code></pre>
+    </div>
+
+    <div class="demo">
+        <h3>The same High file, with OpenH264</h3>
+        <video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_high.mp4" using="mm_solver_1.0.9" with="isobmff_1;openh264_1;libx264_1" controls></video>
+        <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard_high.mp4" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.9</a>"
+        with="<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/openh264">openh264_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>" controls&gt; &lt;/video&gt;</code></pre>
+        <p>On this small test card the two decodes differ in 92 samples spread over 10 of the 50 pictures, by at most 2 levels: invisible once re-encoded. The difference only becomes measurable on real footage, as above.</p>
+    </div>
+
+    <p>To see edge264 at full size, the <a href="../h264-360/">360 video demo</a> decodes a 1920x1080 H.264 High recording straight into a &lt;canvas&gt;.</p>
+
+    <h2> Specifications : </h2>
+    <p>The specifications of the test sequences are : </p>
+    <table class="compare">
+        <thead>
+            <tr><th>File</th><th>Format</th><th>FileSize</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>testcard.mp4</td><td>H.264 Constrained Baseline in MP4, 320x180, 25 fps, 50 frames</td><td>49 Ko</td></tr>
+            <tr><td>testcard_high.mp4</td><td>H.264 High in MP4, 320x180, 25 fps, 50 frames: CABAC, 3 B pictures in a pyramid, 8x8 transform, JVT scaling matrices</td><td>55 Ko</td></tr>
+            <tr><td>Solver</td><td colspan="2">mm_solver_1.0.9</td></tr>
         </tbody>
     </table>
     <script src="https://registry.bevara.ddns.net/accessors/universal-video_1.js"></script>
