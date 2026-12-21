@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>OMAF 360 video in a canvas</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            color: #0b3d91;
+        }
+
+        code {
+            background: #eee;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+        }
+
+        canvas[is="universal-canvas_1"] {
+            display: block;
+            max-width: 768px;
+            max-height: 512px;
+            width: auto;
+            height: auto;
+        }
+
+        table {
+            width: 300px;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .total-row {
+            border-top: 2px solid black;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play an OMAF 360 video (HEVC, MP4) in a &lt;canvas&gt;</h1>
+    <p>OMAF (ISO/IEC 23090-2) describes 360-degree video in an MP4 file: the projection, how the picture is cut into regions, how the sphere is turned. This file is a cube map whose faces are packed out of order, turned, and surrounded by guard bands. <a href="https://github.com/Bevara/isobmff">isobmff_1</a> reads the description, <a href="https://github.com/Bevara/libde265">libde265_1</a> decodes the video, and the compositor puts each region back in its place on the sphere. Click the picture, then turn the view with the arrow keys.</p>
+    <canvas id="v360" is="universal-canvas_1" registry="https://registry.bevara.ddns.net" force using="mm_solver_1.0.11" with="isobmff_1;libde265_1" interactive width="960" height="540"></canvas>
+    <script>
+    /* data-url must be absolute: the compositor resolves it inside GPAC's own
+       virtual filesystem, where a relative path has nothing to resolve against. */
+    document.getElementById('v360').setAttribute('data-url', new URL('cmp-rwpk.mp4', location.href).href);
+    </script>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;canvas is="<a href="https://github.com/Bevara/player">universal-canvas_1</a>" registry="https://registry.bevara.ddns.net" force interactive
+     data-url="<a href="https://bevara.github.io/Showcase/omaf-360/cmp-rwpk.mp4">cmp-rwpk.mp4</a>" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.11</a>"
+     with="<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/libde265">libde265_1</a>"&gt; &lt;/canvas&gt;
+</code></pre>
+    <p>The file says by itself that it is spherical: nothing is added to its address. The scene is synthetic, drawn on the sphere by a script and encoded for this page; the player has not been tried on files made by other OMAF tools.</p>
+
+    <h2> Specifications : </h2>
+    <p>The specifications of the test sequence are : </p>
+    <table>
+        <colgroup><col><col></colgroup>
+        <tbody>
+            <tr><td>Format</td><td>MP4 (HEVC), OMAF cube map packed by regions</td></tr>
+            <tr><td>Size</td><td>1200x1216, 2 s</td></tr>
+            <tr><td>FileSize</td><td>224 Ko</td></tr>
+            <tr><td>Solver</td><td>mm_solver_1.0.11</td></tr>
+        </tbody>
+    </table>
+
+    <script src="https://registry.bevara.ddns.net/accessors/universal-canvas_1.js"></script>
+</body>
+
+</html>
