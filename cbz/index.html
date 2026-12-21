@@ -21,9 +21,16 @@
     <p>A comic book file is an archive of pictures, one per page, in the order of their names. Opened here with <a href="https://github.com/Bevara/libmupdf">libmupdf_1</a>, on <a href="https://mupdf.com/">MuPDF</a> (AGPL): the first page, at its own size.</p>
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard.cbz" using="mm_solver_minimal_1.0.1" with="libmupdf_1" alt="ZIP comic book" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard.cbt" using="mm_solver_minimal_1.0.1" with="libmupdf_1" alt="TAR comic book" />
+    <p>The archives in RAR and 7z go through <a href="https://github.com/Bevara/libarchive">libarchive_1</a>, which decodes no picture: it takes the first page out and hands it to the decoder of its format, here <a href="https://github.com/Bevara/libjpeg">libjpeg_1</a>, <a href="https://github.com/Bevara/libpng">libpng_1</a> or <a href="https://github.com/Bevara/libwebp">libwebp_1</a>.</p>
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard.cbr" using="mm_solver_minimal_1.0.1" with="libarchive_1;libjpeg_1;libpng_1;libwebp_1" alt="RAR 5 comic book" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard-rar4.cbr" using="mm_solver_minimal_1.0.1" with="libarchive_1;libjpeg_1;libpng_1;libwebp_1" alt="RAR 4 comic book" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard.cb7" using="mm_solver_minimal_1.0.1" with="libarchive_1;libjpeg_1;libpng_1;libwebp_1" alt="7z comic book" />
     <h2>Code snippet</h2>
     <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.cbz" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
      with="<a href="https://github.com/Bevara/libmupdf">libmupdf_1</a>"&gt; &lt;/img&gt;
+
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.cbr" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
+     with="<a href="https://github.com/Bevara/libarchive">libarchive_1</a>;<a href="https://github.com/Bevara/libjpeg">libjpeg_1</a>;<a href="https://github.com/Bevara/libpng">libpng_1</a>;<a href="https://github.com/Bevara/libwebp">libwebp_1</a>"&gt; &lt;/img&gt;
 </code></pre>
     <h2> Specifications : </h2>
     <table>
@@ -37,8 +44,20 @@
                 <td>Two PNG pages in a TAR archive. Page 9 comes first: page 10 is after it in the order of numbers, not of letters</td>
             </tr>
             <tr>
+                <td>testcard.cbr</td>
+                <td>Two JPEG pages in a RAR 5 archive, page 10 before page 9</td>
+            </tr>
+            <tr>
+                <td>testcard-rar4.cbr</td>
+                <td>Two PNG pages in a solid RAR 4 archive: the page shown is the second file, compressed as what differs from the other one</td>
+            </tr>
+            <tr>
+                <td>testcard.cb7</td>
+                <td>Two JPEG pages in a 7z archive (LZMA2)</td>
+            </tr>
+            <tr>
                 <td>Not read</td>
-                <td>CBR (RAR) and CB7 (7z) archives</td>
+                <td>Archives protected by a password or in several volumes, and CBA (ACE)</td>
             </tr>
         </tbody>
     </table>
