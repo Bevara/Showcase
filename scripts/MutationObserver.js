@@ -8,13 +8,47 @@
    * the registry had moved on, so every element it took over failed on a 404. */
   const REGISTRY = "https://registry.bevara.ddns.net";
   const REGISTRY_ACCESSORS = REGISTRY + "/accessors/";
-  const SOLVER = fetch(REGISTRY + "/accessors/index.json")
+  const INDEX = REGISTRY_ACCESSORS + "index.json";
+
+  /* First releases that look for their filters while they run. The solver then
+   * finds in the registry's index what the file holds, and the observer names
+   * no accessor: any format of the registry is decoded, not only those listed
+   * at the end of this file. That list is for an older solver, and for a
+   * browser that has no H.264 encoder to give the video back with. */
+  const DEFER_SINCE = { solver: "1.0.14", tags: "1.0.13" };
+  const atLeast = (version, since) => /^\d+\.\d+\.\d+$/.test(version || "")
+    && version.localeCompare(since, "en", { numeric: true }) >= 0;
+
+  /* {name, defer, deferVideo} */
+  const SOLVER = fetch(INDEX)
     .then(r => { if (!r.ok) throw new Error(r.status + " " + r.statusText); return r.json(); })
-    .then(index => {
+    .then(async index => {
       const rt = (index.runtimes || []).find(r => r.name === "bevara:mm_solver");
       if (!rt) throw new Error("the registry index lists no mm_solver");
-      return rt.file.replace(/\.wasm$/, "");
+      const defer = atLeast(rt.version, DEFER_SINCE.solver);
+      const tag = (index.tags || []).find(t => t.file === "universal-video_1.js");
+      return {
+        name: rt.file.replace(/\.wasm$/, ""),
+        defer: defer,
+        /* the video tag has to know about it too */
+        deferVideo: defer && !!tag && atLeast(tag.version, DEFER_SINCE.tags) && await encodesH264()
+      };
     });
+  /* Without deferred resolution: what the files of the demo take. */
+  const ACCESSORS = {
+    image: "libjxl_1",
+    audio: "liba52_1",
+    video: "ogg_1;vorbis_1;theora_1;isobmff_1;libx264_1;libopusenc_1",
+    canvas: "ogg_1;vorbis_1;theora_1"
+  };
+
+  async function encodesH264() {
+    try {
+      return (await VideoEncoder.isConfigSupported({ codec: "avc1.42E01E", width: 640, height: 480 })).supported;
+    } catch (e) {
+      return false;     // no WebCodecs, or a page not served over https
+    }
+  }
   SOLVER.catch(e => console.error("MutationObserver demo: cannot tell which solver to use (" + e.message + ")"));
 
 
@@ -239,6 +273,7 @@
     }
   }
 
+  /* el_with: the accessors, or null to let the solver find them */
   async function decode(el, el_using, el_with) {
     let js = null;
     let wasmBinaryFile = null;
@@ -251,8 +286,10 @@
     js = await addScriptDirectoryAndExtIfNeeded(scriptDirectory, el_using, ".js");
     wasmBinaryFile = await addScriptDirectoryAndExtIfNeeded(scriptDirectory, el_using, ".wasm");
 
-    const all_using = await Promise.all(el_with.split(';').map(x => addScriptDirectoryAndExtIfNeeded(scriptDirectory, x, ".wasm")));
-    dynamicLibraries = dynamicLibraries.concat(all_using);
+    if (el_with) {
+      const all_using = await Promise.all(el_with.split(';').map(x => addScriptDirectoryAndExtIfNeeded(scriptDirectory, x, ".wasm")));
+      dynamicLibraries = dynamicLibraries.concat(all_using);
+    }
 
     // Set source
     let src = el.getAttribute("src");
@@ -290,6 +327,9 @@
         canvas: el instanceof HTMLCanvasElement ? el : null
       },
       wasmBinaryFile: wasmBinaryFile,
+      /* patents="any" on the element allows the accessors whose codec requires
+       * a patent licence; the solver leaves them out otherwise */
+      defer: el_with ? undefined : { index: INDEX, patents: el.getAttribute("patents"), needs: [] },
       src: src,
       dst: el instanceof HTMLCanvasElement ? null : "out." + out,
       useWebcodec: false,
@@ -335,7 +375,8 @@
     }
     upgraded.setAttribute("is", "universal-video_1");
     upgraded.setAttribute("using", using);
-    upgraded.setAttribute("with", with_list);
+    /* a tag that names a registry and no accessor looks for them itself */
+    if (with_list) upgraded.setAttribute("with", with_list);
     /* The solver and the accessors come from the registry; force keeps the
      * decode in the pipeline even where the browser could play the source. */
     upgraded.setAttribute("registry", REGISTRY);
@@ -344,14 +385,15 @@
   }
 
   new MutationObserver(mutations => mutations.forEach(mutation => mutation.addedNodes.forEach(el => {
-    if (el instanceof HTMLImageElement || el instanceof HTMLPictureElement)
-      SOLVER.then(solver => decode(el, solver, "libjxl_1"));
-    else if(el instanceof HTMLAudioElement )
-      SOLVER.then(solver => decode(el, solver, "liba52_1"));
-    else if (el instanceof HTMLVideoElement)
-      SOLVER.then(solver => upgradeToUniversalVideo(el, solver,
-        "ogg_1;vorbis_1;theora_1;isobmff_1;libx264_1;libopusenc_1"));
-    else if( el instanceof HTMLCanvasElement)
-      SOLVER.then(solver => decode(el, solver, "ogg_1;vorbis_1;theora_1"));
+    const kind = el instanceof HTMLImageElement || el instanceof HTMLPictureElement ? "image"
+      : el instanceof HTMLAudioElement ? "audio" : el instanceof HTMLVideoElement ? "video"
+        : el instanceof HTMLCanvasElement ? "canvas" : null;
+    if (!kind) return;
+    SOLVER.then(solver => {
+      /* an element that names its accessors keeps them */
+      const named = el.getAttribute("with");
+      if (kind === "video") upgradeToUniversalVideo(el, solver.name, named || (solver.deferVideo ? null : ACCESSORS.video));
+      else decode(el, solver.name, named || (solver.defer ? null : ACCESSORS[kind]));
+    }, () => { });      // said once, above
   }))).observe(document.documentElement, { subtree: true, childList: true });
 }());
