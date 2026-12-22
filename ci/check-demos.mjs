@@ -70,25 +70,27 @@ const attrOf = (tag, name) => {
   return m ? m[1] : null;
 };
 
-/* The full solver the registry publishes now, for placeholders that do not
- * name one: from the index the build placed in accessors/, else the deployed
- * site's, else the registry's own. */
-let currentSolverCache;
-async function currentSolver() {
-  if (currentSolverCache !== undefined) return currentSolverCache;
-  const sources = [
-    async () => JSON.parse(await readFile(join(ROOT, 'accessors', 'index.json'), 'utf8')),
-    async () => BASE ? (await fetch(String(BASE).replace(/\/+$/, '') + '/accessors/index.json')).json() : null,
-    async () => (await fetch((process.env.BEVARA_REGISTRY || 'https://registry.bevara.ddns.net') + '/accessors/index.json')).json()
-  ];
-  for (const get of sources) {
+/* The solver webcodec/ picks for a placeholder that does not name one: the
+ * newest full solver that every accessor of the placeholder lists in "using",
+ * from the registry's index, as the page itself reads it. An accessor that is
+ * not published, or no common solver, leaves the newest solver of the registry,
+ * and the registry pass then says what is wrong. */
+let indexCache;
+async function solverFor(accessors) {
+  if (indexCache === undefined) {
     try {
-      const idx = await get();
-      const rt = idx && (idx.runtimes || []).find(r => r.name === 'bevara:mm_solver');
-      if (rt) return (currentSolverCache = rt.file.replace(/\.wasm$/, ''));
-    } catch {}
+      const r = await fetch((process.env.BEVARA_REGISTRY || 'https://registry.bevara.ddns.net') + '/accessors/index.json');
+      indexCache = r.ok ? await r.json() : null;
+    } catch { indexCache = null; }
   }
-  return (currentSolverCache = null);
+  if (!indexCache) return null;
+  const lists = accessors.map(a => ((indexCache.filters || []).find(f => f.file === a + '.wasm') || {}).using || []);
+  const version = (name) => Number(name.split('.').pop());
+  const common = (lists[0] || []).filter(name => /^mm_solver_1\.0\.\d+$/.test(name) && lists.every(l => l.includes(name)))
+    .sort((x, y) => version(y) - version(x))[0];
+  if (common) return common;
+  const rt = (indexCache.runtimes || []).find(r => r.name === 'bevara:mm_solver');
+  return rt ? rt.file.replace(/\.wasm$/, '') : null;
 }
 
 async function discover() {
@@ -117,11 +119,12 @@ async function discover() {
      * need the same files, so the copies and registry passes count them -
      * webcodec/ lost every decoder once without any check noticing. */
     for (const m of html.matchAll(/<[a-z][a-z0-9-]*\b[^>]*?\bdata-with="([^"]+)"[^>]*>/gi)) {
-      const using = attrOf(m[0], 'data-using') || await currentSolver();
+      const accessors = m[1].split(';').map(s => s.trim()).filter(Boolean);
+      const using = attrOf(m[0], 'data-using') || await solverFor(accessors);
       if (!using) continue;
       tags.push({
         raw: m[0], kind: 'slot', slot: true, using,
-        with: m[1].split(';').map(s => s.trim()).filter(Boolean),
+        with: accessors,
         scriptDirectory: null,
         /* the page gives its elements the registry */
         registry: process.env.BEVARA_REGISTRY || 'https://registry.bevara.ddns.net',

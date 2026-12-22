@@ -131,9 +131,16 @@
       /* The solver and the accessors come from the registry. */
       const REG = "https://registry.bevara.ddns.net";
       /* The solver's name carries its version, so it is read from the
-       * registry's index, not written here. */
+       * registry's index, not written here: the newest one that every accessor
+       * of the pipeline declares in its "using" list. The newest solver alone
+       * may not be declared by the accessors yet. */
       const index = await fetch(REG + "/accessors/index.json").then(r => r.json());
-      const SOLVER = index.runtimes.find(r => r.name === "bevara:mm_solver").file.replace(/\.wasm$/, "");
+      const solverFor = (accessors) => {
+        const lists = accessors.map(a => (index.filters.find(f => f.file === a + ".wasm") || {}).using || []);
+        const version = (name) => Number(name.split(".").pop());
+        return lists[0].filter(name => /^mm_solver_1\.0\.\d+$/.test(name) && lists.every(l => l.includes(name)))
+          .sort((x, y) => version(y) - version(x))[0];
+      };
       for (const slot of document.querySelectorAll(".slot")) {
         const progressive = "progressive" in slot.dataset;
         const status = slot.querySelector(".status");
@@ -166,7 +173,7 @@
         const timer = setInterval(tick, 1000);
         const v = document.createElement("video", { is: "universal-video_1" });
         v.setAttribute("is", "universal-video_1");
-        v.setAttribute("using", SOLVER);
+        v.setAttribute("using", solverFor(slot.dataset.with.split(";")));
         v.setAttribute("with", slot.dataset.with);
         v.setAttribute("registry", REG);
         v.setAttribute("force", "");
