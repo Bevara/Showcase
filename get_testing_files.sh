@@ -6,7 +6,9 @@
 # GitHub runners ("transfer closed with 34330247 bytes remaining") - the site
 # then served an 82 KB hevcds_720p30_2M.mp4 and a ServiceWorker package with
 # an empty video track, and hevc, hevc-canvas and ServiceWorker/360 broke with
-# a build marked green. Those two now come from the Bevara test signals.
+# a build marked green. Those two now come from the Bevara test signals, and so
+# do the three trailers of download.blender.org, which answered 403 to the
+# runners on 2026-12-21.
 set -e
 
 fetch() {   # <url> <file in test_sequences/>
@@ -19,11 +21,11 @@ fetch() {   # <url> <file in test_sequences/>
 TEST_SIGNALS=https://bevara.ddns.net/test-signals
 fetch https://samples.ffmpeg.org/A-codecs/AC3/Canyon-5.1-48khz-448kbit.ac3 Canyon-5.1-48khz-448kbit.ac3
 fetch https://jpegxl.info/images/zoltan-tasi-CLJeQCr2F_A-unsplash.jxl zoltan-tasi-CLJeQCr2F_A-unsplash.jxl
-fetch https://download.blender.org/peach/trailer/trailer_1080p.ogg trailer_1080p.ogg
-fetch https://download.blender.org/durian/trailer/Sintel_Trailer.480p.DivX_Plus_HD.mkv Sintel_Trailer.480p.DivX_Plus_HD.mkv
+fetch $TEST_SIGNALS/ogg/trailer_1080p.ogg trailer_1080p.ogg
+fetch $TEST_SIGNALS/sintel/Sintel_Trailer.480p.DivX_Plus_HD.mkv Sintel_Trailer.480p.DivX_Plus_HD.mkv
 fetch $TEST_SIGNALS/live360/NBA_score_table_2_hd.mp4 NBA_score_table_2_hd.mp4
 fetch $TEST_SIGNALS/HEVC/hevcds_720p30_2M.mp4 hevcds_720p30_2M.mp4
-fetch https://download.blender.org/durian/trailer/Sintel_Trailer.480p.DivX_Home_Theater.divx Sintel_Trailer.480p.DivX_Home_Theater.divx
+fetch $TEST_SIGNALS/sintel/Sintel_Trailer.480p.DivX_Home_Theater.divx Sintel_Trailer.480p.DivX_Home_Theater.divx
 fetch https://www.elecard.com/storage/video/CityHall_640x360.webm CityHall_640x360.webm
 fetch https://dl6.webmfiles.org/elephants-dream.webm elephants-dream.webm
 fetch https://dl.photoprism.app/samples/Formats/Video/H.266-VVC/NovosobornayaSquare_640x360.mp4 NovosobornayaSquare_640x360.mp4
