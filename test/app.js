@@ -24,8 +24,15 @@ const fileInput = el('file');
 
 // id ("libwebp_1") -> { formats, extensions, support, using, local }
 const accessorsById = {};
-// The two solvers, by the name pages give them ("mm_solver_1.0.9").
+// The newest of the two solvers, by the name pages give them ("mm_solver_1.0.9").
 const SOLVERS = { full: null, minimal: null };
+// First releases that look for their accessors while they run: given a
+// registry and no "with", the solver finds in the registry's index what the
+// file needs. Read from the index, like the solver's name.
+const DEFER_SINCE = { solver: '1.0.14', tags: '1.0.13' };
+let canDefer = false;
+const atLeast = (version, since) => /^\d+\.\d+\.\d+$/.test(version || '') &&
+    version.localeCompare(since, 'en', { numeric: true }) >= 0;
 
 // The extensions an accessor claims are in its capabilities, as the input
 // property GF_PROP_PID_FILE_EXT ("oga|spx|ogg|ogv").
@@ -57,6 +64,9 @@ const listReady = Promise.all([getJSON(REGISTRY_INDEX), getJSON(LOCAL_ACCESSORS)
             if (r.name === 'bevara:mm_solver_minimal') SOLVERS.minimal = module;
         }
         if (!SOLVERS.full) throw new Error('the registry index lists no mm_solver');
+        const solver = index.runtimes.find((r) => r.name === 'bevara:mm_solver');
+        const tags = (index.tags || []).find((t) => t.name === 'bevara:universal-tags');
+        canDefer = atLeast(solver.version, DEFER_SINCE.solver) && atLeast(tags?.version, DEFER_SINCE.tags);
         for (const f of index.filters || []) {
             accessorsById[f.file.replace(/\.wasm$/, '')] = {
                 formats: f.formats || [], extensions: extensionsOf(f.caps),
@@ -127,20 +137,33 @@ function tagFor(tracks, ext, ids) {
 // Which solver: an accessor's "using" list says which ones it loads with, and
 // that list is the contract. The compositor needs the full solver; a still
 // picture or a sound takes the light one when every accessor involved lists
-// it, and the full one otherwise.
+// it, and the full one otherwise. Of each, the newest version that they all
+// list: the registry's newest may not be declared by the accessors yet. With
+// no version in common, the registry's newest is returned, and the caller says
+// which accessors do not declare it.
 function solverFor(tag, ids) {
-    const all = (solver) => solver && ids.every((id) => accessorsById[id].using.includes(solver));
-    if (tag !== 'canvas' && all(SOLVERS.minimal)) return SOLVERS.minimal;
-    return SOLVERS.full;
+    const version = (name) => name.split('_').pop().split('.').map(Number);
+    const newer = (x, y) => {
+        const [a, b] = [version(x), version(y)];
+        return b[0] - a[0] || b[1] - a[1] || b[2] - a[2];
+    };
+    const lists = ids.map((id) => accessorsById[id].using);
+    const common = (pattern) => (lists[0] || [])
+        .filter((name) => pattern.test(name) && lists.every((l) => l.includes(name))).sort(newer)[0];
+    return (tag !== 'canvas' && common(/^mm_solver_minimal_\d+\.\d+\.\d+$/)) ||
+        common(/^mm_solver_\d+\.\d+\.\d+$/) || SOLVERS.full;
 }
 
+// accessors: null lets the solver find them (deferred resolution).
+// patents="any" then allows what naming an accessor allows: every one of the
+// registry, those whose codec requires a patent licence included.
 function buildTag(tag, url, accessors, solver) {
     // The compositor reads data-url, and only from an absolute address
     const source = tag === 'canvas' ? 'data-url' : 'src';
     const controls = tag === 'audio' ? ' controls' : '';
     const open = `<${tag} is="universal-${tag}_1" ${source}="${url}" using="${solver}" ` +
-        `with="${accessors.join(';')}" registry="${REGISTRY}" force` +
-        (accessors.some((id) => accessorsById[id] && accessorsById[id].local) ? ` script-directory="${SCRIPT_DIRECTORY}"` : '') +
+        (accessors ? `with="${accessors.join(';')}" ` : 'patents="any" ') + `registry="${REGISTRY}" force` +
+        (accessors?.some((id) => accessorsById[id] && accessorsById[id].local) ? ` script-directory="${SCRIPT_DIRECTORY}"` : '') +
         `${controls}>`;
     // <img> is void: giving it a closing tag would be invalid markup.
     return tag === 'img' ? open : `${open}</${tag}>`;
@@ -267,19 +290,7 @@ async function test(source) {
         return;
     }
 
-    // An accessor that does not list the solver was not built for it; say so
-    // rather than load it and fail somewhere less readable.
-    const strangers = accessors.filter((id) => !accessorsById[id].using.includes(solver));
-    if (strangers.length) {
-        setVerdict('no', `${strangers.join(', ')} does not declare ${solver} among the solvers it loads with, ` +
-            'so this combination cannot be assembled from the registry as it stands.');
-        offerIssue('report', source, ext, tracks, { accessors, solver });
-        return;
-    }
-
     if (source.local) currentUrl = source.url;
-    const markup = buildTag(tag, source.url, accessors, solver);
-    el('snippet').textContent = buildTag(tag, source.name, accessors, solver);
 
     // A plain element first: a browser that already reads the format would
     // display the preview on its own, and the accessors would get the
@@ -287,27 +298,101 @@ async function test(source) {
     setVerdict('busy', 'Analyzing the format and finding the right combination of accessors…');
     const native = await browserHandles(source.url, tag);
 
-    setVerdict('busy', `Decoding with ${accessors.join(', ')} on ${solver}…`);
-    el('preview-section').hidden = false;
-    const host = document.createElement('div');
-    host.innerHTML = markup;
-    el('preview').replaceChildren(host);
+    // The solver looks for the accessors itself, in the registry's index.
+    let used = null;
+    if (canDefer) {
+        el('r-libs').textContent = '';
+        el('r-solver').textContent = SOLVERS.full;
+        setVerdict('busy', `${SOLVERS.full} is looking for the accessors this file needs…`);
+        // GPAC reads the extension in the source's name, and a blob: address
+        // has none: the tags take the name after "#/".
+        const url = source.local ? `${source.url}#/${source.name.replace(/[^A-Za-z0-9._-]/g, '_')}` : source.url;
+        used = await decodeDeferred(tag, url, source.name, tracks);
+    }
 
-    // decodingPromise is not a verdict: it settles with the source when the
-    // tag steps aside, and resolves empty on formats that still display.
-    // What the element ends up holding is the only dependable signal.
-    const node = host.firstElementChild;
-    const decoded = await waitForOutput(node, tag);
+    // Otherwise, or if it found no way, name those that match the format: one
+    // that only exists here is not in that index.
+    if (!used) {
+        el('r-libs').textContent = accessors.join(', ') +
+            (localOnes.length ? ` (${localOnes.join(', ')}: local build, not in the registry yet)` : '');
+        el('r-solver').textContent = solver;
+        // An accessor that does not list the solver was not built for it; say
+        // so rather than load it and fail somewhere less readable.
+        const strangers = accessors.filter((id) => !accessorsById[id].using.includes(solver));
+        if (strangers.length) {
+            el('preview-section').hidden = true;
+            el('preview').replaceChildren();
+            setVerdict('no', `${strangers.join(', ')} does not declare ${solver} among the solvers it loads with, ` +
+                'so this combination cannot be assembled from the registry as it stands.');
+            offerIssue('report', source, ext, tracks, { accessors, solver });
+            return;
+        }
+        setVerdict('busy', `Decoding with ${accessors.join(', ')} on ${solver}…`);
+        const node = show(buildTag(tag, source.url, accessors, solver), buildTag(tag, source.name, accessors, solver));
+        // decodingPromise is not a verdict: it settles with the source when
+        // the tag steps aside, and resolves empty on formats that still
+        // display. What the element ends up holding is the only dependable
+        // signal.
+        if (await waitForOutput(node, tag, { tracks })) used = accessors;
+    }
 
-    if (decoded && !native) {
-        setVerdict('ok', `Supported — decoded with ${accessors.join(', ')}.`);
-    } else if (decoded) {
-        setVerdict('ok', 'Your browser already reads this format on its own.' +
+    if (used && !native) {
+        setVerdict('ok', `Supported — decoded with ${used.join(', ')}.`);
+    } else if (used) {
+        setVerdict('ok', 'Your browser already reads this format on its own. ' +
             `Bevara matters here for browsers that do not.`);
     } else {
         setVerdict('no', `${accessors.join(', ')} claims this format but produced nothing. ` +
             'That is an interesting finding: can you report it below?');
         offerIssue('report', source, ext, tracks, { accessors, solver });
+    }
+}
+
+// Puts the element on the page, and its markup next to it.
+function show(markup, snippet) {
+    el('snippet').textContent = snippet;
+    el('preview-section').hidden = false;
+    const host = document.createElement('div');
+    host.innerHTML = markup;
+    el('preview').replaceChildren(host);
+    return host.firstElementChild;
+}
+
+// Decodes without naming any accessor. Returns those the solver loaded, or
+// null when it found no way or nothing came out. The solver tells each of its
+// requests twice in a "bevaradefer" event: when it comes, and with "ms" once
+// it is dealt with.
+async function decodeDeferred(tag, url, name, tracks) {
+    const loaded = new Set();
+    let refused = false;
+    // When the last request was dealt with: a wrong choice (a demultiplexer
+    // that reads nothing in the file) asks for nothing more and shows nothing.
+    let pending = 0, idleSince = Infinity;
+    const IDLE = 10000;
+    const onRequest = ({ detail }) => {
+        pending = Math.max(0, pending + (detail.ms === undefined ? 1 : -1));
+        idleSince = pending ? Infinity : Date.now();
+        if (detail.ms === undefined) return;
+        if (detail.filter && detail.url) {
+            loaded.add(detail.url.split('/').pop().replace(/\.wasm$/, ''));
+            el('r-libs').textContent = [...loaded].join(', ');
+        }
+        // nothing opens the file itself: no use waiting for an output
+        if (detail.error && detail.type === 'file') refused = true;
+    };
+    window.addEventListener('bevaradefer', onRequest);
+    try {
+        const node = show(buildTag(tag, url, null, SOLVERS.full), buildTag(tag, name, null, SOLVERS.full));
+        // An <img> can show the source by itself before the solver is done:
+        // an output counts once an accessor was loaded for it.
+        const decoded = await waitForOutput(node, tag, {
+            tracks,
+            ready: () => loaded.size > 0,
+            stop: () => refused || Date.now() - idleSince > IDLE,
+        });
+        return decoded ? [...loaded] : null;
+    } finally {
+        window.removeEventListener('bevaradefer', onRequest);
     }
 }
 
@@ -322,8 +407,14 @@ async function browserHandles(url, tag) {
     probe.hidden = true;
     probe.src = url;
     document.body.appendChild(probe);
-    const handled = await waitForOutput(probe, tag, 6000);
+    const handled = await waitForOutput(probe, tag, { timeout: 6000 });
     probe.remove();
+    // Removed, a media element goes on downloading, and Chrome then keeps the
+    // solver waiting 20 s for the same address.
+    if (tag !== 'img') {
+        probe.removeAttribute('src');
+        probe.load();
+    }
     return handled;
 }
 
@@ -331,19 +422,25 @@ async function browserHandles(url, tag) {
 // readyState 1 on its audio track alone, so a video is judged on the
 // frame size: an Ogg whose Theora track never decodes still reports
 // readyState 4 from its Vorbis track.
-function waitForOutput(node, tag, timeout = 30000) {
+function waitForOutput(node, tag, { timeout = 30000, tracks = [], ready = () => true, stop = () => false } = {}) {
+    const small = tracks.some((t) => t['@type'] === 'Video' && Number(t.Width) === 320 && Number(t.Height) === 240);
     const done = () => {
         if (tag === 'img') return node.naturalWidth > 0;
         if (tag === 'video') return node.videoWidth > 0;
-        // A canvas nothing has drawn into keeps the 300x150 default; the
-        // compositor sizes it once it knows the video.
-        if (tag === 'canvas') return node.width !== 300 || node.height !== 150;
+        // A canvas nothing has drawn into keeps the 300x150 default. The
+        // compositor then makes it 0x0 and 320x240 while it starts, and gives
+        // it its size once it knows the video.
+        if (tag === 'canvas') {
+            return node.width > 0 && node.height > 0 && !(node.width === 300 && node.height === 150) &&
+                (small || !(node.width === 320 && node.height === 240));
+        }
         return node.readyState > 0;
     };
     return new Promise((resolve) => {
         const started = Date.now();
         const tick = () => {
-            if (done()) return resolve(true);
+            if (ready() && done()) return resolve(true);
+            if (stop()) return resolve(false);
             if (Date.now() - started > timeout) return resolve(false);
             setTimeout(tick, 250);
         };
