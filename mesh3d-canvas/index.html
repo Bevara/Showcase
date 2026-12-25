@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>STL, OBJ, PLY, glTF, 3MF, FBX, USDZ and LAZ 3D models in an interactive canvas</title>
+    <title>STL, OBJ, PLY, glTF, 3MF, FBX, USDZ, LAZ and CIF 3D models in an interactive canvas</title>
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <style>
         body {
@@ -71,7 +71,7 @@
 <body>
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Turn a 3D model by hand in a &lt;canvas&gt;</h1>
-    <p>STL, Wavefront OBJ, PLY, glTF 2.0, 3MF, FBX, USD (USDZ), and the laser surveys of LAS and LAZ. <a href="https://github.com/Bevara/mesh3d">mesh3d_1</a> reads the model and builds the compositor's scene graph from it - the same nodes that an <a href="../x3d/">X3D</a> file describes - which is rendered in 3D through WebGL. <strong>Drag in the picture to turn around the model, and use the wheel to come closer.</strong> The same module also draws these models as <a href="../mesh3d/">ordinary pictures</a>, without WebGL.</p>
+    <p>STL, Wavefront OBJ, PLY, glTF 2.0, 3MF, FBX, USD (USDZ), the laser surveys of LAS and LAZ, and the crystals and proteins of CIF. <a href="https://github.com/Bevara/mesh3d">mesh3d_1</a> reads the model and builds the compositor's scene graph from it - the same nodes that an <a href="../x3d/">X3D</a> file describes - which is rendered in 3D through WebGL. <strong>Drag in the picture to turn around the model, and use the wheel to come closer.</strong> The same module also draws these models as <a href="../mesh3d/">ordinary pictures</a>, without WebGL.</p>
     <nav aria-label="Models">
         <a href="?model=fox.glb">glTF (GLB)</a>
         <a href="?model=knot.stl">STL</a>
@@ -80,6 +80,7 @@
         <a href="?model=chain.3mf">3MF</a>
         <a href="?model=cube.fbx">FBX</a>
         <a href="?model=room.usdz">USDZ</a>
+        <a href="?model=4HHB.cif">CIF</a>
         <a href="?model=park.laz">LAZ</a>
     </nav>
     <canvas id="scene" is="universal-canvas_1" registry="https://registry.bevara.ddns.net" force using="mm_solver_1.0.15" with="mesh3d_1" interactive width="640" height="480"></canvas>
@@ -103,8 +104,8 @@
     <table>
         <colgroup><col><col></colgroup>
         <tbody>
-            <tr><td>Format</td><td>GLB with a texture and a skeleton: the Fox of Khronos&#39;s glTF sample assets (model CC0; rigging and animation by tomkranis, glTF conversion by @AsoboStudio and @scurest, CC BY 4.0); the same trefoil knot as a coloured binary STL, an OBJ with normals and a coloured PLY; a small room as USDZ, made of layers that reference one another; a coloured chain of the 3MF Consortium&#39;s samples (BSD-2-Clause, see <a href="LICENSE-3mf-samples">LICENSE-3mf-samples</a>); a textured cube saved as FBX 6.1 by 3ds Max 2009, from the tests of ufbx (MIT, see <a href="LICENSE-ufbx-samples">LICENSE-ufbx-samples</a>); a laser survey of 110,000 coloured points as LAZ, from the tests of PDAL (BSD, see <a href="LICENSE-pdal-samples">LICENSE-pdal-samples</a>)</td></tr>
-            <tr><td>FileSize</td><td>1709 Ko</td></tr>
+            <tr><td>Format</td><td>GLB with a texture and a skeleton: the Fox of Khronos&#39;s glTF sample assets (model CC0; rigging and animation by tomkranis, glTF conversion by @AsoboStudio and @scurest, CC BY 4.0); the same trefoil knot as a coloured binary STL, an OBJ with normals and a coloured PLY; a small room as USDZ, made of layers that reference one another; human haemoglobin (4HHB) from the Protein Data Bank (CC0) as CIF; a coloured chain of the 3MF Consortium&#39;s samples (BSD-2-Clause, see <a href="LICENSE-3mf-samples">LICENSE-3mf-samples</a>); a textured cube saved as FBX 6.1 by 3ds Max 2009, from the tests of ufbx (MIT, see <a href="LICENSE-ufbx-samples">LICENSE-ufbx-samples</a>); a laser survey of 110,000 coloured points as LAZ, from the tests of PDAL (BSD, see <a href="LICENSE-pdal-samples">LICENSE-pdal-samples</a>)</td></tr>
+            <tr><td>FileSize</td><td>2487 Ko</td></tr>
             <tr><td>Solver</td><td>mm_solver_1.0.15</td></tr>
         </tbody>
     </table>
