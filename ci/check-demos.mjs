@@ -428,6 +428,10 @@ async function checkDecode(demos, base) {
     let tags = [];
     try {
       await page.goto(base + '/' + d.name + '/', { waitUntil: 'load', timeout: 30000 });
+      /* webcodec/ creates its players once the registry's index has come: looked
+       * at too early, the page had none and failed without a reason. */
+      await page.waitForSelector('[is^="universal"], [is^="art-player"]', { timeout: 30000 })
+        .catch(() => { throw new Error('no Bevara element in the page after 30 s'); });
       await new Promise(r => setTimeout(r, 800));          // let the custom elements upgrade
       tags = await page.evaluate(`(${IN_PAGE})(${timeoutFor(d)})`);
       // canvas tags: screenshot the element and look for more than one colour.
