@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Display DXF drawings</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            color: #0b3d91;
+        }
+
+        code {
+            background: #eee;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+        }
+
+        img[is="universal-img_1"] {
+            display: block;
+            max-width: 768px;
+            max-height: 512px;
+            width: auto;
+            height: auto;
+        }
+
+        table {
+            width: 300px;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .total-row {
+            border-top: 2px solid black;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Display CAD drawings using the &lt;img&gt; tag</h1>
+    <p>DXF, the exchange format of AutoCAD and of most drawing programs, which no browser shows by itself. The model is drawn from above on a dark background, or the first sheet of paper when the model is empty: lines, hatches, texts, blocks, dimensions, layers and colours, from the first releases to that of 2018, in the text form or the binary one. Solids are not drawn, nor the pictures a drawing refers to. The file is read in this page and is not sent anywhere. Drawn here with <a href="https://github.com/Bevara/dxf">dxf_1</a></p>
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="plan.dxf" using="mm_solver_minimal_1.0.8" with="dxf_1" alt="DXF plan of a flat with its dimensions" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="flange.dxf" using="mm_solver_minimal_1.0.8" with="dxf_1" alt="Binary DXF drawing of a flange" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="entities.dxf" using="mm_solver_minimal_1.0.8" with="dxf_1" alt="DXF drawing with one of each entity" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="sheet.dxf" using="mm_solver_minimal_1.0.8" with="dxf_1" alt="DXF sheet of paper" />
+    <h2>Code snippet</h2>
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="plan.dxf" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+     with="<a href="https://github.com/Bevara/dxf">dxf_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="flange.dxf" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+     with="<a href="https://github.com/Bevara/dxf">dxf_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="entities.dxf" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+     with="<a href="https://github.com/Bevara/dxf">dxf_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="sheet.dxf" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+     with="<a href="https://github.com/Bevara/dxf">dxf_1</a>"&gt; &lt;/img&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>The specifications of the test sequence are : </p>
+    <table>
+        <colgroup>
+            <col>
+            <col>
+        </colgroup>
+        <tbody>
+            <tr>
+                <td>Format</td>
+                <td>Four invented drawings, made with <a href="https://ezdxf.mozman.at/">ezdxf</a>: the plan of a flat (release 2018), a flange (release 2000, binary), a board with one of each entity (release 2010) and a sheet of paper (release 2000). They are drawn 1600 pixels wide</td>
+            </tr>
+            <tr>
+                <td>FileSize</td>
+                <td>179 Ko</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_minimal_1.0.8</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>
+</body>
+
+</html>
