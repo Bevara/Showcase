@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>MXF in the video tag</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play MXF files using the &lt;video&gt; tag</h1>
+    <p>MXF (SMPTE ST 377) is the file of television production, of broadcast archives and of digital cinema: what professional cameras record and what editing stations exchange. No browser opens it. <a href="https://github.com/Bevara/mxfdmx">mxfdmx_1</a> finds the pictures and the sound, and gives them to the decoder of the codec inside: <a href="https://github.com/Bevara/libmpeg2">libmpeg2_1</a> for XDCAM and IMX, <a href="https://github.com/Bevara/openjpeg">openjpeg_1</a> for JPEG 2000, <a href="https://github.com/Bevara/prores">prores_1</a> for ProRes, <a href="https://github.com/Bevara/libdv">libdv_1</a> for DV. The pictures are then encoded to H.264 by <a href="https://github.com/Bevara/libx264">libx264_1</a>; those that are already in H.264 go through as they are.</p>
+    <table>
+        <tbody>
+        <tr>
+            <td>MPEG-2 4:2:2, 1280x720 at 50 pictures/s<br><small>as XDCAM HD422, sound in 24 bits &mdash; 1.55 Mo</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="xdcam_hd422.mxf" using="mm_solver_1.0.9" with="mxfdmx_1;libmpeg2_1;isobmff_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
+        </tr>
+        <tr>
+            <td>H.264, 1280x720<br><small>as XAVC, not encoded again &mdash; 0.94 Mo</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="avc_long.mxf" using="mm_solver_1.0.9" with="mxfdmx_1;isobmff_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
+        </tr>
+        <tr>
+            <td>JPEG 2000 4:2:2 in 10 bits, 640x360<br><small>as in archives and IMF &mdash; 1.22 Mo</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="j2k_422_10.mxf" using="mm_solver_1.0.9" with="mxfdmx_1;openjpeg_1;isobmff_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
+        </tr>
+        <tr>
+            <td>ProRes 422, 640x360<br><small>sound in 24 bits &mdash; 1.85 Mo</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="prores.mxf" using="mm_solver_1.0.9" with="mxfdmx_1;prores_1;isobmff_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>Code snippet</h2>
+    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" force src="xdcam_hd422.mxf" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.9</a>"
+        with="<a href="https://github.com/Bevara/mxfdmx">mxfdmx_1</a>;<a href="https://github.com/Bevara/libmpeg2">libmpeg2_1</a>;<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>;<a href="https://github.com/Bevara/libopusenc">libopusenc_1</a>" use-worker controls&gt; &lt;/video&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>The clips are FFmpeg's <code>testsrc2</code> pattern (<code>gen_mxf_samples.sh</code>). The demultiplexer was written for this player. On 29 files, 12 of them from Avid, Sony, Omneon and other makers, it finds the same bytes, pictures and samples of sound as FFmpeg. The pictures of digital cinema, in XYZ colours, are read too. Not supported: DNxHD, DVCPRO50 and HD, uncompressed pictures, encrypted files, and clips whose tracks are in separate files.</p>
+    <table style="width: 300px">
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>4, 1 to 2 s each</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_1.0.9</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-video_1.js"></script>
+</body>
+</html>

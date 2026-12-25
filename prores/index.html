@@ -41,7 +41,7 @@
 </code></pre>
     <p><code>libopusenc_1</code> is for the sound, if there is any.</p>
     <h2> Specifications : </h2>
-    <p>The clips are FFmpeg's <code>testsrc2</code> pattern (<code>gen_prores_samples.sh</code>). The decoder was written from SMPTE RDD 36. On 29 files, some of them from Apple's encoder, no sample differs from FFmpeg's by more than one unit of 10 or 12 bits. The pictures shown here are reduced to 8 bits and 4:2:0, and the alpha channel is dropped. Not supported: ProRes RAW, and ProRes in MXF files.</p>
+    <p>The clips are FFmpeg's <code>testsrc2</code> pattern (<code>gen_prores_samples.sh</code>). The decoder was written from SMPTE RDD 36. On 29 files, some of them from Apple's encoder, no sample differs from FFmpeg's by more than one unit of 10 or 12 bits. The pictures shown here are reduced to 8 bits and 4:2:0, and the alpha channel is dropped. Not supported: ProRes RAW. ProRes in MXF files is read through <a href="../mxf/">another demultiplexer</a>.</p>
     <table style="width: 300px">
         <tbody>
             <tr>
