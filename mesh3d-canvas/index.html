@@ -83,7 +83,7 @@
         <a href="?model=4HHB.cif">CIF</a>
         <a href="?model=park.laz">LAZ</a>
     </nav>
-    <canvas id="scene" is="universal-canvas_1" registry="https://registry.bevara.ddns.net" force using="mm_solver_1.0.15" with="mesh3d_1" interactive width="640" height="480"></canvas>
+    <canvas id="scene" is="universal-canvas_1" registry="https://registry.bevara.ddns.net" force using="mm_solver_1.0.17" with="mesh3d_1" interactive width="640" height="480"></canvas>
     <script>
     /* Only the models of this page: the name comes from the address. */
     const links = [...document.querySelectorAll('nav a')];
@@ -96,7 +96,7 @@
     document.getElementById('scene').setAttribute('data-url', new URL(model, location.href).href);
     </script>
     <h2>Code snippet</h2>
-    <pre><code>&lt;canvas is="<a href="https://github.com/Bevara/player">universal-canvas_1</a>" registry="https://registry.bevara.ddns.net" force data-url="<a href="fox.glb">fox.glb</a>" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.15</a>"
+    <pre><code>&lt;canvas is="<a href="https://github.com/Bevara/player">universal-canvas_1</a>" registry="https://registry.bevara.ddns.net" force data-url="<a href="fox.glb">fox.glb</a>" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.17</a>"
         with="<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>" interactive&gt; &lt;/canvas&gt;
 </code></pre>
     <h2> Specifications : </h2>
@@ -106,7 +106,7 @@
         <tbody>
             <tr><td>Format</td><td>GLB with a texture and a skeleton: the Fox of Khronos&#39;s glTF sample assets (model CC0; rigging and animation by tomkranis, glTF conversion by @AsoboStudio and @scurest, CC BY 4.0); the same trefoil knot as a coloured binary STL, an OBJ with normals and a coloured PLY; a small room as USDZ, made of layers that reference one another; human haemoglobin (4HHB) from the Protein Data Bank (CC0) as CIF; a coloured chain of the 3MF Consortium&#39;s samples (BSD-2-Clause, see <a href="LICENSE-3mf-samples">LICENSE-3mf-samples</a>); a textured cube saved as FBX 6.1 by 3ds Max 2009, from the tests of ufbx (MIT, see <a href="LICENSE-ufbx-samples">LICENSE-ufbx-samples</a>); a laser survey of 110,000 coloured points as LAZ, from the tests of PDAL (BSD, see <a href="LICENSE-pdal-samples">LICENSE-pdal-samples</a>)</td></tr>
             <tr><td>FileSize</td><td>2487 Ko</td></tr>
-            <tr><td>Solver</td><td>mm_solver_1.0.15</td></tr>
+            <tr><td>Solver</td><td>mm_solver_1.0.17</td></tr>
         </tbody>
     </table>
     <script src="https://registry.bevara.ddns.net/accessors/universal-canvas_1.js"></script>

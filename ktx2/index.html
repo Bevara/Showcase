@@ -17,12 +17,12 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Display KTX2 and Basis Universal textures using the &lt;img&gt; tag</h1>
     <p>Basis Universal is the compressed texture format of 3D on the web: glTF models carry their textures in KTX2 files whose Basis data a GPU-side transcoder turns into ETC, ASTC or BC blocks. Browsers do not show these files as images. Decoded here with <a href="https://github.com/Bevara/libbasis">libbasis_1</a>, on Binomial's transcoder (Basis Universal 2.50): the full-resolution picture of the first layer and face, alpha dropped. HDR textures are shown as an image viewer shows them at exposure 0: values clamped to [0, 1], then the sRGB curve.</p>
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_etc1s.ktx2" using="mm_solver_minimal_1.0.1" with="libbasis_1" alt="KTX2 texture, ETC1S" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_uastc.ktx2" using="mm_solver_minimal_1.0.1" with="libbasis_1" alt="KTX2 texture, UASTC LDR 4x4" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_xuastc_6x6.ktx2" using="mm_solver_minimal_1.0.1" with="libbasis_1" alt="KTX2 texture, XUASTC LDR 6x6" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="desk_uastc_hdr_6x6i.ktx2" using="mm_solver_minimal_1.0.1" with="libbasis_1" alt="KTX2 HDR texture, UASTC HDR 6x6" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_etc1s.ktx2" using="mm_solver_minimal_1.0.8" with="libbasis_1" alt="KTX2 texture, ETC1S" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_uastc.ktx2" using="mm_solver_minimal_1.0.8" with="libbasis_1" alt="KTX2 texture, UASTC LDR 4x4" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_xuastc_6x6.ktx2" using="mm_solver_minimal_1.0.8" with="libbasis_1" alt="KTX2 texture, XUASTC LDR 6x6" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="desk_uastc_hdr_6x6i.ktx2" using="mm_solver_minimal_1.0.8" with="libbasis_1" alt="KTX2 HDR texture, UASTC HDR 6x6" />
     <h2>Code snippet</h2>
-    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard_etc1s.ktx2" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard_etc1s.ktx2" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/libbasis">libbasis_1</a>"&gt; &lt;/img&gt;
 </code></pre>
     <h2> Specifications : </h2>

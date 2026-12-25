@@ -59,12 +59,12 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Display NIfTI volumes using the &lt;img&gt; tag</h1>
     <p>NIfTI is the usual format of brain imaging research, and no browser shows it by itself. The middle slices are drawn side by side, axial, coronal and sagittal, in radiological convention: the patient's right is on the left of the first two. A compressed volume (<code>.nii.gz</code>) is inflated on the way, and nothing leaves the page. This is a view of the file, not for diagnosis. Drawn here with <a href="https://github.com/Bevara/nifti">nifti_1</a></p>
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="brain.nii.gz" using="mm_solver_minimal_1.0.1" with="nifti_1" alt="NIfTI volume of a brain, compressed: axial, coronal and sagittal slices" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="anatomical.nii" using="mm_solver_minimal_1.0.1" with="nifti_1" alt="NIfTI volume of the middle of a brain: axial, coronal and sagittal slices" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="brain.nii.gz" using="mm_solver_minimal_1.0.8" with="nifti_1" alt="NIfTI volume of a brain, compressed: axial, coronal and sagittal slices" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="anatomical.nii" using="mm_solver_minimal_1.0.8" with="nifti_1" alt="NIfTI volume of the middle of a brain: axial, coronal and sagittal slices" />
     <h2>Code snippet</h2>
-    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="brain.nii.gz" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="brain.nii.gz" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/nifti">nifti_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="anatomical.nii" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="anatomical.nii" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/nifti">nifti_1</a>"&gt; &lt;/img&gt;
 </code></pre>
     <h2> Specifications : </h2>
@@ -85,7 +85,7 @@
             </tr>
             <tr>
                 <td>Solver</td>
-                <td>mm_solver_minimal_1.0.1</td>
+                <td>mm_solver_minimal_1.0.8</td>
             </tr>
         </tbody>
     </table>
