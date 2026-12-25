@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg [ <!ENTITY play "<path d='M-9,-14 L15,0 L-9,14 Z' fill='#ffd23f'/>"> ]>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 300" style="background-color: #f4f7fb">
+  <style>
+    .frame { fill: none; stroke: #0b3d91; stroke-width: 2 }
+    text { font-family: sans-serif; font-size: 11px; fill: #333 }
+    #title { font-family: serif; font-weight: bold; font-size: 18px; fill: #0b3d91 }
+  </style>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f6fb2"/><stop offset=".5" stop-color="#7bdcb5"/><stop offset="1" stop-color="#ffd23f"/>
+    </linearGradient>
+    <radialGradient id="ball" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#e8505b"/><stop offset="1" stop-color="#5a0f1c"/>
+    </radialGradient>
+    <pattern id="checks" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="5" height="5" fill="#0b3d91"/><rect x="5" y="5" width="5" height="5" fill="#0b3d91"/>
+    </pattern>
+    <clipPath id="star"><path d="M50,5 61,38 96,38 68,59 78,92 50,72 22,92 32,59 4,38 39,38Z"/></clipPath>
+    <mask id="fade"><rect width="100" height="70" fill="url(#white)"/></mask>
+    <linearGradient id="white"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 10,5 0,10Z" fill="#e8505b"/></marker>
+  </defs>
+  <rect class="frame" x="4" y="4" width="392" height="292" rx="12"/>
+  <text id="title" x="200" y="28" text-anchor="middle">SVG test card</text>
+  <g transform="translate(20 45)"><rect width="100" height="70" fill="url(#sky)"/><text y="84">linear gradient</text></g>
+  <g transform="translate(150 45)"><circle cx="50" cy="35" r="35" fill="url(#ball)"/><text x="10" y="84">radial gradient</text></g>
+  <g transform="translate(280 45)"><rect width="100" height="70" fill="url(#checks)" mask="url(#fade)"/><text y="84">pattern, mask</text></g>
+  <g transform="translate(20 145)"><rect width="100" height="100" fill="url(#sky)" clip-path="url(#star)"/><text x="30" y="108">clip path</text></g>
+  <g transform="translate(150 145)" fill="none" stroke-width="5">
+    <path d="M5,90 C5,0 95,100 95,10" stroke="#1f6fb2" stroke-dasharray="12 6" marker-end="url(#arrow)"/>
+    <path d="M10,20 A25,15 -20 1 1 50,40" stroke="#28a05a" stroke-linecap="round"/>
+    <text x="0" y="108">dashes, arc, marker</text></g>
+  <g transform="translate(280 145)"><g id="button"><circle cx="50" cy="45" r="28" fill="#1f6fb2" fill-opacity=".8"/><g transform="translate(50 45)">&play;</g></g>
+    <use xlink:href="#button" transform="translate(58 52) scale(.5)" opacity=".6"/><text y="108">entity, use, opacity</text></g>
+  <text x="200" y="284" text-anchor="middle">é à ü ß Ω я — <tspan font-family="monospace" fill="#e8505b">monospace</tspan> <tspan font-style="italic" font-weight="bold">bold italic</tspan></text>
+</svg>
