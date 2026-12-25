@@ -52,14 +52,14 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Render an X3D scene into a &lt;canvas&gt;</h1>
     <p>X3D (ISO/IEC 19775) is the XML successor of <a href="../vrml/">VRML97</a>: the same scene graph, written as elements and attributes. <a href="https://github.com/Bevara/btplay">btplay_1</a> parses the file into the compositor's scene graph, which renders it in 3D through WebGL. The crystal turns because the scene says so - a <code>TimeSensor</code> drives an <code>OrientationInterpolator</code>, routed to the rotation of a <code>Transform</code> - and no script of the page is involved. Drag in the picture to turn around the scene.</p>
-    <canvas id="scene" is="universal-canvas_1" registry="https://registry.bevara.ddns.net" force using="mm_solver_1.0.9" with="btplay_1" interactive width="320" height="240"></canvas>
+    <canvas id="scene" is="universal-canvas_1" registry="https://registry.bevara.ddns.net" force using="mm_solver_1.0.15" with="btplay_1" interactive width="320" height="240"></canvas>
     <script>
     /* data-url must be absolute: the compositor resolves it inside GPAC's own
        virtual filesystem, where a relative path has nothing to resolve against. */
     document.getElementById('scene').setAttribute('data-url', new URL('scene.x3d', location.href).href);
     </script>
     <h2>Code snippet</h2>
-    <pre><code>&lt;canvas is="<a href="https://github.com/Bevara/player">universal-canvas_1</a>" registry="https://registry.bevara.ddns.net" force data-url="<a href="scene.x3d">scene.x3d</a>" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.9</a>"
+    <pre><code>&lt;canvas is="<a href="https://github.com/Bevara/player">universal-canvas_1</a>" registry="https://registry.bevara.ddns.net" force data-url="<a href="scene.x3d">scene.x3d</a>" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.15</a>"
         with="<a href="https://github.com/Bevara/btplay">btplay_1</a>" interactive&gt; &lt;/canvas&gt;
 </code></pre>
     <h2> Specifications : </h2>
@@ -69,7 +69,7 @@
         <tbody>
             <tr><td>Format</td><td>X3D 3.0, XML encoding, written for this demo</td></tr>
             <tr><td>FileSize</td><td>7 Ko</td></tr>
-            <tr><td>Solver</td><td>mm_solver_1.0.9</td></tr>
+            <tr><td>Solver</td><td>mm_solver_1.0.15</td></tr>
         </tbody>
     </table>
     <script src="https://registry.bevara.ddns.net/accessors/universal-canvas_1.js"></script>
