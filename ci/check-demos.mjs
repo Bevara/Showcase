@@ -28,6 +28,9 @@
  *   node ci/check-demos.mjs --tags ../Editor/Interface/player/build/dist
  *                    # the registry's tag scripts replaced by a local build,
  *                    # to check a new version of them before publishing it
+ *   node ci/check-demos.mjs --solvers ../solver/build
+ *                    # the same for solvers the registry does not serve yet:
+ *                    # every pass takes them from that directory
  *
  * Writes JUnit XML to ci/showcase-results.xml and exits non-zero on failure.
  */
@@ -61,6 +64,9 @@ const ONLY = flag('only') ? String(flag('only')).split(',').map(s => s.trim()) :
 const BASE = flag('base');
 const COPIES_ONLY = argv.includes('--copies-only');
 const TAGS_DIR = flag('tags') ? resolve(String(flag('tags'))) : null;
+const SOLVERS_DIR = flag('solvers') ? resolve(String(flag('solvers'))) : null;
+/* A solver of --solvers: the registry cannot know it yet. */
+const isLocalSolver = (name) => !!SOLVERS_DIR && /^mm_solver[\w.]*$/.test(name) && existsSync(join(SOLVERS_DIR, name + '.wasm'));
 
 /* ---------- discovery ---------- */
 
@@ -166,6 +172,7 @@ async function checkCopies(demos) {
       if (t.registry) {
         const sd = t.scriptDirectory && !/^https?:/i.test(t.scriptDirectory) ? t.scriptDirectory : null;
         for (const f of need) {
+          if (isLocalSolver(f.replace(/\.(js|wasm)$/, ''))) continue;
           if (sd && await present(localDir(d.name, sd), f)) continue;
           if (!(await inRegistry(t.registry, f))) missing.push(f);
         }
@@ -176,6 +183,7 @@ async function checkCopies(demos) {
        * the registry, its tag predating registry="..." - must serve them all. */
       if (t.scriptDirectory && /^https?:/i.test(t.scriptDirectory)) {
         for (const f of need) {
+          if (isLocalSolver(f.replace(/\.(js|wasm)$/, ''))) continue;
           const url = t.scriptDirectory.replace(/\/*$/, '/') + f;
           if (!seen.has(url)) seen.set(url, fetch(url, { method: 'HEAD' }).then(r => r.ok, () => false));
           if (!(await seen.get(url))) missing.push(f);
@@ -234,6 +242,7 @@ async function checkRegistry(demos) {
           continue;
         }
         const using = entry.using || [];
+        if (isLocalSolver(t.using)) continue;      // the registry cannot declare it yet
         if (using.length && !using.includes(t.using)) {
           bad.push(`${a} (${entry.name}@${entry.version}) does not list ${t.using}; it supports ${using.join(', ')}`);
         }
@@ -391,21 +400,28 @@ async function checkDecode(demos, base) {
     ]
   });
   const results = [];
-  for (const d of demos) {
+  /* A decode that ran out of time gets one more go, after all the others: on
+   * build #71 a single demo (evc) hung on a request the registry never
+   * answered, and the page had not changed since the last green build. A demo
+   * that is really broken fails twice. */
+  const queue = [...demos], retried = new Set();
+  for (const d of queue) {
     const page = await browser.newPage();
     const errors = [];
     page.on('console', m => { if (m.type() === 'error' && m.text().trim()) errors.push(m.text().slice(0, 200)); });
     page.on('pageerror', e => errors.push('pageerror: ' + String(e.message).slice(0, 200)));
     page.on('requestfailed', r => errors.push('request failed: ' + r.url().replace(base, '') + ' ' + (r.failure()?.errorText || '')));
-    if (TAGS_DIR) {
-      /* --tags: the tag scripts the pages take from the registry are served
-       * from a local build instead, everything else goes through. */
+    if (TAGS_DIR || SOLVERS_DIR) {
+      /* --tags, --solvers: the tag scripts and solvers the pages take from the
+       * registry are served from a local build instead, everything else goes
+       * through. */
       await page.setRequestInterception(true);
       page.on('request', async (req) => {
-        const m = /\/accessors\/((?:universal-[a-z]+|art-player)_\d+\.js)(?:[?#]|$)/.exec(req.url());
-        const file = m && join(TAGS_DIR, m[1]);
+        const m = /\/accessors\/((universal-[a-z]+|art-player|mm_solver[\w.]*)\w*\.(js|wasm))(?:[?#]|$)/.exec(req.url());
+        const dir = m && (m[2].startsWith('mm_solver') ? SOLVERS_DIR : TAGS_DIR);
+        const file = dir && join(dir, m[1]);
         if (file && existsSync(file)) {
-          req.respond({ status: 200, contentType: 'text/javascript', headers: { 'Access-Control-Allow-Origin': '*' }, body: await readFile(file) });
+          req.respond({ status: 200, contentType: m[3] === 'js' ? 'text/javascript' : 'application/wasm', headers: { 'Access-Control-Allow-Origin': '*' }, body: await readFile(file) });
         } else req.continue();
       });
     }
@@ -458,6 +474,12 @@ async function checkDecode(demos, base) {
     }
     await page.close();
     const ok = tags.length > 0 && tags.every(t => t.ok);
+    if (!ok && !retried.has(d) && !knownIn('decode', d.name) && tags.some(t => /timed out|timeout/i.test(t.why || ''))) {
+      retried.add(d);
+      queue.push(d);
+      process.stdout.write('  again ' + d.name + '  ran out of time, tried again at the end\n');
+      continue;
+    }
     results.push({ name: d.name, ok, tags, errors: [...new Set(errors)].slice(0, 4) });
     const weak = tags.find(t => t.how && t.how.includes('not painted'));
     process.stdout.write((ok ? '  ok   ' : '  FAIL ') + d.name +

@@ -28,6 +28,7 @@ fetch $TEST_SIGNALS/sintel/Sintel_Trailer.480p.DivX_Home_Theater.divx Sintel_Tra
 fetch $TEST_SIGNALS/AV1/CityHall_640x360.webm CityHall_640x360.webm
 fetch $TEST_SIGNALS/webm/elephants-dream.webm elephants-dream.webm
 fetch $TEST_SIGNALS/VVC/NovosobornayaSquare_640x360.mp4 NovosobornayaSquare_640x360.mp4
+fetch $TEST_SIGNALS/VP9/UshaikaRiverEmb_640x360.webm UshaikaRiverEmb_640x360.webm
 
 # The two ServiceWorker demos are MP4 files that carry their own page, tag
 # script, solver and accessors as items: that is the point of the demo, the

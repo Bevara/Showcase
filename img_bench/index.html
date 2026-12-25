@@ -108,7 +108,7 @@
                 const previewEl_wasm = document.getElementById('wasm_preview');
 
                 previewEl_native.innerHTML = `<img id="nativeimg" src="../test_sequences/zoltan-tasi-CLJeQCr2F_A-unsplash.jxl" />`;
-                previewEl_wasm.innerHTML = `<img is="universal-img_1" registry="https://registry.bevara.ddns.net" force id="wasmimg" src="../test_sequences/zoltan-tasi-CLJeQCr2F_A-unsplash_1080p.jxl" using="mm_solver_minimal_1.0.1" with="libjxl_1" bench/>`;
+                previewEl_wasm.innerHTML = `<img is="universal-img_1" registry="https://registry.bevara.ddns.net" force id="wasmimg" src="../test_sequences/zoltan-tasi-CLJeQCr2F_A-unsplash.jxl" using="mm_solver_minimal_1.0.1" with="libjxl_1" bench/>`;
 
                 const resultEl_wasm = document.getElementById('result_wasm');
                 const resultEl_native = document.getElementById('result_native');
@@ -155,9 +155,9 @@ Total time (download + decode + display): ${displayTime.toFixed(0)} µs
                 imgWasm.onload = async () => {
                     const decodeStart = performance.now();
                     if (imgWasm._decodingPromise) {
+                        imgWasm.onload = null;      // the decoded picture loads too
                         imgWasm._decodingPromise.then(() => {
                             const decodeEnd = performance.now();
-                            imgWasm._decodingPromise = null;
 
                             try {
 
