@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A DICOM MRI in an &lt;img&gt; tag, with its metadata</title>
+    <meta name="description" content="An MRI in DICOM and JPEG 2000, decoded in your browser by three separate filters.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="A DICOM MRI in an &lt;img&gt; tag, with its metadata">
+    <meta property="og:description" content="An MRI in DICOM and JPEG 2000, decoded in your browser by three separate filters.">
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 960px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; line-height: 1.25; }
+        a { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        pre { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+        .scan { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
+        .picture { position: relative; flex: 1 1 420px; min-width: 0; background: #000; aspect-ratio: 1; }
+        .picture img { display: block; width: 100%; height: auto; }
+        .scale { position: absolute; right: 4%; bottom: 3%; border-bottom: 3px solid #fff; color: #fff; font-size: 0.85rem; text-align: center; }
+        .facts { flex: 1 1 300px; min-width: 0; }
+        .facts h2 { margin-top: 0; }
+        .facts th { width: 45%; font-weight: 600; }
+        .chain { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: stretch; padding: 0; list-style: none; }
+        .chain li { flex: 1 1 200px; border: 1px solid #0b3d91; border-radius: 6px; padding: 0.75rem 1rem; background: #fff; }
+        .chain strong { display: block; }
+        details { margin-top: 1.5rem; }
+        summary { cursor: pointer; font-weight: 600; }
+        .fields { max-height: 28rem; overflow: auto; margin-top: 0.75rem; font-size: 0.9rem; }
+    </style>
+</head>
+
+<body>
+    <a href="../">&larr; All the demos</a>
+    <h1>A DICOM MRI in an &lt;img&gt; tag, with its metadata</h1>
+    <p>No major browser opens DICOM, the file format of medical imaging. This one is an MRI of a shoulder, compressed in JPEG 2000. It is decoded on this page, in your browser, with nothing to install.</p>
+
+    <div class="scan">
+        <div class="picture">
+            <img id="mri" is="universal-img_1" registry="https://registry.bevara.ddns.net" src="MR2_J2KR.dcm" using="mm_solver_minimal_1.0.8" with="dicom_1;greywin_1;openjpeg_1" alt="MRI of a shoulder: the head of the humerus, seen from the front" />
+            <div class="scale" id="scale" hidden></div>
+        </div>
+        <div class="facts">
+            <h2>What the file says</h2>
+            <table>
+                <tbody id="facts">
+                    <tr><td>Reading the metadata&hellip;</td></tr>
+                </tbody>
+            </table>
+            <p id="scale-note" hidden>The scale on the picture is computed from the pixel spacing in the file.</p>
+        </div>
+    </div>
+
+    <details>
+        <summary id="count">All the fields of the file</summary>
+        <div class="fields">
+            <table>
+                <thead><tr><th>Tag</th><th>Name</th><th>Value</th></tr></thead>
+                <tbody id="fields"></tbody>
+            </table>
+        </div>
+    </details>
+
+    <h2>Three filters, connected</h2>
+    <ol class="chain">
+        <li><strong>1. Read</strong><a href="https://github.com/Bevara/dicom">dicom_1</a> reads the file and its metadata, and takes out the compressed picture.</li>
+        <li><strong>2. Decode</strong><a href="https://github.com/Bevara/openjpeg">openjpeg_1</a> decodes the JPEG 2000 picture. The same module opens <a href="../jpeg2000/">any JPEG 2000 image</a>.</li>
+        <li><strong>3. Adjust the greys</strong><a href="https://github.com/Bevara/greywin">greywin_1</a> turns the 12 bits of the scanner into the 8 bits of a screen, with the window given in the file.</li>
+    </ol>
+    <p>The JPEG 2000 decoder is <a href="https://github.com/uclouvain/openjpeg">OpenJPEG</a>, developed at UCLouvain in Belgium with its contributors. The filters are connected by <a href="https://github.com/gpac/gpac">GPAC</a>.</p>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;img id="mri" is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net"
+     src="MR2_J2KR.dcm" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+     with="dicom_1;greywin_1;openjpeg_1"&gt;
+
+&lt;script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"&gt;&lt;/script&gt;
+&lt;script type="module"&gt;
+  const { common, dicom } = await document.getElementById('mri').metadata();
+  common.make;                  // "Philips"
+  dicom['00280030'].Value;      // pixel spacing, in millimetres
+&lt;/script&gt;</code></pre>
+    <p><code>metadata()</code> gives the fields as the DICOM JSON model of the standard (PS3.18, Annex F).</p>
+
+    <h2>The file</h2>
+    <p><code>MR2_J2KR.dcm</code> is a test file from <a href="https://github.com/pydicom/pydicom-data">pydicom-data</a>, taken from the compressed samples of NEMA's Working Group 4. The patient name it carries is a test name. This page is a demo, not a medical device: do not use it for a diagnosis.</p>
+
+    <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>
+    <script>
+        /* The names of the fields this file has, from the DICOM dictionary (PS3.6):
+         * the JSON model gives the tags only. */
+        const NAMES = {
+            "00080005": "Specific Character Set",
+            "00080008": "Image Type",
+            "00080012": "Instance Creation Date",
+            "00080013": "Instance Creation Time",
+            "00080014": "Instance Creator UID",
+            "00080016": "SOP Class UID",
+            "00080018": "SOP Instance UID",
+            "00080020": "Study Date",
+            "00080021": "Series Date",
+            "00080030": "Study Time",
+            "00080031": "Series Time",
+            "00080050": "Accession Number",
+            "00080060": "Modality",
+            "00080070": "Manufacturer",
+            "00080080": "Institution Name",
+            "00080090": "Referring Physician's Name",
+            "00080201": "Timezone Offset From UTC",
+            "00081030": "Study Description",
+            "00081090": "Manufacturer's Model Name",
+            "00082111": "Derivation Description",
+            "00082112": "Source Image Sequence",
+            "00100010": "Patient's Name",
+            "00100020": "Patient ID",
+            "00100030": "Patient's Birth Date",
+            "00100040": "Patient's Sex",
+            "00101030": "Patient's Weight",
+            "00180020": "Scanning Sequence",
+            "00180021": "Sequence Variant",
+            "00180022": "Scan Options",
+            "00180023": "MR Acquisition Type",
+            "00180050": "Slice Thickness",
+            "00180080": "Repetition Time",
+            "00180081": "Echo Time",
+            "00180083": "Number of Averages",
+            "00180084": "Imaging Frequency",
+            "00180085": "Imaged Nucleus",
+            "00180086": "Echo Number(s)",
+            "00180087": "Magnetic Field Strength",
+            "00180088": "Spacing Between Slices",
+            "00180089": "Number of Phase Encoding Steps",
+            "00180091": "Echo Train Length",
+            "00180093": "Percent Sampling",
+            "00180094": "Percent Phase Field of View",
+            "00181000": "Device Serial Number",
+            "00181020": "Software Versions",
+            "00181030": "Protocol Name",
+            "00181081": "Low R-R Value",
+            "00181082": "High R-R Value",
+            "00181083": "Intervals Acquired",
+            "00181084": "Intervals Rejected",
+            "00181088": "Heart Rate",
+            "00181250": "Receive Coil Name",
+            "00181251": "Transmit Coil Name",
+            "00181312": "In-plane Phase Encoding Direction",
+            "00181314": "Flip Angle",
+            "00185100": "Patient Position",
+            "0020000D": "Study Instance UID",
+            "0020000E": "Series Instance UID",
+            "00200010": "Study ID",
+            "00200011": "Series Number",
+            "00200012": "Acquisition Number",
+            "00200013": "Instance Number",
+            "00200032": "Image Position (Patient)",
+            "00200037": "Image Orientation (Patient)",
+            "00200052": "Frame of Reference UID",
+            "00201040": "Position Reference Indicator",
+            "00204000": "Image Comments",
+            "00280002": "Samples per Pixel",
+            "00280004": "Photometric Interpretation",
+            "00280010": "Rows",
+            "00280011": "Columns",
+            "00280030": "Pixel Spacing",
+            "00280100": "Bits Allocated",
+            "00280101": "Bits Stored",
+            "00280102": "High Bit",
+            "00280103": "Pixel Representation",
+            "00281050": "Window Center",
+            "00281051": "Window Width",
+            "00281052": "Rescale Intercept",
+            "00281053": "Rescale Slope",
+            "00281054": "Rescale Type",
+            "00282110": "Lossy Image Compression"
+        };
+
+        const byId = id => document.getElementById(id);
+
+        function text(field) {
+            if (!field || !field.Value) return '';
+            if (field.vr === 'SQ') return field.Value.length + ' item(s)';
+            return field.Value.map(v => v === null ? '' : typeof v === 'object' ? v.Alphabetic || '' : String(v)).join(' \\ ');
+        }
+
+        function row(body, cells, head) {
+            const tr = body.insertRow();
+            cells.forEach((cell, i) => {
+                const td = document.createElement(head && i === 0 ? 'th' : 'td');
+                td.textContent = cell;
+                tr.appendChild(td);
+            });
+        }
+
+        /* A bar of 50 mm, as a share of the picture's width so that it follows
+         * its size on the page. Pixel Spacing: between rows, then between columns. */
+        function drawScale(dicom, columns) {
+            const spacing = dicom['00280030'] && dicom['00280030'].Value;
+            if (!spacing || !(spacing[1] > 0) || !columns) return;
+            const bar = byId('scale');
+            bar.style.width = 100 * 50 / (spacing[1] * columns) + '%';
+            bar.textContent = '5 cm';
+            bar.hidden = byId('scale-note').hidden = false;
+        }
+
+        (async () => {
+            const facts = byId('facts');
+            try {
+                const { available, reason, common, dicom } = await byId('mri').metadata();
+                if (!available || !dicom) throw new Error(reason || 'no DICOM fields');
+                facts.replaceChildren();
+                const unit = (tag, u) => text(dicom[tag]) && Number(text(dicom[tag])) + ' ' + u;
+                [
+                    ['Scanner', [common.make, common.model].filter(Boolean).join(' ')],
+                    ['Magnetic field', unit('00180087', 'T')],
+                    ['Examination', text(dicom['00081030'])],
+                    ['Protocol', text(dicom['00181030'])],
+                    ['Slice thickness', unit('00180050', 'mm')],
+                    ['Repetition time', unit('00180080', 'ms')],
+                    ['Echo time', unit('00180081', 'ms')],
+                    ['Picture', common.width + ' \u00d7 ' + common.height + ', ' + text(dicom['00280101']) + ' bits'],
+                    ['Patient name', text(dicom['00100010']).replace('^', ' ')],
+                ].filter(fact => fact[1]).forEach(fact => row(facts, fact, true));
+
+                const tags = Object.keys(dicom).sort();
+                tags.forEach(tag => row(byId('fields'),
+                    ['(' + tag.slice(0, 4) + ',' + tag.slice(4) + ')', NAMES[tag] || '', text(dicom[tag])]));
+                byId('count').textContent = 'All the fields of the file (' + tags.length + ')';
+                drawScale(dicom, common.width);
+            } catch (e) {
+                facts.replaceChildren();
+                row(facts, ['The metadata could not be read: ' + (e && e.message || e)]);
+            }
+        })();
+    </script>
+</body>
+
+</html>
