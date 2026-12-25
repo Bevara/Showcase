@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play IAMF immersive audio</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            color: #0b3d91;
+        }
+
+        code {
+            background: #eee;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+        }
+
+        table {
+            width: 300px;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .total-row {
+            border-top: 2px solid black;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play IAMF immersive audio using the &lt;audio&gt; tag</h1>
+    <p>IAMF (Immersive Audio Model and Formats) is the open and royalty-free answer of the <a href="https://aomedia.org/">Alliance for Open Media</a>, the makers of AV1, to Dolby Atmos and MPEG-H; Google and Samsung call it Eclipsa Audio. A file holds beds of loudspeaker channels and ambisonics sound fields, compressed with Opus, AAC or FLAC, and tells how to mix them. Here <a href="https://github.com/Bevara/libiamf">libiamf_1</a> decodes them with the <a href="https://github.com/AOMediaCodec/libiamf">reference decoder of the Alliance</a> and mixes everything down to stereo, from bare <code>.iamf</code> streams or, with <a href="https://github.com/Bevara/isobmff">isobmff_1</a>, from MP4 files.</p>
+    <table style="width: auto">
+        <tbody>
+        <tr>
+            <td>7.1.4 bed<br><small>12 loudspeakers, 4 of them overhead, Opus, 5 s, 359 Ko</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="bed_7.1.4_opus.iamf" using="mm_solver_1.0.17" with="libiamf_1;isobmff_1" use-worker controls></audio></td>
+        </tr>
+        <tr>
+            <td>Sound field and stereo<br><small>16 channels of third-order ambisonics mixed with a stereo element, Opus, 5 s, 536 Ko</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="ambisonics_stereo_opus.iamf" using="mm_solver_1.0.17" with="libiamf_1;isobmff_1" use-worker controls></audio></td>
+        </tr>
+        <tr>
+            <td>5.1 bed and stereo, in MP4<br><small>two elements mixed, Opus, 5 s, 238 Ko</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="bed_5.1_stereo_opus.mp4" using="mm_solver_1.0.17" with="libiamf_1;isobmff_1" use-worker controls></audio></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>Code snippet</h2>
+    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" force src="bed_7.1.4_opus.iamf" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.17</a>"
+        with="<a href="https://github.com/Bevara/libiamf">libiamf_1</a>;<a href="https://github.com/Bevara/isobmff">isobmff_1</a>" use-worker controls&gt; &lt;/audio&gt;
+</code></pre>
+    <p>For bare <code>.iamf</code> streams, <code>libiamf_1</code> alone is enough, with the smaller <code>mm_solver_minimal_1.0.8</code>.</p>
+    <h2> Specifications : </h2>
+    <p>The test files are streams 220, 305 and 405 of the <a href="https://github.com/AOMediaCodec/libiamf/tree/main/tests">test set of the Alliance</a>, unmodified (BSD-3-Clause-Clear, &copy; Alliance for Open Media). The filter does not render for headphones: the filters of the binaural renderer weigh tens of megabytes.</p>
+    <table style="width: 300px">
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>3, from 238 Ko to 536 Ko</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_1.0.17</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-audio_1.js"></script>
+</body>
+
+</html>
