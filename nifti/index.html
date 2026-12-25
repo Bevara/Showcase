@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Display NIfTI medical volumes</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            color: #0b3d91;
+        }
+
+        code {
+            background: #eee;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+        }
+
+        img[is="universal-img_1"] {
+            display: block;
+            max-width: 768px;
+            max-height: 512px;
+            width: auto;
+            height: auto;
+        }
+
+        table {
+            width: 300px;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .total-row {
+            border-top: 2px solid black;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Display NIfTI volumes using the &lt;img&gt; tag</h1>
+    <p>NIfTI is the usual format of brain imaging research, and no browser shows it by itself. The middle slices are drawn side by side, axial, coronal and sagittal, in radiological convention: the patient's right is on the left of the first two. A compressed volume (<code>.nii.gz</code>) is inflated on the way, and nothing leaves the page. This is a view of the file, not for diagnosis. Drawn here with <a href="https://github.com/Bevara/nifti">nifti_1</a></p>
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="brain.nii.gz" using="mm_solver_minimal_1.0.1" with="nifti_1" alt="NIfTI volume of a brain, compressed: axial, coronal and sagittal slices" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="anatomical.nii" using="mm_solver_minimal_1.0.1" with="nifti_1" alt="NIfTI volume of the middle of a brain: axial, coronal and sagittal slices" />
+    <h2>Code snippet</h2>
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="brain.nii.gz" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
+     with="<a href="https://github.com/Bevara/nifti">nifti_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="anatomical.nii" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
+     with="<a href="https://github.com/Bevara/nifti">nifti_1</a>"&gt; &lt;/img&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>The specifications of the test sequence are : </p>
+    <table>
+        <colgroup>
+            <col>
+            <col>
+        </colgroup>
+        <tbody>
+            <tr>
+                <td>Format</td>
+                <td>Two test files of <a href="https://github.com/nipy/nibabel">nibabel</a> (MIT, see <a href="LICENSE-nibabel-samples">LICENSE-nibabel-samples</a>): two volumes of 128&times;96&times;24 voxels of 16 bits, of which the first is drawn, and one of 33&times;41&times;25 voxels</td>
+            </tr>
+            <tr>
+                <td>FileSize</td>
+                <td>405 Ko</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_minimal_1.0.1</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>
+</body>
+
+</html>
