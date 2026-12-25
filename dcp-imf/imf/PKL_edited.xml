@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PackingList xmlns="http://www.smpte-ra.org/schemas/2067-2/2016/PKL">
+  <Id>urn:uuid:04f073a0-39c6-5291-90a6-63c34f7f7d8c</Id>
+  <AssetList>
+    <Asset><Id>urn:uuid:5dbfdd09-de28-5cd8-bf2f-1b8ac23d96fb</Id><OriginalFileName>CPL_edited.xml</OriginalFileName></Asset>
+    <Asset><Id>urn:uuid:784f22f9-7218-5a17-b403-91d356e691c8</Id><OriginalFileName>video.mxf</OriginalFileName></Asset>
+    <Asset><Id>urn:uuid:5fd1f350-40f3-5206-8254-0a2a8f14dcdb</Id><OriginalFileName>audio.mxf</OriginalFileName></Asset>
+  </AssetList>
+</PackingList>

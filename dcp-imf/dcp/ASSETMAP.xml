@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssetMap xmlns="http://www.smpte-ra.org/schemas/429-9/2007/AM">
+  <Id>urn:uuid:bec46424-b528-52dd-b513-679177181db8</Id>
+  <Creator>gen_package_samples.py</Creator>
+  <VolumeCount>1</VolumeCount>
+  <AssetList>
+    <Asset>
+      <Id>urn:uuid:88f6fae5-c33f-5211-95f7-dd5ca4e815c7</Id>
+      <PackingList>true</PackingList>
+      <ChunkList>
+        <Chunk><Path>PKL_two_reels.xml</Path><VolumeIndex>1</VolumeIndex></Chunk>
+      </ChunkList>
+    </Asset>
+    <Asset>
+      <Id>urn:uuid:3849976e-12ea-541a-8511-28bb07be4a1e</Id>
+      <ChunkList>
+        <Chunk><Path>CPL_two_reels.xml</Path><VolumeIndex>1</VolumeIndex></Chunk>
+      </ChunkList>
+    </Asset>
+    <Asset>
+      <Id>urn:uuid:768ce7e7-aaa8-5317-807e-919d6bef8b13</Id>
+      <ChunkList>
+        <Chunk><Path>reel 1 picture.mxf</Path><VolumeIndex>1</VolumeIndex></Chunk>
+      </ChunkList>
+    </Asset>
+    <Asset>
+      <Id>urn:uuid:d947c2f1-4e77-563a-9aca-c28cbac7567f</Id>
+      <ChunkList>
+        <Chunk><Path>reel 1 sound.mxf</Path><VolumeIndex>1</VolumeIndex></Chunk>
+      </ChunkList>
+    </Asset>
+    <Asset>
+      <Id>urn:uuid:503ccfc2-98a3-5248-9327-38f3db123644</Id>
+      <ChunkList>
+        <Chunk><Path>reel 2 picture.mxf</Path><VolumeIndex>1</VolumeIndex></Chunk>
+      </ChunkList>
+    </Asset>
+    <Asset>
+      <Id>urn:uuid:aacd12af-891d-5a98-be10-31d05090a07c</Id>
+      <ChunkList>
+        <Chunk><Path>reel 2 sound.mxf</Path><VolumeIndex>1</VolumeIndex></Chunk>
+      </ChunkList>
+    </Asset>
+  </AssetList>
+</AssetMap>

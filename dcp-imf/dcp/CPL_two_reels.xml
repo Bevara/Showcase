@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- two reels > one programme -->
+<CompositionPlaylist xmlns="http://www.smpte-ra.org/schemas/429-7/2006/CPL">
+  <Id>urn:uuid:3849976e-12ea-541a-8511-28bb07be4a1e</Id>
+  <ContentTitleText>Two reels &amp; one programme</ContentTitleText>
+  <ContentKind>test</ContentKind>
+  <ReelList>
+    <Reel>
+      <Id>urn:uuid:a23d3344-d4b8-5673-9c1e-a31e0b0014ad</Id>
+      <AssetList>
+        <MainPicture>
+          <Id>urn:uuid:768ce7e7-aaa8-5317-807e-919d6bef8b13</Id>
+          <EditRate>24 1</EditRate>
+          <IntrinsicDuration>20</IntrinsicDuration>
+          <EntryPoint>5</EntryPoint>
+          <Duration>12</Duration>
+          <FrameRate>24 1</FrameRate>
+          <ScreenAspectRatio>2048 858</ScreenAspectRatio>
+        </MainPicture>
+        <MainSound>
+          <Id>urn:uuid:d947c2f1-4e77-563a-9aca-c28cbac7567f</Id>
+          <EditRate>24 1</EditRate>
+          <IntrinsicDuration>20</IntrinsicDuration>
+          <EntryPoint>5</EntryPoint>
+          <Duration>12</Duration>
+        </MainSound>
+      </AssetList>
+    </Reel>
+    <Reel>
+      <Id>urn:uuid:04087434-f93b-55cf-8ceb-c6e6cd70e228</Id>
+      <AssetList>
+        <MainPicture>
+          <Id>urn:uuid:503ccfc2-98a3-5248-9327-38f3db123644</Id>
+          <EditRate>24 1</EditRate>
+          <IntrinsicDuration>18</IntrinsicDuration>
+          <EntryPoint>2</EntryPoint>
+          <Duration>14</Duration>
+          <FrameRate>24 1</FrameRate>
+          <ScreenAspectRatio>2048 858</ScreenAspectRatio>
+        </MainPicture>
+        <MainSound>
+          <Id>urn:uuid:aacd12af-891d-5a98-be10-31d05090a07c</Id>
+          <EditRate>24 1</EditRate>
+          <IntrinsicDuration>18</IntrinsicDuration>
+          <EntryPoint>2</EntryPoint>
+          <Duration>14</Duration>
+        </MainSound>
+      </AssetList>
+    </Reel>
+  </ReelList>
+</CompositionPlaylist>

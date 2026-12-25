@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssetMap xmlns="http://www.smpte-ra.org/schemas/429-9/2007/AM">
+  <Id>urn:uuid:28a555a1-d67a-5594-8d72-afbfe5fa8c9b</Id>
+  <Creator>gen_package_samples.py</Creator>
+  <VolumeCount>1</VolumeCount>
+  <AssetList>
+    <Asset>
+      <Id>urn:uuid:3739d5a1-617d-5b80-b667-5dea2f513c7c</Id>
+      <PackingList>true</PackingList>
+      <ChunkList>
+        <Chunk><Path>PKL_edited.xml</Path><VolumeIndex>1</VolumeIndex></Chunk>
+      </ChunkList>
+    </Asset>
+    <Asset>
+      <Id>urn:uuid:5dbfdd09-de28-5cd8-bf2f-1b8ac23d96fb</Id>
+      <ChunkList>
+        <Chunk><Path>CPL_edited.xml</Path><VolumeIndex>1</VolumeIndex></Chunk>
+      </ChunkList>
+    </Asset>
+    <Asset>
+      <Id>urn:uuid:784f22f9-7218-5a17-b403-91d356e691c8</Id>
+      <ChunkList>
+        <Chunk><Path>video.mxf</Path><VolumeIndex>1</VolumeIndex></Chunk>
+      </ChunkList>
+    </Asset>
+    <Asset>
+      <Id>urn:uuid:5fd1f350-40f3-5206-8254-0a2a8f14dcdb</Id>
+      <ChunkList>
+        <Chunk><Path>audio.mxf</Path><VolumeIndex>1</VolumeIndex></Chunk>
+      </ChunkList>
+    </Asset>
+  </AssetList>
+</AssetMap>

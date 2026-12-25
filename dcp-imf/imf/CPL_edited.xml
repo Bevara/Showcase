@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompositionPlaylist xmlns="http://www.smpte-ra.org/schemas/2067-3/2016" xmlns:cc="http://www.smpte-ra.org/schemas/2067-2/2016" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Id>urn:uuid:5dbfdd09-de28-5cd8-bf2f-1b8ac23d96fb</Id>
+  <EditRate>24 1</EditRate>
+  <SegmentList>
+    <Segment>
+      <Id>urn:uuid:d872d0c2-5c10-599f-aac3-f9bd609d88dd</Id>
+      <SequenceList>
+        <cc:MainImageSequence>
+          <Id>urn:uuid:cb0603f1-c1d8-5eff-8b57-d75e80b89517</Id>
+          <TrackId>urn:uuid:7dcd040f-96fe-5e83-b75a-cfd47c1ef424</TrackId>
+          <ResourceList>
+            <Resource xsi:type="TrackFileResourceType">
+              <Id>urn:uuid:f9f3f35b-2645-5525-8e2e-4c4c4763af07</Id>
+              <IntrinsicDuration>24</IntrinsicDuration>
+              <EntryPoint>12</EntryPoint>
+              <SourceDuration>6</SourceDuration>
+              <TrackFileId>urn:uuid:784f22f9-7218-5a17-b403-91d356e691c8</TrackFileId>
+            </Resource>
+            <Resource xsi:type="TrackFileResourceType">
+              <Id>urn:uuid:5056d918-6e64-58f8-b826-760d235a5e82</Id>
+              <IntrinsicDuration>24</IntrinsicDuration>
+              <EntryPoint>3</EntryPoint>
+              <SourceDuration>3</SourceDuration>
+              <RepeatCount>3</RepeatCount>
+              <TrackFileId>urn:uuid:784f22f9-7218-5a17-b403-91d356e691c8</TrackFileId>
+            </Resource>
+          </ResourceList>
+        </cc:MainImageSequence>
+        <cc:MainAudioSequence>
+          <Id>urn:uuid:8adff04f-8ea6-5678-a218-18e798ebb91c</Id>
+          <TrackId>urn:uuid:1c4f441c-5506-5d32-b1f5-e1bd7c1571f7</TrackId>
+          <ResourceList>
+            <Resource xsi:type="TrackFileResourceType">
+              <Id>urn:uuid:6316927c-8062-55a5-a617-4eea9d31505b</Id>
+              <EditRate>48000 1</EditRate>
+              <IntrinsicDuration>48000</IntrinsicDuration>
+              <EntryPoint>12000</EntryPoint>
+              <SourceDuration>30000</SourceDuration>
+              <TrackFileId>urn:uuid:5fd1f350-40f3-5206-8254-0a2a8f14dcdb</TrackFileId>
+            </Resource>
+          </ResourceList>
+        </cc:MainAudioSequence>
+      </SequenceList>
+    </Segment>
+  </SegmentList>
+</CompositionPlaylist>
