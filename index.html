@@ -85,6 +85,67 @@
             background: #0a3170;
         }
 
+        /* --- What is Bevara? --- */
+        .about pre {
+            margin: 0.5rem 0 1rem 0;
+        }
+
+        .about pre code {
+            display: block;
+            padding: 0.8em;
+            overflow-x: auto;
+            font-size: 0.85rem;
+        }
+
+        .examples {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        /* The tabs are radio buttons: arrow keys work, and no script is needed. */
+        .examples input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .examples label {
+            padding: 0.3em 0.9em;
+            background: #eef3fc;
+            border: 1px solid #c9d9f2;
+            border-radius: 6px;
+            color: #0b3d91;
+            cursor: pointer;
+        }
+
+        .examples input:checked + label {
+            background: #0b3d91;
+            border-color: #0b3d91;
+            color: #fff;
+        }
+
+        .examples input:focus-visible + label {
+            outline: 2px solid #0b3d91;
+            outline-offset: 2px;
+        }
+
+        .examples .panel {
+            display: none;
+            flex-basis: 100%;
+            min-width: 0;
+        }
+
+        .examples .panel p {
+            margin: 0.5rem 0;
+        }
+
+        #ex-image:checked ~ #panel-image,
+        #ex-audio:checked ~ #panel-audio,
+        #ex-video:checked ~ #panel-video,
+        #ex-canvas:checked ~ #panel-canvas {
+            display: block;
+        }
+
         /* --- Test your own file --- */
         #drop {
             border: 2px dashed #9bb;
@@ -216,9 +277,67 @@
 
     <h1>Removing Browser Multimedia Format Limitations through Standardized Filter Pipelines</h1>
 
-    <p>Web browsers support only a limited set of audio, video, and image formats.
-        This demo shows how to lift those limitations using dynamic WebAssembly-based filter pipelines,
-        allowing you to play, render, and convert unsupported formats directly in the browser—no plugins required.</p>
+    <div class="demo-section about">
+        <h2>What is Bevara?</h2>
+        <p>Browsers only open the formats their vendors chose to support. A camera RAW photo, a medical scan, a 3D model
+            or an old video usually has to be converted first, or opened in another application.</p>
+        <p><strong>Bevara is an open-source project that lets a web page open these files as they are.</strong> The
+            decoders are compiled to WebAssembly and run inside the page, so there is no plugin to install and no server
+            to convert the files.</p>
+        <ul>
+            <li><strong>You keep writing HTML.</strong> Bevara extends the standard <code>&lt;img&gt;</code>,
+                <code>&lt;audio&gt;</code>, <code>&lt;video&gt;</code> and <code>&lt;canvas&gt;</code> tags: you name the
+                decoders, and the file displays like any other.</li>
+            <li><strong>Only what is needed is downloaded.</strong> Each format has its own small module, called an
+                <em>accessor</em>. A <em>solver</em>, built on <a href="https://gpac.io">GPAC</a>, connects the accessors
+                a file needs into a pipeline. They can come from the public
+                <a href="https://registry.bevara.ddns.net">registry</a> or from your own site.</li>
+            <li><strong>Files stay where they are.</strong> Decoding happens on the visitor's device. The original file
+                is neither uploaded nor replaced by a converted copy.</li>
+        </ul>
+
+        <h3>What it looks like</h3>
+        <div class="examples" role="group" aria-label="Examples of tags">
+            <input type="radio" name="example" id="ex-image" checked>
+            <label for="ex-image">Image</label>
+            <input type="radio" name="example" id="ex-audio">
+            <label for="ex-audio">Audio</label>
+            <input type="radio" name="example" id="ex-video">
+            <label for="ex-video">Video</label>
+            <input type="radio" name="example" id="ex-canvas">
+            <label for="ex-canvas">Canvas</label>
+            <div class="panel" id="panel-image">
+                <p>A camera RAW photo:</p>
+                <pre><code>&lt;img is="universal-img_1" src="photo.dng"
+     using="mm_solver_1.0.15" with="libraw_1"
+     registry="https://registry.bevara.ddns.net"&gt;</code></pre>
+            </div>
+            <div class="panel" id="panel-audio">
+                <p>A WavPack recording:</p>
+                <pre><code>&lt;audio is="universal-audio_1" src="concert.wv" controls
+       using="mm_solver_1.0.15" with="libwavpack_1"
+       registry="https://registry.bevara.ddns.net"&gt;&lt;/audio&gt;</code></pre>
+            </div>
+            <div class="panel" id="panel-video">
+                <p>An MPEG-2 film, in the browser's own player:</p>
+                <pre><code>&lt;video is="universal-video_1" src="film.mpg" controls
+       using="mm_solver_1.0.15" with="libmpeg2_1;isobmff_1;libx264_1"
+       registry="https://registry.bevara.ddns.net"&gt;&lt;/video&gt;</code></pre>
+            </div>
+            <div class="panel" id="panel-canvas">
+                <p>A 3D model the visitor can turn around:</p>
+                <pre><code>&lt;canvas is="universal-canvas_1" data-url="fox.glb" interactive
+        using="mm_solver_1.0.15" with="mesh3d_1"
+        width="640" height="480"
+        registry="https://registry.bevara.ddns.net"&gt;&lt;/canvas&gt;</code></pre>
+            </div>
+        </div>
+        <p>One script, at the end of the page, brings all four tags to life:</p>
+        <pre><code>&lt;script src="https://registry.bevara.ddns.net/accessors/universal-tags_1.js"&gt;&lt;/script&gt;</code></pre>
+
+        <p>This page has more than 100 live demos. Pick a format below, or <a href="#test-your-file">test your own
+            file</a>. The source code is on <a href="https://github.com/Bevara">GitHub</a>.</p>
+    </div>
 
     <div class="demo-section">
         <h2>Supported formats</h2>
@@ -384,7 +503,7 @@
         </div>
     </div>
 
-    <div class="demo-section try-it">
+    <div class="demo-section try-it" id="test-your-file">
         <h2>Test your own file</h2>
         <p>Your format is not listed above? Find out whether Bevara decodes it anyway. The page identifies the
             format with <a href="https://mediaarea.net/en/MediaInfo">MediaInfo</a>, the solver looks in the
