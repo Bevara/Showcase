@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Display PCX, TGA, SGI, PNM, PAM, XBM, XPM, XWD, Sun Raster, WBMP, Radiance HDR and FITS images</title>
+    <title>Display PCX, TGA, SGI, PNM, PAM, XBM, XPM, XWD, Sun Raster, WBMP, Radiance HDR, FITS and DPX images</title>
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <style>
         body {
@@ -58,7 +58,7 @@
 <body>
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Display simple bitmap formats using the &lt;img&gt; tag</h1>
-    <p>Twelve formats that predate modern compression and are still met daily: ZSoft PCX, Truevision TGA, SGI/RGB, the Netpbm family (PBM/PGM/PPM and PAM), the X11 bitmap, pixmap and window dump (XBM, XPM, XWD), Sun Raster, the WAP bitmap (WBMP), Radiance HDR and FITS, the image format of astronomy. Each is a header plus raw samples or a byte-oriented run-length scheme, so this filter carries its own decoders rather than a third-party library. Decoded here with <a href="https://github.com/Bevara/simpleimg">simpleimg_1</a></p>
+    <p>Thirteen formats that predate modern compression and are still met daily: ZSoft PCX, Truevision TGA, SGI/RGB, the Netpbm family (PBM/PGM/PPM and PAM), the X11 bitmap, pixmap and window dump (XBM, XPM, XWD), Sun Raster, the WAP bitmap (WBMP), Radiance HDR, FITS, the image format of astronomy, and DPX, the one of film scanning and digital intermediates. Each is a header plus raw samples or a byte-oriented run-length scheme, so this filter carries its own decoders rather than a third-party library. Decoded here with <a href="https://github.com/Bevara/simpleimg">simpleimg_1</a></p>
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard.pcx" using="mm_solver_minimal_1.0.1" with="simpleimg_1" alt="PCX picture" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard.tga" using="mm_solver_minimal_1.0.1" with="simpleimg_1" alt="TGA picture" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard.sgi" using="mm_solver_minimal_1.0.1" with="simpleimg_1" alt="SGI picture" />
@@ -71,6 +71,7 @@
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard.wbmp" using="mm_solver_minimal_1.0.1" with="simpleimg_1" alt="WBMP picture" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="desk.hdr" using="mm_solver_minimal_1.0.1" with="simpleimg_1" alt="Radiance HDR photograph" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard.fits" using="mm_solver_minimal_1.0.1" with="simpleimg_1" alt="FITS picture" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard.dpx" using="mm_solver_minimal_1.0.1" with="simpleimg_1" alt="DPX picture" />
     <h2>Code snippet</h2>
     <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.pcx" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
      with="<a href="https://github.com/Bevara/simpleimg">simpleimg_1</a>"&gt; &lt;/img&gt;
@@ -96,6 +97,8 @@
      with="<a href="https://github.com/Bevara/simpleimg">simpleimg_1</a>"&gt; &lt;/img&gt;
 &lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.fits" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
      with="<a href="https://github.com/Bevara/simpleimg">simpleimg_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.dpx" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
+     with="<a href="https://github.com/Bevara/simpleimg">simpleimg_1</a>"&gt; &lt;/img&gt;
 </code></pre>
     <h2> Specifications : </h2>
     <p>The specifications of the test sequence are : </p>
@@ -107,11 +110,11 @@
         <tbody>
             <tr>
                 <td>Format</td>
-                <td>PCX 24-bit RLE, TGA 24-bit RLE, SGI RGB, PPM (P6), PAM RGB, XBM, XPM (64 colours), XWD TrueColor, Sun Raster 24-bit byte-encoded and WBMP, 256&times;256; a Radiance HDR photograph, Desk.exr of OpenEXR&#39;s test images (BSD-3-Clause, see <a href="LICENSE-openexr-images">LICENSE-openexr-images</a>), shown at exposure 0; a FITS image in 32-bit floats, its grey levels stretched between the data&#39;s extremes</td>
+                <td>PCX 24-bit RLE, TGA 24-bit RLE, SGI RGB, PPM (P6), PAM RGB, XBM, XPM (64 colours), XWD TrueColor, Sun Raster 24-bit byte-encoded and WBMP, 256&times;256; a Radiance HDR photograph, Desk.exr of OpenEXR&#39;s test images (BSD-3-Clause, see <a href="LICENSE-openexr-images">LICENSE-openexr-images</a>), shown at exposure 0; a FITS image in 32-bit floats, its grey levels stretched between the data&#39;s extremes; a DPX image in 10-bit RGB, 256&times;256</td>
             </tr>
             <tr>
                 <td>FileSize</td>
-                <td>3240 Ko</td>
+                <td>3498 Ko</td>
             </tr>
             <tr>
                 <td>Solver</td>
