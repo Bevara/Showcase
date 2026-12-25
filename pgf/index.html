@@ -61,6 +61,12 @@
     <p>PGF (Progressive Graphics File) is a wavelet codec designed to beat JPEG 2000 on speed at comparable quality, with progressive decoding built in. Shown lossless and at quality 4. Decoded here with <a href="https://github.com/Bevara/libpgf">libpgf_1</a></p>
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force script-directory="./" src="testcard_lossless.pgf" using="mm_solver_minimal_1.0.1" with="libpgf_1" alt="PGF lossless" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force script-directory="./" src="testcard_q4.pgf" using="mm_solver_minimal_1.0.1" with="libpgf_1" alt="PGF at quality 4" />
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://www.libpgf.org/">libpgf</a> decodes PGF. It was released by xeraina AG, in Switzerland. Licence: LGPL 2.1 or later.</li>
+        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
+    </ul>
+
     <h2>Code snippet</h2>
     <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard_lossless.pgf" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.1</a>"
      with="<a href="https://github.com/Bevara/libpgf">libpgf_1</a>"&gt; &lt;/img&gt;

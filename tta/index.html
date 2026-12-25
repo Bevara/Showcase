@@ -53,6 +53,12 @@
     <h1>Play True Audio (TTA) using the &lt;audio&gt; tag</h1>
     <p>True Audio is a lossless codec with its own container, built around adaptive prediction and Rice coding. Decoded by <a href="https://github.com/Bevara/libtta">libtta_1</a>. Being lossless, the check is the strongest possible: not one sample of 882&nbsp;000 differs from the audio that was encoded.</p>
     <audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.tta" using="mm_solver_minimal_1.0.8" with="libtta_1" controls></audio>
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://sourceforge.net/projects/tta/">libtta</a> decodes True Audio. It was written by Aleksander Djuric. Licence: LGPL 3.</li>
+        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
+    </ul>
+
     <h2>Code snippet</h2>
     <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.tta" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
         with="<a href="https://github.com/Bevara/libtta">libtta_1</a>" controls&gt; &lt;/audio&gt;

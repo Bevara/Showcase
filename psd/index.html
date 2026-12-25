@@ -60,6 +60,12 @@
     <h1>Display Photoshop documents using the &lt;img&gt; tag</h1>
     <p>A PSD file stores its layers plus, when saved with &ldquo;Maximize Compatibility&rdquo;, a flattened copy of the finished image. That merged image is what is decoded here, out of a PackBits-compressed document. Decoded here with <a href="https://github.com/Bevara/libpsd">libpsd_1</a></p>
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_rle.psd" using="mm_solver_minimal_1.0.8" with="libpsd_1" alt="Photoshop PSD document" />
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://github.com/MolecularMatters/psd_sdk">psd_sdk</a> reads Photoshop files. It is developed by Molecular Matters. Licence: BSD 2-clause.</li>
+        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
+    </ul>
+
     <h2>Code snippet</h2>
     <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard_rle.psd" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/libpsd">libpsd_1</a>"&gt; &lt;/img&gt;

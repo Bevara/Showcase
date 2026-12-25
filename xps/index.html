@@ -20,6 +20,12 @@
     <h1>Display XPS documents using the &lt;img&gt; tag</h1>
     <p>XPS (XML Paper Specification, ECMA-388) is the document format that Windows prints to. Drawn here with <a href="https://github.com/Bevara/libmupdf">libmupdf_1</a>, on <a href="https://mupdf.com/">MuPDF</a> (AGPL): the first page, at 144 dpi.</p>
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard-page.xps" using="mm_solver_minimal_1.0.8" with="libmupdf_1" alt="XPS test card" />
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://github.com/ArtifexSoftware/mupdf">MuPDF</a> reads and draws the document. It is developed by Artifex Software. Licence: AGPL 3 or later.</li>
+        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
+    </ul>
+
     <h2>Code snippet</h2>
     <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard-page.xps" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/libmupdf">libmupdf_1</a>"&gt; &lt;/img&gt;

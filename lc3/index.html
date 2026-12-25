@@ -53,6 +53,12 @@
     <h1>Play LC3 audio using the &lt;audio&gt; tag</h1>
     <p>LC3 is the codec of Bluetooth LE Audio, standardised to replace SBC at a fraction of its bitrate. This demo uses Google's <a href="https://github.com/Bevara/liblc3">liblc3_1</a> on an LC3 file with its own header. Against the upstream <code>dlc3</code> decoder, 97 samples of 960&nbsp;000 differ, by at most 1 &mdash; floating-point rounding in the WebAssembly build.</p>
     <audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.lc3" using="mm_solver_minimal_1.0.8" with="liblc3_1" controls></audio>
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://github.com/google/liblc3">liblc3</a> decodes LC3. It is developed by Google. Licence: Apache 2.0.</li>
+        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
+    </ul>
+
     <h2>Code snippet</h2>
     <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.lc3" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
         with="<a href="https://github.com/Bevara/liblc3">liblc3_1</a>" controls&gt; &lt;/audio&gt;

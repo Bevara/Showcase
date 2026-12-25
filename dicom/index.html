@@ -30,6 +30,16 @@
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="rgb_jpeg_baseline.dcm" using="mm_solver_1.0.17" with="dicom_1;libjpegxt_1" alt="JPEG baseline, YBR_FULL_422" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="palette.dcm" using="mm_solver_1.0.17" with="dicom_1" alt="PALETTE COLOR, 256 entries" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="rgb_htj2k.dcm" using="mm_solver_1.0.17" with="dicom_1;openjpeg_1" alt="HTJ2K, RGB" />
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://github.com/pydicom/pydicom">pydicom</a> provides the dictionary that names the fields of the file. It was created by Darcy Mason and is developed with its contributors. Licence: MIT.</li>
+        <li><a href="https://github.com/team-charls/charls">CharLS</a> decodes JPEG-LS. It is developed by Team CharLS. Licence: BSD 3-clause.</li>
+        <li><a href="https://github.com/thorfdbg/libjpeg">libjpeg-xt</a> decodes JPEG XT and the rarer kinds of JPEG. It is the reference software of the standard, by Thomas Richter and others. Licence: GPL 3 or later.</li>
+        <li><a href="https://github.com/uclouvain/openjpeg">OpenJPEG</a> decodes JPEG 2000. It is developed at UCLouvain, in Belgium, with its contributors, and is an official reference software of the standard. Licence: BSD 2-clause.</li>
+        <li><a href="https://zlib.net/">zlib</a> decompresses the data. It is by Jean-loup Gailly and Mark Adler. Licence: zlib.</li>
+        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
+    </ul>
+
     <h2>Code snippet</h2>
     <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="ct_signed_jpegls.dcm" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.17</a>"
      with="<a href="https://github.com/Bevara/dicom">dicom_1</a>;<a href="https://github.com/Bevara/greywin">greywin_1</a>;<a href="https://github.com/Bevara/libcharls">libcharls_1</a>"&gt; &lt;/img&gt;

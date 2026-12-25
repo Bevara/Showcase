@@ -59,9 +59,16 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Display BPG images using the &lt;img&gt; tag</h1>
 
-    <p>BPG (Better Portable Graphics) was proposed as a royalty-bearing-free JPEG replacement built on HEVC intra compression, offering much better compression at equivalent quality. No browser ever adopted it natively. Decoded here with <a href="https://github.com/Bevara/libbpg">libbpg_1</a>.</p>
+    <p>BPG (Better Portable Graphics) was proposed in 2014 by Fabrice Bellard as a replacement for JPEG, built on HEVC intra compression, offering much better compression at equivalent quality. No browser ever adopted it natively. Decoded here with <a href="https://github.com/Bevara/libbpg">libbpg_1</a>.</p>
 
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="photo.bpg" using="mm_solver_minimal_1.0.8" with="libbpg_1" />
+
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://bellard.org/bpg/">libbpg</a> decodes BPG. The format and the library are by Fabrice Bellard, who shipped them with a small JavaScript decoder. Licence: LGPL 2.1 and BSD.</li>
+        <li><a href="https://ffmpeg.org/">FFmpeg</a> is where the HEVC decoder of libbpg comes from. Licence: LGPL 2.1.</li>
+        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
+    </ul>
 
     <h2>Code snippet</h2>
     <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="photo.bpg" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"

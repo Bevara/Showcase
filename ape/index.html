@@ -56,6 +56,12 @@
     <audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force script-directory="./" src="ff-16b-2c-44100hz.ape" using="mm_solver_minimal_1.0.8" with="libape_1" controls stats>
     </audio>
 
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://www.monkeysaudio.com/">Monkey's Audio</a> decodes the APE file. The format and its codec are by Matthew T. Ashland; this port is by <a href="https://github.com/fernandotcl/monkeys-audio">fernandotcl</a>. Licence: its own licence.</li>
+        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
+    </ul>
+
     <h2>Code snippet</h2>
     <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" force src="ff-16b-2c-44100hz.ape" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="libape_1" controls&gt; &lt;/audio&gt;

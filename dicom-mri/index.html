@@ -29,6 +29,7 @@
         .chain li { flex: 1 1 200px; border: 1px solid #0b3d91; border-radius: 6px; padding: 0.75rem 1rem; background: #fff; }
         .chain strong { display: block; }
         details { margin-top: 1.5rem; }
+        .credits li { margin-bottom: 0.5rem; }
         summary { cursor: pointer; font-weight: 600; }
         .fields { max-height: 28rem; overflow: auto; margin-top: 0.75rem; font-size: 0.9rem; }
     </style>
@@ -71,7 +72,17 @@
         <li><strong>2. Decode</strong><a href="https://github.com/Bevara/openjpeg">openjpeg_1</a> decodes the JPEG 2000 picture. The same module opens <a href="../jpeg2000/">any JPEG 2000 image</a>.</li>
         <li><strong>3. Adjust the greys</strong><a href="https://github.com/Bevara/greywin">greywin_1</a> turns the 12 bits of the scanner into the 8 bits of a screen, with the window given in the file.</li>
     </ol>
-    <p>The JPEG 2000 decoder is <a href="https://github.com/uclouvain/openjpeg">OpenJPEG</a>, developed at UCLouvain in Belgium with its contributors. The filters are connected by <a href="https://github.com/gpac/gpac">GPAC</a>.</p>
+
+    <h2>The open source projects behind it</h2>
+    <p>Bevara connects the work of others. This page relies on:</p>
+    <ul class="credits">
+        <li><a href="https://github.com/uclouvain/openjpeg">OpenJPEG</a> decodes the picture. It is developed at UCLouvain, in Belgium, with its contributors, and is an official reference software of JPEG 2000. BSD 2-clause licence.</li>
+        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the filters and passes the data from one to the next. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. LGPL 2.1 or later.</li>
+        <li><a href="https://github.com/pydicom/pydicom">pydicom</a>, the Python library for DICOM, by Darcy Mason and its contributors, provides the dictionary that gives the fields their type, and this test file. Its results are also the reference our metadata is checked against. MIT licence.</li>
+        <li><a href="https://zlib.net/">zlib</a>, by Jean-loup Gailly and Mark Adler, opens the DICOM files whose fields are compressed. This one does not need it. zlib licence.</li>
+        <li><a href="https://github.com/emscripten-core/emscripten">Emscripten</a> compiles all of this C code to WebAssembly, so that it runs in a browser. MIT or University of Illinois/NCSA licence.</li>
+    </ul>
+    <p><a href="https://github.com/Bevara/dicom">dicom_1</a> and <a href="https://github.com/Bevara/greywin">greywin_1</a> were written for Bevara, on GPAC's filter interface.</p>
 
     <h2>Code snippet</h2>
     <pre><code>&lt;img id="mri" is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net"
