@@ -59,19 +59,24 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Display HEIF images using the &lt;img&gt; tag</h1>
 
-    <p>HEIF (<code>.heif</code>/<code>.heic</code>), popularized by iPhone cameras, wraps an HEVC-encoded image in an ISOBMFF container. This demo decodes it with <a href="https://github.com/Bevara/libheif">libheif_1</a>.</p>
+    <p>HEIF (<code>.heif</code>, <code>.heic</code>), the format of iPhone photographs, is a container: the picture inside is one of a video codec, HEVC most of the time. So a photograph is decoded by the filters that already do it for films: <a href="https://github.com/Bevara/heif">heif_1</a> takes the picture out of the file, <a href="https://github.com/Bevara/libde265">libde265_1</a> decodes it, and <a href="https://github.com/Bevara/yuvrgb">yuvrgb_1</a> converts its colours.</p>
 
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="example_flower_hevc.heif" using="mm_solver_1.0.18" with="libheif_1" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="example_flower_hevc.heif" using="mm_solver_1.0.18" with="heif_1;libde265_1;yuvrgb_1" />
+
+    <h2>A picture in tiles</h2>
+    <p>Phones cut a large photograph into tiles, coded one by one, and note how the phone was held rather than turning the pixels. This test picture has four tiles, a crop, a quarter turn and a mirror: libde265 decodes the tiles as the pictures of a film, and yuvrgb puts them together.</p>
+
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_grid.heic" using="mm_solver_1.0.18" with="heif_1;libde265_1;yuvrgb_1" />
 
     <h2>The open source projects behind it</h2>
     <ul>
-        <li><a href="https://github.com/strukturag/libheif">libheif</a> reads HEIF and HEIC files. It is developed by Dirk Farin. Licence: LGPL 3 or later.</li>
+        <li>The flower is one of the examples of <a href="https://github.com/strukturag/libheif">libheif</a>, by Dirk Farin.</li>
         <li><a href="https://github.com/strukturag/libde265">libde265</a> decodes HEVC. It is developed by Dirk Farin at struktur AG, in Germany. Licence: LGPL 3 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
     <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="example_flower_hevc.heif" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.18</a>"
-     with="<a href="https://github.com/Bevara/libheif">libheif_1</a>"&gt; &lt;/img&gt;
+     with="<a href="https://github.com/Bevara/heif">heif_1</a>;<a href="https://github.com/Bevara/libde265">libde265_1</a>;<a href="https://github.com/Bevara/yuvrgb">yuvrgb_1</a>"&gt; &lt;/img&gt;
 </code></pre>
 
     <h2> Specifications : </h2>
