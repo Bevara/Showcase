@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Turn a V-PCC point cloud by hand in a canvas</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            color: #0b3d91;
+        }
+
+        code {
+            background: #eee;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+        }
+
+        table {
+            width: 300px;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .total-row {
+            border-top: 2px solid black;
+            font-weight: bold;
+        }
+
+        canvas {
+            display: block;
+            border: 1px solid #ccc;
+            cursor: grab;
+        }
+
+        nav a {
+            display: inline-block;
+            margin: 0 0.4em 0.6em 0;
+            padding: 0.2em 0.7em;
+            border: 1px solid #0b3d91;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+
+        nav a[aria-current] {
+            background: #0b3d91;
+            color: #fff;
+        }
+    </style>
+
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Turn a V-PCC point cloud by hand in a &lt;canvas&gt;</h1>
+    <p>V-PCC is MPEG's compression of clouds of points by means of videos. <a href="https://github.com/Bevara/vpcc">vpcc_1</a> decodes the cloud, <a href="https://github.com/Bevara/mesh3d">mesh3d_1</a> makes a scene of it, and the compositor renders that scene in 3D through WebGL. <strong>Drag in the picture to turn around the cloud, and use the wheel to come closer.</strong> The same clouds are also drawn as <a href="../vpcc/">ordinary pictures</a>, without WebGL.</p>
+    <nav aria-label="Clouds">
+        <a href="?model=knot_smoothed.vpcc">Coded with losses</a>
+        <a href="?model=knot_tiles.vpcc">Three tiles</a>
+        <a href="?model=knot_lossless.vpcc">Without loss</a>
+    </nav>
+    <canvas id="scene" is="universal-canvas_1" registry="https://registry.bevara.ddns.net" using="mm_solver_1.0.18" with="vpcc_1;mesh3d_1" interactive width="640" height="480"></canvas>
+    <script>
+    /* Only the clouds of this page: the name comes from the address. */
+    const links = [...document.querySelectorAll('nav a')];
+    const wanted = new URLSearchParams(location.search).get('model');
+    const link = links.find(a => new URL(a.href).searchParams.get('model') === wanted) || links[0];
+    link.setAttribute('aria-current', 'page');
+    const model = new URL(link.href).searchParams.get('model');
+    /* data-url must be absolute: the compositor resolves it inside GPAC's own
+       virtual filesystem, where a relative path has nothing to resolve against. */
+    document.getElementById('scene').setAttribute('data-url', new URL(model, location.href).href);
+    </script>
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://github.com/strukturag/libde265">libde265</a> decodes the HEVC videos that hold the patches of the cloud. By struktur AG. Licence: LGPL-3.0.</li>
+        <li><a href="https://github.com/MPEGGroup/mpeg-pcc-tmc2">TMC2</a>, the test model of V-PCC by MPEG (ISO/IEC) and its contributors, is where the reconstruction of the points comes from. Licence: BSD 3-Clause, which grants no patent rights: V-PCC and HEVC are covered by patents, and using them may take licences.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;canvas is="<a href="https://github.com/Bevara/player">universal-canvas_1</a>" registry="https://registry.bevara.ddns.net" data-url="<a href="knot_smoothed.vpcc">knot_smoothed.vpcc</a>" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.18</a>"
+        with="<a href="https://github.com/Bevara/vpcc">vpcc_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>" interactive&gt; &lt;/canvas&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>The specifications of the test sequence are : </p>
+    <table>
+        <colgroup><col><col></colgroup>
+        <tbody>
+            <tr><td>Format</td><td>V-PCC (ISO/IEC 23090-5): a trefoil knot in colours, 249,000 points, coded with losses in HEVC videos (93 KB), the same in three tiles (92 KB), and without loss, some of its points in auxiliary videos (298 KB). A cloud of our own, encoded with MPEG's test model TMC2.</td></tr>
+            <tr><td>FileSize</td><td>482 Ko</td></tr>
+            <tr><td>Solver</td><td>mm_solver_1.0.18</td></tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-canvas_1.js"></script>
+</body>
+
+</html>
