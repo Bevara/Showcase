@@ -58,14 +58,14 @@
 <body>
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Display maps using the &lt;img&gt; tag</h1>
-    <p>GeoJSON, KML and KMZ (Google Earth), GPX (the tracks of a GPS), ESRI Shapefile and GeoPackage, and the maps made of tiles, PMTiles and MBTiles, which no browser shows by itself. Points, lines and surfaces are drawn with their names and colours, on a grid of coordinates and in the projection of web maps; tiles are put together as the map that they are. Nothing is asked of a map server, and the places in the file stay on this page. Drawn here with <a href="https://github.com/Bevara/geomap">geomap_1</a></p>
+    <p>GeoJSON, KML and KMZ (Google Earth), GPX (the tracks of a GPS), ESRI Shapefile and GeoPackage, and the maps made of tiles, PMTiles and MBTiles, which no browser shows by itself. Points, lines and surfaces are drawn with their names and colours, on a grid of coordinates and in the projection of web maps; tiles are put together as the map that they are. Nothing is asked of a map server, and the places in the file stay on this page. Drawn here with <a href="https://github.com/Bevara/geomap">geomap_1</a>, which leaves the tiles that are WebP pictures to <a href="https://github.com/Bevara/libwebp">libwebp_1</a></p>
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="countries.geojson" using="mm_solver_minimal_1.0.9" with="geomap_1" alt="GeoJSON map of the countries of the world" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="hike.gpx" using="mm_solver_minimal_1.0.9" with="geomap_1" alt="GPX tracks, route and waypoints" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="places.kml" using="mm_solver_minimal_1.0.9" with="geomap_1" alt="KML places with their styles" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="rivers.shp" using="mm_solver_minimal_1.0.9" with="geomap_1" alt="Shapefile of large rivers" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="atlas.gpkg" using="mm_solver_minimal_1.0.9" with="geomap_1" alt="GeoPackage of countries, cities and routes" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="florence.pmtiles" using="mm_solver_minimal_1.0.9" with="geomap_1" alt="PMTiles street map of Florence, from vector tiles" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="whitney.pmtiles" using="mm_solver_minimal_1.0.9" with="geomap_1" alt="PMTiles topographic map of Mount Whitney" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="whitney.pmtiles" using="mm_solver_minimal_1.0.9" with="geomap_1;libwebp_1" alt="PMTiles topographic map of Mount Whitney" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="world.mbtiles" using="mm_solver_minimal_1.0.9" with="geomap_1" alt="MBTiles map of the world, from vector tiles" />
     <h2>The open source projects behind it</h2>
     <ul>
@@ -87,7 +87,7 @@
 &lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="florence.pmtiles" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
      with="<a href="https://github.com/Bevara/geomap">geomap_1</a>"&gt; &lt;/img&gt;
 &lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="whitney.pmtiles" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
-     with="<a href="https://github.com/Bevara/geomap">geomap_1</a>"&gt; &lt;/img&gt;
+     with="<a href="https://github.com/Bevara/geomap">geomap_1</a>;<a href="https://github.com/Bevara/libwebp">libwebp_1</a>"&gt; &lt;/img&gt;
 &lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="world.mbtiles" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
      with="<a href="https://github.com/Bevara/geomap">geomap_1</a>"&gt; &lt;/img&gt;
 </code></pre>
