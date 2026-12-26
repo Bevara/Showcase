@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Display IFC building models</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            color: #0b3d91;
+        }
+
+        code {
+            background: #eee;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+        }
+
+        img[is="universal-img_1"] {
+            display: block;
+            max-width: 768px;
+            max-height: 512px;
+            width: auto;
+            height: auto;
+        }
+
+        table {
+            width: 300px;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .total-row {
+            border-top: 2px solid black;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Display IFC building models using the &lt;img&gt; tag</h1>
+    <p>IFC is the open format of building information models (BIM): architects, engineers and builders exchange it between their programs. <a href="https://github.com/Bevara/webifc">webifc_1</a> reads the model, cuts the openings out of the walls and gives a glTF file, and <a href="https://github.com/Bevara/mesh3d">mesh3d_1</a> draws it in software, from one fixed point of view. The file stays in the browser. To turn the models by hand, see <a href="../webifc-canvas/">the same ones in a canvas</a>.</p>
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="house.ifc" using="mm_solver_minimal_1.0.9" with="webifc_1;mesh3d_1" alt="IFC model of a small house with a red roof, brick gables and a glazed terrace" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="bridge.ifc" using="mm_solver_minimal_1.0.9" with="webifc_1;mesh3d_1" alt="IFC model of a stone viaduct and a small wooden bridge" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="terrain.ifc" using="mm_solver_minimal_1.0.9" with="webifc_1;mesh3d_1" alt="IFC model of a green terrain with an excavation and a tree" />
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://github.com/ThatOpen/engine_web-ifc">web-ifc</a>, by That Open Company and its contributors, reads the file and builds the shapes. Licence: MPL-2.0.</li>
+        <li><a href="https://github.com/elalish/manifold">manifold</a>, by Emmett Lalish and its contributors, cuts the openings out of the walls. Licence: Apache-2.0.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="house.ifc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/webifc">webifc_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="bridge.ifc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/webifc">webifc_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="terrain.ifc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/webifc">webifc_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>The specifications of the test sequence are : </p>
+    <table>
+        <colgroup><col><col></colgroup>
+        <tbody>
+            <tr><td>Format</td><td>IFC (ISO 16739): a house of our own in IFC4, with extruded walls, openings, a gable cut by its roof and glass (41 KB); bridges in IFC2x3 (808 KB) and a terrain in IFC4x3 (1.1 MB), both from the <a href="https://github.com/buildingSMART/Sample-Test-Files">sample files of buildingSMART</a>, © buildingSMART International Ltd., <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, unmodified.</td></tr>
+            <tr><td>FileSize</td><td>1.92 Mo</td></tr>
+            <tr><td>Solver</td><td>mm_solver_minimal_1.0.9</td></tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>
+</body>
+
+</html>

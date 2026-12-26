@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Turn an IFC building model by hand in a canvas</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            color: #0b3d91;
+        }
+
+        code {
+            background: #eee;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+        }
+
+        table {
+            width: 300px;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .total-row {
+            border-top: 2px solid black;
+            font-weight: bold;
+        }
+
+        canvas {
+            display: block;
+            border: 1px solid #ccc;
+            cursor: grab;
+        }
+
+        nav a {
+            display: inline-block;
+            margin: 0 0.4em 0.6em 0;
+            padding: 0.2em 0.7em;
+            border: 1px solid #0b3d91;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+
+        nav a[aria-current] {
+            background: #0b3d91;
+            color: #fff;
+        }
+    </style>
+
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Turn an IFC building model by hand in a &lt;canvas&gt;</h1>
+    <p>IFC is the open format of building information models (BIM). <a href="https://github.com/Bevara/webifc">webifc_1</a> reads the model and gives a glTF file, <a href="https://github.com/Bevara/mesh3d">mesh3d_1</a> makes a scene of it, and the compositor renders that scene in 3D through WebGL. <strong>Drag in the picture to turn around the model, and use the wheel to come closer.</strong> The same models are also drawn as <a href="../webifc/">ordinary pictures</a>, without WebGL.</p>
+    <nav aria-label="Models">
+        <a href="?model=house.ifc">House</a>
+        <a href="?model=bridge.ifc">Bridges</a>
+        <a href="?model=terrain.ifc">Terrain</a>
+    </nav>
+    <canvas id="scene" is="universal-canvas_1" registry="https://registry.bevara.ddns.net" using="mm_solver_1.0.18" with="webifc_1;mesh3d_1" interactive width="640" height="480"></canvas>
+    <script>
+    /* Only the models of this page: the name comes from the address. */
+    const links = [...document.querySelectorAll('nav a')];
+    const wanted = new URLSearchParams(location.search).get('model');
+    const link = links.find(a => new URL(a.href).searchParams.get('model') === wanted) || links[0];
+    link.setAttribute('aria-current', 'page');
+    const model = new URL(link.href).searchParams.get('model');
+    /* data-url must be absolute: the compositor resolves it inside GPAC's own
+       virtual filesystem, where a relative path has nothing to resolve against. */
+    document.getElementById('scene').setAttribute('data-url', new URL(model, location.href).href);
+    </script>
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://github.com/ThatOpen/engine_web-ifc">web-ifc</a>, by That Open Company and its contributors, reads the file and builds the shapes. Licence: MPL-2.0.</li>
+        <li><a href="https://github.com/elalish/manifold">manifold</a>, by Emmett Lalish and its contributors, cuts the openings out of the walls. Licence: Apache-2.0.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;canvas is="<a href="https://github.com/Bevara/player">universal-canvas_1</a>" registry="https://registry.bevara.ddns.net" data-url="<a href="house.ifc">house.ifc</a>" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.18</a>"
+        with="<a href="https://github.com/Bevara/webifc">webifc_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>" interactive&gt; &lt;/canvas&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>The specifications of the test sequence are : </p>
+    <table>
+        <colgroup><col><col></colgroup>
+        <tbody>
+            <tr><td>Format</td><td>IFC (ISO 16739): a house of our own in IFC4, with extruded walls, openings, a gable cut by its roof and glass (41 KB); bridges in IFC2x3 (808 KB) and a terrain in IFC4x3 (1.1 MB), both from the <a href="https://github.com/buildingSMART/Sample-Test-Files">sample files of buildingSMART</a>, © buildingSMART International Ltd., <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, unmodified.</td></tr>
+            <tr><td>FileSize</td><td>1.92 Mo</td></tr>
+            <tr><td>Solver</td><td>mm_solver_1.0.18</td></tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-canvas_1.js"></script>
+</body>
+
+</html>
