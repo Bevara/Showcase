@@ -59,17 +59,17 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Display 3D models using the &lt;img&gt; tag</h1>
     <p>The formats of 3D printing, scanning and real-time graphics: STL, Wavefront OBJ, PLY, glTF 2.0, 3MF, FBX, USD (USDZ), the laser surveys of LAS, LAZ and E57, and the crystals and proteins of CIF. The model is read and drawn in software, from one fixed point of view, into an ordinary picture: no WebGL, and nothing to interact with - to turn the models by hand, see <a href="../mesh3d-canvas/">the same ones in a canvas</a>. Decoded here with <a href="https://github.com/Bevara/mesh3d">mesh3d_1</a></p>
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="fox.glb" using="mm_solver_minimal_1.0.8" with="mesh3d_1" alt="glTF binary (GLB) model of a fox" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="knot.stl" using="mm_solver_minimal_1.0.8" with="mesh3d_1" alt="STL model with VisCAM colours" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="knot.obj" using="mm_solver_minimal_1.0.8" with="mesh3d_1" alt="Wavefront OBJ model" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="knot.ply" using="mm_solver_minimal_1.0.8" with="mesh3d_1" alt="PLY model with colours" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="chain.3mf" using="mm_solver_minimal_1.0.8" with="mesh3d_1" alt="3MF model with colours" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="cube.fbx" using="mm_solver_minimal_1.0.8" with="mesh3d_1" alt="FBX model with its texture inside" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="room.usdz" using="mm_solver_minimal_1.0.8" with="mesh3d_1" alt="USDZ scene of a small room, a ball and a cone" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="4HHB.cif" using="mm_solver_minimal_1.0.8" with="mesh3d_1" alt="CIF of haemoglobin, a tube per chain" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="molecule.cif" using="mm_solver_minimal_1.0.8" with="mesh3d_1" alt="CIF of a molecular crystal in its unit cell" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="park.laz" using="mm_solver_minimal_1.0.8" with="mesh3d_1" alt="LAZ cloud of points of a park, measured by laser from an aircraft" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="pump.e57" using="mm_solver_minimal_1.0.8" with="mesh3d_1" alt="E57 scan of a pump and its pipes" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="fox.glb" using="mm_solver_minimal_1.0.9" with="mesh3d_1" alt="glTF binary (GLB) model of a fox" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="knot.stl" using="mm_solver_minimal_1.0.9" with="mesh3d_1" alt="STL model with VisCAM colours" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="knot.obj" using="mm_solver_minimal_1.0.9" with="mesh3d_1" alt="Wavefront OBJ model" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="knot.ply" using="mm_solver_minimal_1.0.9" with="mesh3d_1" alt="PLY model with colours" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="chain.3mf" using="mm_solver_minimal_1.0.9" with="mesh3d_1" alt="3MF model with colours" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="cube.fbx" using="mm_solver_minimal_1.0.9" with="mesh3d_1" alt="FBX model with its texture inside" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="room.usdz" using="mm_solver_minimal_1.0.9" with="mesh3d_1" alt="USDZ scene of a small room, a ball and a cone" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="4HHB.cif" using="mm_solver_minimal_1.0.9" with="mesh3d_1" alt="CIF of haemoglobin, a tube per chain" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="molecule.cif" using="mm_solver_minimal_1.0.9" with="mesh3d_1" alt="CIF of a molecular crystal in its unit cell" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="park.laz" using="mm_solver_minimal_1.0.9" with="mesh3d_1" alt="LAZ cloud of points of a park, measured by laser from an aircraft" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="pump.e57" using="mm_solver_minimal_1.0.9" with="mesh3d_1" alt="E57 scan of a pump and its pipes" />
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://github.com/jkuhlmann/cgltf">cgltf</a> reads glTF. It is by Johannes Kuhlmann. Licence: MIT.</li>
@@ -79,25 +79,25 @@
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="fox.glb" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="fox.glb" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
      with="<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="knot.stl" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="knot.stl" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
      with="<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="knot.obj" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="knot.obj" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
      with="<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="knot.ply" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="knot.ply" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
      with="<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="chain.3mf" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="chain.3mf" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
      with="<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="cube.fbx" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="cube.fbx" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
      with="<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="room.usdz" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="room.usdz" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
      with="<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="4HHB.cif" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="4HHB.cif" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
      with="<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="molecule.cif" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="molecule.cif" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
      with="<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="park.laz" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="park.laz" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
      with="<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
 </code></pre>
     <h2> Specifications : </h2>
@@ -118,7 +118,7 @@
             </tr>
             <tr>
                 <td>Solver</td>
-                <td>mm_solver_minimal_1.0.8</td>
+                <td>mm_solver_minimal_1.0.9</td>
             </tr>
         </tbody>
     </table>

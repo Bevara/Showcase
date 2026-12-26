@@ -59,7 +59,7 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Play an OMAF 360 video cut into tiles (HEVC, MP4) in a &lt;canvas&gt;</h1>
     <p>In the viewport-dependent profile of OMAF (ISO/IEC 23090-2), the sphere is cut into tiles, coded at two sizes, one track each. This file has sixteen of them, and two more tracks that hold no picture at all: only references to pieces of the others. Each builds one HEVC picture, with the large tiles of one side of the sphere and the small tiles of the rest. <a href="https://github.com/Bevara/isobmff">isobmff_1</a> follows the references and picks the track that is sharpest straight ahead, <a href="https://github.com/Bevara/libde265">libde265_1</a> decodes one ordinary picture, and the compositor puts each tile back in its place on the sphere. Click the picture, then drag to look around: the back is coded with a quarter of the samples.</p>
-    <canvas id="v360" is="universal-canvas_1" registry="https://registry.bevara.ddns.net" using="mm_solver_1.0.17" with="isobmff_1;libde265_1" interactive width="960" height="540"></canvas>
+    <canvas id="v360" is="universal-canvas_1" registry="https://registry.bevara.ddns.net" using="mm_solver_1.0.18" with="isobmff_1;libde265_1" interactive width="960" height="540"></canvas>
     <script>
     /* data-url must be absolute: the compositor resolves it inside GPAC's own
        virtual filesystem, where a relative path has nothing to resolve against. */
@@ -73,7 +73,7 @@
 
     <h2>Code snippet</h2>
     <pre><code>&lt;canvas is="<a href="https://github.com/Bevara/player">universal-canvas_1</a>" registry="https://registry.bevara.ddns.net" interactive
-     data-url="<a href="https://bevara.github.io/Showcase/omaf-tiles/erp-viewport.mp4">erp-viewport.mp4</a>" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.17</a>"
+     data-url="<a href="https://bevara.github.io/Showcase/omaf-tiles/erp-viewport.mp4">erp-viewport.mp4</a>" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.18</a>"
      with="<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/libde265">libde265_1</a>"&gt; &lt;/canvas&gt;
 </code></pre>
     <p>The track is chosen once, for the view at the start; it does not change when you turn. The scene is synthetic, drawn on the sphere by a script and encoded for this page; the player has not been tried on files made by other OMAF tools.</p>
@@ -86,7 +86,7 @@
             <tr><td>Format</td><td>MP4 (HEVC), OMAF equirectangular, 8 tiles at two sizes and extractor tracks</td></tr>
             <tr><td>Size</td><td>2048x1024 on the sphere, 1280x1024 decoded, 2 s</td></tr>
             <tr><td>FileSize</td><td>214 Ko</td></tr>
-            <tr><td>Solver</td><td>mm_solver_1.0.17</td></tr>
+            <tr><td>Solver</td><td>mm_solver_1.0.18</td></tr>
         </tbody>
     </table>
 

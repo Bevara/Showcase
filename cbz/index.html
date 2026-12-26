@@ -19,12 +19,12 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Display comic books using the &lt;img&gt; tag</h1>
     <p>A comic book file is an archive of pictures, one per page, in the order of their names. Opened here with <a href="https://github.com/Bevara/libmupdf">libmupdf_1</a>, on <a href="https://mupdf.com/">MuPDF</a> (AGPL): the first page, at its own size.</p>
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard.cbz" using="mm_solver_minimal_1.0.8" with="libmupdf_1" alt="ZIP comic book" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard.cbt" using="mm_solver_minimal_1.0.8" with="libmupdf_1" alt="TAR comic book" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard.cbz" using="mm_solver_minimal_1.0.9" with="libmupdf_1" alt="ZIP comic book" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard.cbt" using="mm_solver_minimal_1.0.9" with="libmupdf_1" alt="TAR comic book" />
     <p>The archives in RAR and 7z go through <a href="https://github.com/Bevara/libarchive">libarchive_1</a>, which decodes no picture: it takes the first page out and hands it to the decoder of its format, here <a href="https://github.com/Bevara/libjpeg">libjpeg_1</a>, <a href="https://github.com/Bevara/libpng">libpng_1</a> or <a href="https://github.com/Bevara/libwebp">libwebp_1</a>.</p>
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard.cbr" using="mm_solver_minimal_1.0.8" with="libarchive_1;libjpeg_1;libpng_1;libwebp_1" alt="RAR 5 comic book" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard-rar4.cbr" using="mm_solver_minimal_1.0.8" with="libarchive_1;libjpeg_1;libpng_1;libwebp_1" alt="RAR 4 comic book" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard.cb7" using="mm_solver_minimal_1.0.8" with="libarchive_1;libjpeg_1;libpng_1;libwebp_1" alt="7z comic book" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard.cbr" using="mm_solver_minimal_1.0.9" with="libarchive_1;libjpeg_1;libpng_1;libwebp_1" alt="RAR 5 comic book" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard-rar4.cbr" using="mm_solver_minimal_1.0.9" with="libarchive_1;libjpeg_1;libpng_1;libwebp_1" alt="RAR 4 comic book" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard.cb7" using="mm_solver_minimal_1.0.9" with="libarchive_1;libjpeg_1;libpng_1;libwebp_1" alt="7z comic book" />
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://github.com/libarchive/libarchive">libarchive</a> opens the archive. It was started by Tim Kientzle and is developed with its contributors. Licence: BSD 2-clause.</li>
@@ -36,10 +36,10 @@
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="testcard.cbz" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="testcard.cbz" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
      with="<a href="https://github.com/Bevara/libmupdf">libmupdf_1</a>"&gt; &lt;/img&gt;
 
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="testcard.cbr" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="testcard.cbr" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
      with="<a href="https://github.com/Bevara/libarchive">libarchive_1</a>;<a href="https://github.com/Bevara/libjpeg">libjpeg_1</a>;<a href="https://github.com/Bevara/libpng">libpng_1</a>;<a href="https://github.com/Bevara/libwebp">libwebp_1</a>"&gt; &lt;/img&gt;
 </code></pre>
     <h2> Specifications : </h2>

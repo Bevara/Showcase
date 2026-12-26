@@ -23,11 +23,11 @@
         <tbody>
         <tr>
             <td>Raw DV, 720x576 shown in 4:3, 25 fps<br><small>interlaced, 48 kHz 16-bit sound &mdash; 7.20 Mo</small></td>
-            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_pal.dv" using="mm_solver_1.0.17" with="libdv_1;isobmff_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_pal.dv" using="mm_solver_1.0.18" with="libdv_1;isobmff_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         <tr>
             <td>AVI of type 1, the same capture<br><small>one stream only: the sound stays in the frames, as Windows Movie Maker left it &mdash; 7.20 Mo</small></td>
-            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="testcard_type1.avi" using="mm_solver_1.0.17" with="avidmx_1;libdv_1;isobmff_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="testcard_type1.avi" using="mm_solver_1.0.18" with="avidmx_1;libdv_1;isobmff_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         </tbody>
     </table>
@@ -39,7 +39,7 @@
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard_pal.dv" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.17</a>"
+    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard_pal.dv" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.18</a>"
         with="<a href="https://github.com/Bevara/libdv">libdv_1</a>;<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>;<a href="https://github.com/Bevara/libopusenc">libopusenc_1</a>" use-worker controls&gt; &lt;/video&gt;
 </code></pre>
     <p>For an AVI file, put <code>avidmx_1</code> first. A QuickTime file needs nothing more.</p>
@@ -53,7 +53,7 @@
             </tr>
             <tr>
                 <td>Solver</td>
-                <td>mm_solver_1.0.17</td>
+                <td>mm_solver_1.0.18</td>
             </tr>
         </tbody>
     </table>

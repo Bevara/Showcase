@@ -59,9 +59,9 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Display 3D Gaussian splats using the &lt;img&gt; tag</h1>
     <p>These are not photographs: they are places captured in three dimensions, kept as hundreds of thousands of coloured, half-transparent ellipsoids. <a href="https://github.com/Bevara/gsplat">gsplat_1</a> reads them and draws them in software, without a GPU, from one fixed point of view. It takes SPZ, .splat, and the PLY files of splats.</p>
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="lizard.spz" using="mm_solver_minimal_1.0.8" with="gsplat_1" alt="Gaussian splats of a metal sculpture of a horned lizard on its plinth" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="raccoons.spz" using="mm_solver_minimal_1.0.8" with="gsplat_1" alt="Gaussian splats of a family of raccoons carved in a tree trunk" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="raccoons.splat" using="mm_solver_minimal_1.0.8" with="gsplat_1" alt="The same raccoons alone, from a .splat file" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="lizard.spz" using="mm_solver_minimal_1.0.9" with="gsplat_1" alt="Gaussian splats of a metal sculpture of a horned lizard on its plinth" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="raccoons.spz" using="mm_solver_minimal_1.0.9" with="gsplat_1" alt="Gaussian splats of a family of raccoons carved in a tree trunk" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="raccoons.splat" using="mm_solver_minimal_1.0.9" with="gsplat_1" alt="The same raccoons alone, from a .splat file" />
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://github.com/nianticlabs/spz">SPZ</a> is the format of the first two, and the two scenes come from its samples. By Niantic Labs, with its contributors. Licence: MIT. The filter has a reader of its own, compared with that library.</li>
@@ -69,11 +69,11 @@
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="lizard.spz" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="lizard.spz" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
      with="<a href="https://github.com/Bevara/gsplat">gsplat_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="raccoons.spz" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="raccoons.spz" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
      with="<a href="https://github.com/Bevara/gsplat">gsplat_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="raccoons.splat" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="raccoons.splat" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
      with="<a href="https://github.com/Bevara/gsplat">gsplat_1</a>"&gt; &lt;/img&gt;
 </code></pre>
     <h2> Specifications : </h2>
@@ -83,7 +83,7 @@
         <tbody>
             <tr><td>Format</td><td>SPZ version 4: a sculpture of a horned lizard and raccoons carved in a trunk, 250,000 splats each with spherical harmonics of degree 2 (5.2 and 5.5 MB), thinned from Niantic's samples (786,000 and 933,000 splats); .splat: the raccoons alone, 60,000 splats (1.9 MB).</td></tr>
             <tr><td>FileSize</td><td>12.6 Mo</td></tr>
-            <tr><td>Solver</td><td>mm_solver_minimal_1.0.8</td></tr>
+            <tr><td>Solver</td><td>mm_solver_minimal_1.0.9</td></tr>
         </tbody>
     </table>
     <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>
