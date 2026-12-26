@@ -56,28 +56,29 @@
         <tbody>
         <tr>
             <td>7.1.4 bed<br><small>12 loudspeakers, 4 of them overhead, Opus, 5 s, 359 Ko</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="bed_7.1.4_opus.iamf" using="mm_solver_1.0.18" with="libiamf_1" use-worker controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="bed_7.1.4_opus.iamf" using="mm_solver_1.0.18" with="libiamf_1;libopus_1" use-worker controls></audio></td>
         </tr>
         <tr>
             <td>Sound field and stereo<br><small>16 channels of third-order ambisonics mixed with a stereo element, Opus, 5 s, 536 Ko</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="ambisonics_stereo_opus.iamf" using="mm_solver_1.0.18" with="libiamf_1" use-worker controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="ambisonics_stereo_opus.iamf" using="mm_solver_1.0.18" with="libiamf_1;libopus_1" use-worker controls></audio></td>
         </tr>
         <tr>
             <td>5.1 bed and stereo, in MP4<br><small>two elements mixed, Opus, 5 s, 238 Ko</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="bed_5.1_stereo_opus.mp4" using="mm_solver_1.0.18" with="libiamf_1;isobmff_1" use-worker controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="bed_5.1_stereo_opus.mp4" using="mm_solver_1.0.18" with="libiamf_1;isobmff_1;libopus_1" use-worker controls></audio></td>
         </tr>
         </tbody>
     </table>
     <h2>The open source projects behind it</h2>
     <ul>
-        <li><a href="https://github.com/AOMediaCodec/libiamf">libiamf</a> decodes IAMF. It is the reference decoder of the Alliance for Open Media. Licence: BSD 3-clause Clear.</li>
+        <li><a href="https://github.com/AOMediaCodec/libiamf">libiamf</a> reads and mixes IAMF. It is the reference decoder of the Alliance for Open Media. Licence: BSD 3-clause Clear.</li>
+        <li><a href="https://opus-codec.org/">libopus</a> decodes Opus. It is by Xiph.Org, Skype and others. Licence: BSD 3-clause.</li>
     </ul>
 
     <h2>Code snippet</h2>
     <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" src="bed_7.1.4_opus.iamf" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.18</a>"
-        with="<a href="https://github.com/Bevara/libiamf">libiamf_1</a>" use-worker controls&gt; &lt;/audio&gt;
+        with="<a href="https://github.com/Bevara/libiamf">libiamf_1</a>;<a href="https://github.com/Bevara/libopus">libopus_1</a>" use-worker controls&gt; &lt;/audio&gt;
 </code></pre>
-    <p>For bare <code>.iamf</code> streams, <code>libiamf_1</code> alone is enough, with the smaller <code>mm_solver_minimal_1.0.9</code>.</p>
+    <p>libiamf mixes the sound but does not decode it: each of the substreams, 17 in the second file, goes to a decoder of its own. These files are in Opus; <a href="https://github.com/Bevara/libfaad">libfaad_1</a> takes the place of libopus for AAC, and <a href="https://github.com/Bevara/libflac">libflac_1</a> for FLAC. For bare <code>.iamf</code> streams, the smaller <code>mm_solver_minimal_1.0.9</code> is enough.</p>
     <h2> Specifications : </h2>
     <p>The test files are streams 220, 305 and 405 of the <a href="https://github.com/AOMediaCodec/libiamf/tree/main/tests">test set of the Alliance</a>, unmodified (BSD-3-Clause-Clear, &copy; Alliance for Open Media). The filter does not render for headphones: the filters of the binaural renderer weigh tens of megabytes.</p>
     <table style="width: 300px">
