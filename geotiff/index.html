@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>GeoTIFF maps, elevations and satellite pictures</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            color: #0b3d91;
+        }
+
+        code {
+            background: #eee;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+        }
+
+        img[is="universal-img_1"] {
+            display: block;
+            max-width: 768px;
+            max-height: 512px;
+            width: auto;
+            height: auto;
+        }
+
+        table {
+            width: 300px;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .total-row {
+            border-top: 2px solid black;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Display GeoTIFF maps using the &lt;img&gt; tag</h1>
+    <p>GeoTIFF keeps elevations, satellite pictures and aerial photographs with their place on Earth. Their numbers are rarely colours: metres in floating point, or bands of light on 16 bits. Elevations are drawn as a relief, with a light from the north-west; the bands of a satellite are stretched and put in natural colours; what is not data stays light grey. In a cloud optimized file, the size that suits the page is the one that is read. Decoded here with <a href="https://github.com/Bevara/libtiff">libtiff_1</a></p>
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="whitney.tif" using="mm_solver_minimal_1.0.9" with="libtiff_1" alt="GeoTIFF elevations around Mount Whitney, drawn as a relief" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="earth.tif" using="mm_solver_minimal_1.0.9" with="libtiff_1" alt="GeoTIFF elevations of land and sea" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="sentinel2.tif" using="mm_solver_minimal_1.0.9" with="libtiff_1" alt="GeoTIFF picture of Provence by the satellite Sentinel-2" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="ortho.tif" using="mm_solver_minimal_1.0.9" with="libtiff_1" alt="Cloud optimized GeoTIFF in JPEG with a mask" />
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://libtiff.gitlab.io/libtiff/">LibTIFF</a> reads TIFF. It was created by Sam Leffler and is maintained by its community. Licence: libtiff.</li>
+        <li><a href="https://ijg.org/">libjpeg</a> decodes the tiles in JPEG. It is by the Independent JPEG Group. Licence: IJG.</li>
+        <li><a href="https://github.com/facebook/zstd">Zstandard</a> decompresses the tiles of the satellite picture. It is by Meta. Licence: BSD-3-Clause.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="whitney.tif" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/libtiff">libtiff_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="earth.tif" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/libtiff">libtiff_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="sentinel2.tif" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/libtiff">libtiff_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="ortho.tif" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/libtiff">libtiff_1</a>"&gt; &lt;/img&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>The specifications of the test sequence are : </p>
+    <table>
+        <colgroup>
+            <col>
+            <col>
+        </colgroup>
+        <tbody>
+            <tr>
+                <td>Format</td>
+                <td>Mount Whitney by the USGS (public domain), floating point, 1260&times;1080; the Earth by the NOAA (ETOPO1, public domain), 16 bits, 1440&times;720; Provence in four bands on 16 bits, 1098&times;1098, and the same in JPEG with a mask, 3294&times;3294 drawn at 1647&times;1647: both contain modified Copernicus Sentinel data 2023</td>
+            </tr>
+            <tr>
+                <td>FileSize</td>
+                <td>11.6 Mo</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_minimal_1.0.9</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>
+</body>
+</html>
