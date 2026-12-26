@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play Audio Definition Model (ADM) files</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            color: #0b3d91;
+        }
+
+        code {
+            background: #eee;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+        }
+
+        table {
+            width: 300px;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .total-row {
+            border-top: 2px solid black;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play Audio Definition Model (ADM) files using the &lt;audio&gt; tag</h1>
+    <p>The Audio Definition Model (<a href="https://www.itu.int/rec/R-REC-BS.2076">ITU-R BS.2076</a>) is how broadcasters and studios exchange immersive sound. The WAV or BW64 file holds the sounds one by one, not mixed, with a text that says what each is: an object with its path around the listener, a loudspeaker of a bed, a component of a sound field. A browser plays such a file as raw channels, or not at all. Here <a href="https://github.com/Bevara/libadm">libadm_1</a> renders it in stereo, as <a href="https://www.itu.int/rec/R-REC-BS.2127">ITU-R BS.2127</a> says, with the libraries of the <a href="https://github.com/ebu">European Broadcasting Union</a>. Headphones or two loudspeakers let you hear the sounds move.</p>
+    <table style="width: auto">
+        <tbody>
+        <tr>
+            <td>Objects that move<br><small>a bell turns around you, a wind comes near, a drum jumps from side to side; 3 channels, 1.5 Mo</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="objects.wav" using="mm_solver_minimal_1.0.9" with="libadm_1;rfpcm_1" use-worker controls></audio></td>
+        </tr>
+        <tr>
+            <td>A bed and an object<br><small>10 loudspeakers (5.1.4), and a bird that flies through the room; 11 channels, BW64, 5.3 Mo</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="bed.bw64" using="mm_solver_minimal_1.0.9" with="libadm_1;rfpcm_1" use-worker controls></audio></td>
+        </tr>
+        <tr>
+            <td>A sound field<br><small>third-order ambisonics: a melody goes around you; 16 channels, 7.7 Mo</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="field.wav" using="mm_solver_minimal_1.0.9" with="libadm_1;rfpcm_1" use-worker controls></audio></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://github.com/ebu/libadm">libadm</a> reads the description of the sounds. Licence: Apache-2.0.</li>
+        <li><a href="https://github.com/ebu/libear">libear</a> computes how loud each loudspeaker plays them. Licence: Apache-2.0.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" src="objects.wav" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+        with="<a href="https://github.com/Bevara/libadm">libadm_1</a>;<a href="https://github.com/Bevara/rfpcm">rfpcm_1</a>" use-worker controls&gt; &lt;/audio&gt;
+</code></pre>
+    <p>For files named <code>.bw64</code>, <code>libadm_1</code> alone is enough.</p>
+    <h2> Specifications : </h2>
+    <p>The test files are synthetic, made for this page. The output is always stereo. It is that of the <a href="https://github.com/ebu/ebu_adm_renderer">EBU ADM Renderer</a>, the reference of the recommendation, within 1 unit of 32768.</p>
+    <table style="width: 300px">
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>3, from 1.5 Mo to 7.7 Mo</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_minimal_1.0.9</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-audio_1.js"></script>
+</body>
+
+</html>
