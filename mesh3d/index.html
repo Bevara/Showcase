@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Display STL, OBJ, PLY, glTF, 3MF, FBX, USDZ, LAZ and CIF 3D models</title>
+    <title>Display STL, OBJ, PLY, glTF, 3MF, FBX, USDZ, LAZ, E57 and CIF 3D models</title>
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <style>
         body {
@@ -58,7 +58,7 @@
 <body>
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Display 3D models using the &lt;img&gt; tag</h1>
-    <p>The formats of 3D printing, scanning and real-time graphics: STL, Wavefront OBJ, PLY, glTF 2.0, 3MF, FBX, USD (USDZ), the laser surveys of LAS and LAZ, and the crystals and proteins of CIF. The model is read and drawn in software, from one fixed point of view, into an ordinary picture: no WebGL, and nothing to interact with - to turn the models by hand, see <a href="../mesh3d-canvas/">the same ones in a canvas</a>. Decoded here with <a href="https://github.com/Bevara/mesh3d">mesh3d_1</a></p>
+    <p>The formats of 3D printing, scanning and real-time graphics: STL, Wavefront OBJ, PLY, glTF 2.0, 3MF, FBX, USD (USDZ), the laser surveys of LAS, LAZ and E57, and the crystals and proteins of CIF. The model is read and drawn in software, from one fixed point of view, into an ordinary picture: no WebGL, and nothing to interact with - to turn the models by hand, see <a href="../mesh3d-canvas/">the same ones in a canvas</a>. Decoded here with <a href="https://github.com/Bevara/mesh3d">mesh3d_1</a></p>
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="fox.glb" using="mm_solver_minimal_1.0.8" with="mesh3d_1" alt="glTF binary (GLB) model of a fox" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="knot.stl" using="mm_solver_minimal_1.0.8" with="mesh3d_1" alt="STL model with VisCAM colours" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="knot.obj" using="mm_solver_minimal_1.0.8" with="mesh3d_1" alt="Wavefront OBJ model" />
@@ -69,6 +69,7 @@
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="4HHB.cif" using="mm_solver_minimal_1.0.8" with="mesh3d_1" alt="CIF of haemoglobin, a tube per chain" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="molecule.cif" using="mm_solver_minimal_1.0.8" with="mesh3d_1" alt="CIF of a molecular crystal in its unit cell" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="park.laz" using="mm_solver_minimal_1.0.8" with="mesh3d_1" alt="LAZ cloud of points of a park, measured by laser from an aircraft" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="pump.e57" using="mm_solver_minimal_1.0.8" with="mesh3d_1" alt="E57 scan of a pump and its pipes" />
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://github.com/jkuhlmann/cgltf">cgltf</a> reads glTF. It is by Johannes Kuhlmann. Licence: MIT.</li>
@@ -110,11 +111,11 @@
         <tbody>
             <tr>
                 <td>Format</td>
-                <td>GLB with a texture and a skeleton: the Fox of Khronos&#39;s glTF sample assets (model CC0; rigging and animation by tomkranis, glTF conversion by @AsoboStudio and @scurest, CC BY 4.0); the same trefoil knot as a coloured binary STL, an OBJ with normals and a coloured PLY; a small room as USDZ, made of layers that reference one another; human haemoglobin (4HHB) from the Protein Data Bank (CC0) and a molecular crystal (7204732) from the Crystallography Open Database (public domain) as CIF; a coloured chain of the 3MF Consortium&#39;s samples (BSD-2-Clause, see <a href="LICENSE-3mf-samples">LICENSE-3mf-samples</a>); a textured cube saved as FBX 6.1 by 3ds Max 2009, from the tests of ufbx (MIT, see <a href="LICENSE-ufbx-samples">LICENSE-ufbx-samples</a>); a laser survey of 110,000 coloured points as LAZ, from the tests of PDAL (BSD, see <a href="LICENSE-pdal-samples">LICENSE-pdal-samples</a>). All are drawn at 1024&times;768</td>
+                <td>GLB with a texture and a skeleton: the Fox of Khronos&#39;s glTF sample assets (model CC0; rigging and animation by tomkranis, glTF conversion by @AsoboStudio and @scurest, CC BY 4.0); the same trefoil knot as a coloured binary STL, an OBJ with normals and a coloured PLY; a small room as USDZ, made of layers that reference one another; human haemoglobin (4HHB) from the Protein Data Bank (CC0) and a molecular crystal (7204732) from the Crystallography Open Database (public domain) as CIF; a coloured chain of the 3MF Consortium&#39;s samples (BSD-2-Clause, see <a href="LICENSE-3mf-samples">LICENSE-3mf-samples</a>); a textured cube saved as FBX 6.1 by 3ds Max 2009, from the tests of ufbx (MIT, see <a href="LICENSE-ufbx-samples">LICENSE-ufbx-samples</a>); a laser survey of 110,000 coloured points as LAZ, from the tests of PDAL (BSD, see <a href="LICENSE-pdal-samples">LICENSE-pdal-samples</a>); a scan of a pump and its pipes, 155,000 coloured points, as E57, from the tests of pye57 (MIT, see <a href="LICENSE-pye57-samples">LICENSE-pye57-samples</a>). All are drawn at 1024&times;768</td>
             </tr>
             <tr>
                 <td>FileSize</td>
-                <td>2497 Ko</td>
+                <td>6511 Ko</td>
             </tr>
             <tr>
                 <td>Solver</td>
