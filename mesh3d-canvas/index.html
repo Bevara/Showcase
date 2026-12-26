@@ -71,20 +71,20 @@
 <body>
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Turn a 3D model by hand in a &lt;canvas&gt;</h1>
-    <p>STL, Wavefront OBJ, PLY, glTF 2.0, 3MF, FBX, USD (USDZ), the laser surveys of LAS, LAZ and E57, and the crystals and proteins of CIF. <a href="https://github.com/Bevara/mesh3d">mesh3d_1</a> reads the model and builds the compositor's scene graph from it - the same nodes that an <a href="../x3d/">X3D</a> file describes - which is rendered in 3D through WebGL. <strong>Drag in the picture to turn around the model, and use the wheel to come closer.</strong> The same module also draws these models as <a href="../mesh3d/">ordinary pictures</a>, without WebGL.</p>
+    <p>STL, Wavefront OBJ, PLY, glTF 2.0, 3MF, FBX, USD (USDZ), the laser surveys of LAS, LAZ and E57, and the crystals and proteins of CIF. The filter of its format reads the model (<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a> itself for STL, OBJ and PLY), and <a href="https://github.com/Bevara/mesh3d">mesh3d_1</a> builds the compositor's scene graph from it - the same nodes that an <a href="../x3d/">X3D</a> file describes - which is rendered in 3D through WebGL. <strong>Drag in the picture to turn around the model, and use the wheel to come closer.</strong> The same module also draws these models as <a href="../mesh3d/">ordinary pictures</a>, without WebGL.</p>
     <nav aria-label="Models">
-        <a href="?model=fox.glb">glTF (GLB)</a>
+        <a href="?model=fox.glb" data-reader="meshgltf_1">glTF (GLB)</a>
         <a href="?model=knot.stl">STL</a>
         <a href="?model=knot.obj">OBJ</a>
         <a href="?model=knot.ply">PLY</a>
-        <a href="?model=chain.3mf">3MF</a>
-        <a href="?model=cube.fbx">FBX</a>
-        <a href="?model=room.usdz">USDZ</a>
-        <a href="?model=4HHB.cif">CIF</a>
-        <a href="?model=park.laz">LAZ</a>
-        <a href="?model=pump.e57">E57</a>
+        <a href="?model=chain.3mf" data-reader="mesh3mf_1">3MF</a>
+        <a href="?model=cube.fbx" data-reader="meshfbx_1">FBX</a>
+        <a href="?model=room.usdz" data-reader="meshusd_1">USDZ</a>
+        <a href="?model=4HHB.cif" data-reader="meshcif_1">CIF</a>
+        <a href="?model=park.laz" data-reader="meshscan_1">LAZ</a>
+        <a href="?model=pump.e57" data-reader="meshscan_1">E57</a>
     </nav>
-    <canvas id="scene" is="universal-canvas_1" registry="https://registry.bevara.ddns.net" using="mm_solver_1.0.18" with="mesh3d_1" interactive width="640" height="480"></canvas>
+    <canvas id="scene" is="universal-canvas_1" registry="https://registry.bevara.ddns.net" using="mm_solver_1.0.18" with="meshgltf_1;mesh3d_1" interactive width="640" height="480"></canvas>
     <script>
     /* Only the models of this page: the name comes from the address. */
     const links = [...document.querySelectorAll('nav a')];
@@ -94,7 +94,10 @@
     const model = new URL(link.href).searchParams.get('model');
     /* data-url must be absolute: the compositor resolves it inside GPAC's own
        virtual filesystem, where a relative path has nothing to resolve against. */
-    document.getElementById('scene').setAttribute('data-url', new URL(model, location.href).href);
+    const scene = document.getElementById('scene');
+    scene.setAttribute('data-url', new URL(model, location.href).href);
+    /* mesh3d reads STL, OBJ and PLY; each other format has a filter of its own */
+    scene.setAttribute('with', [link.dataset.reader, 'mesh3d_1'].filter(Boolean).join(';'));
     </script>
     <h2>The open source projects behind it</h2>
     <ul>
@@ -106,7 +109,7 @@
 
     <h2>Code snippet</h2>
     <pre><code>&lt;canvas is="<a href="https://github.com/Bevara/player">universal-canvas_1</a>" registry="https://registry.bevara.ddns.net" data-url="<a href="fox.glb">fox.glb</a>" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.18</a>"
-        with="<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>" interactive&gt; &lt;/canvas&gt;
+        with="<a href="https://github.com/Bevara/meshgltf">meshgltf_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>" interactive&gt; &lt;/canvas&gt;
 </code></pre>
     <h2> Specifications : </h2>
     <p>The specifications of the test sequence are : </p>

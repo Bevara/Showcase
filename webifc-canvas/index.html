@@ -71,13 +71,13 @@
 <body>
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Turn an IFC building model by hand in a &lt;canvas&gt;</h1>
-    <p>IFC is the open format of building information models (BIM). <a href="https://github.com/Bevara/webifc">webifc_1</a> reads the model and gives a glTF file, <a href="https://github.com/Bevara/mesh3d">mesh3d_1</a> makes a scene of it, and the compositor renders that scene in 3D through WebGL. <strong>Drag in the picture to turn around the model, and use the wheel to come closer.</strong> The same models are also drawn as <a href="../webifc/">ordinary pictures</a>, without WebGL.</p>
+    <p>IFC is the open format of building information models (BIM). <a href="https://github.com/Bevara/webifc">webifc_1</a> reads the model and gives a glTF file, that <a href="https://github.com/Bevara/meshgltf">meshgltf_1</a> reads, <a href="https://github.com/Bevara/mesh3d">mesh3d_1</a> makes a scene of it, and the compositor renders that scene in 3D through WebGL. <strong>Drag in the picture to turn around the model, and use the wheel to come closer.</strong> The same models are also drawn as <a href="../webifc/">ordinary pictures</a>, without WebGL.</p>
     <nav aria-label="Models">
         <a href="?model=house.ifc">House</a>
         <a href="?model=bridge.ifc">Bridges</a>
         <a href="?model=terrain.ifc">Terrain</a>
     </nav>
-    <canvas id="scene" is="universal-canvas_1" registry="https://registry.bevara.ddns.net" using="mm_solver_1.0.18" with="webifc_1;mesh3d_1" interactive width="640" height="480"></canvas>
+    <canvas id="scene" is="universal-canvas_1" registry="https://registry.bevara.ddns.net" using="mm_solver_1.0.18" with="webifc_1;meshgltf_1;mesh3d_1" interactive width="640" height="480"></canvas>
     <script>
     /* Only the models of this page: the name comes from the address. */
     const links = [...document.querySelectorAll('nav a')];
@@ -97,7 +97,7 @@
 
     <h2>Code snippet</h2>
     <pre><code>&lt;canvas is="<a href="https://github.com/Bevara/player">universal-canvas_1</a>" registry="https://registry.bevara.ddns.net" data-url="<a href="house.ifc">house.ifc</a>" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.18</a>"
-        with="<a href="https://github.com/Bevara/webifc">webifc_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>" interactive&gt; &lt;/canvas&gt;
+        with="<a href="https://github.com/Bevara/webifc">webifc_1</a>;<a href="https://github.com/Bevara/meshgltf">meshgltf_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>" interactive&gt; &lt;/canvas&gt;
 </code></pre>
     <h2> Specifications : </h2>
     <p>The specifications of the test sequence are : </p>
