@@ -61,16 +61,15 @@
 
     <p>QOI (“Quite OK Image”) is a modern, deliberately simple lossless format designed to encode and decode much faster than PNG at a comparable size. Decoded here with <a href="https://github.com/Bevara/qoi">libqoi_1</a></p>
 
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force script-directory="./" src="kodim23.qoi" using="mm_solver_minimal_1.0.8" with="libqoi_1" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" script-directory="./" src="kodim23.qoi" using="mm_solver_minimal_1.0.8" with="libqoi_1" />
 
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://github.com/phoboslab/qoi">QOI</a> decodes the picture. The format and its decoder, a single small file, are by Dominic Szablewski. Licence: MIT.</li>
-        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="kodim23.qoi" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="kodim23.qoi" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/qoi">libqoi_1</a>"&gt; &lt;/img&gt;
 </code></pre>
 

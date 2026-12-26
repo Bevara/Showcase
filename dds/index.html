@@ -61,16 +61,15 @@
 
     <p>DDS (DirectDraw Surface) is the container GPUs consume directly: pixels stay compressed in 4×4 blocks (BC1 to BC7) all the way to the texture unit. The filter decompresses the blocks back to RGB. Decoded here with <a href="https://github.com/Bevara/libdds">libdds_1</a></p>
 
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="kodim23_bc1.dds" using="mm_solver_minimal_1.0.8" with="libdds_1" alt="DDS texture, BC1 compressed" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="kodim23_bc1.dds" using="mm_solver_minimal_1.0.8" with="libdds_1" alt="DDS texture, BC1 compressed" />
 
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://github.com/iOrange/bcdec">bcdec</a> decodes the block-compressed textures. It is a single-file library by Sergii Kudlai. Licence: MIT or public domain.</li>
-        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="kodim23_bc1.dds" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="kodim23_bc1.dds" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/libdds">libdds_1</a>"&gt; &lt;/img&gt;
 </code></pre>
 

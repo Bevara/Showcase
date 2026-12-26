@@ -23,11 +23,11 @@
         <tbody>
         <tr>
             <td>Creative Voice (VOC)<br><small>8-bit unsigned PCM, 22.2 kHz mono, 10 s</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.voc" using="mm_solver_minimal_1.0.8" with="libsndfile_1" controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="testcard.voc" using="mm_solver_minimal_1.0.8" with="libsndfile_1" controls></audio></td>
         </tr>
         <tr>
             <td>Amiga 8SVX<br><small>8-bit signed PCM, 22.05 kHz mono, 10 s</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.8svx" using="mm_solver_minimal_1.0.8" with="libsndfile_1" controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="testcard.8svx" using="mm_solver_minimal_1.0.8" with="libsndfile_1" controls></audio></td>
         </tr>
         <tr>
             <td>Sony Wave64 (W64)<br><small>16-bit PCM, 44.1 kHz stereo, 5 s</small></td>
@@ -39,23 +39,23 @@
         </tr>
         <tr>
             <td>NIST SPHERE<br><small>16-bit PCM, 16 kHz mono, 10 s</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.sph" using="mm_solver_minimal_1.0.8" with="libsndfile_1" controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="testcard.sph" using="mm_solver_minimal_1.0.8" with="libsndfile_1" controls></audio></td>
         </tr>
         <tr>
             <td>Berkeley/IRCAM/CARL<br><small>16-bit PCM, 44.1 kHz stereo, 5 s</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.ircam" using="mm_solver_minimal_1.0.8" with="libsndfile_1" controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="testcard.ircam" using="mm_solver_minimal_1.0.8" with="libsndfile_1" controls></audio></td>
         </tr>
         <tr>
             <td>Audio Visual Research (AVR)<br><small>16-bit PCM, 22.05 kHz mono, 10 s</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.avr" using="mm_solver_minimal_1.0.8" with="libsndfile_1" controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="testcard.avr" using="mm_solver_minimal_1.0.8" with="libsndfile_1" controls></audio></td>
         </tr>
         <tr>
             <td>Ensoniq PARIS (PAF)<br><small>16-bit PCM, 44.1 kHz stereo, 5 s</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.paf" using="mm_solver_minimal_1.0.8" with="libsndfile_1" controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="testcard.paf" using="mm_solver_minimal_1.0.8" with="libsndfile_1" controls></audio></td>
         </tr>
         <tr>
             <td>FastTracker 2 instrument (XI)<br><small>16-bit delta PCM, 44.1 kHz mono, 5 s</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.xi" using="mm_solver_minimal_1.0.8" with="libsndfile_1" controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="testcard.xi" using="mm_solver_minimal_1.0.8" with="libsndfile_1" controls></audio></td>
         </tr>
         <tr>
             <td>Core Audio Format (CAF)<br><small>16-bit big-endian PCM, 44.1 kHz stereo, 5 s</small></td>
@@ -70,11 +70,10 @@
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://github.com/libsndfile/libsndfile">libsndfile</a> reads the file. It was created by Erik de Castro Lopo and is developed with its contributors. Licence: LGPL 2.1 or later.</li>
-        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.voc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" src="testcard.voc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
         with="<a href="https://github.com/Bevara/libsndfile">libsndfile_1</a>" controls&gt; &lt;/audio&gt;
 </code></pre>
     <h2> Specifications : </h2>

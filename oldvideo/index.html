@@ -23,27 +23,27 @@
         <tbody>
         <tr>
             <td>Cinepak in AVI<br><small>the codec of CD-ROM games and encyclopaedias, here with 8-bit sound at 22 kHz &mdash; 0.29 Mo</small></td>
-            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="cinepak.avi" using="mm_solver_1.0.17" with="avidmx_1;simplevid_1;rgbyuv_1;isobmff_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 320px"></video></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="cinepak.avi" using="mm_solver_1.0.17" with="avidmx_1;simplevid_1;rgbyuv_1;isobmff_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 320px"></video></td>
         </tr>
         <tr>
             <td>Microsoft Video 1 in AVI<br><small>the first codec of Video for Windows, 1992 &mdash; 0.14 Mo</small></td>
-            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="msvideo1.avi" using="mm_solver_1.0.17" with="avidmx_1;simplevid_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls style="max-width: 320px"></video></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="msvideo1.avi" using="mm_solver_1.0.17" with="avidmx_1;simplevid_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls style="max-width: 320px"></video></td>
         </tr>
         <tr>
             <td>Microsoft RLE in AVI<br><small>256 colours, for animations and screen captures &mdash; 0.23 Mo</small></td>
-            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="msrle.avi" using="mm_solver_1.0.17" with="avidmx_1;simplevid_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls style="max-width: 320px"></video></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="msrle.avi" using="mm_solver_1.0.17" with="avidmx_1;simplevid_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls style="max-width: 320px"></video></td>
         </tr>
         <tr>
             <td>QuickTime Animation (RLE)<br><small>lossless, 24 bits &mdash; 0.56 Mo</small></td>
-            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="animation.mov" using="mm_solver_1.0.17" with="simplevid_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls style="max-width: 320px"></video></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="animation.mov" using="mm_solver_1.0.17" with="simplevid_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls style="max-width: 320px"></video></td>
         </tr>
         <tr>
             <td>Apple Video (RPZA) in QuickTime<br><small>the first codec of QuickTime, 1991 &mdash; 0.39 Mo</small></td>
-            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="rpza.mov" using="mm_solver_1.0.17" with="simplevid_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls style="max-width: 320px"></video></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="rpza.mov" using="mm_solver_1.0.17" with="simplevid_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls style="max-width: 320px"></video></td>
         </tr>
         <tr>
             <td>Apple Graphics (SMC) in QuickTime<br><small>256 colours &mdash; 0.13 Mo</small></td>
-            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="smc.mov" using="mm_solver_1.0.17" with="simplevid_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls style="max-width: 320px"></video></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="smc.mov" using="mm_solver_1.0.17" with="simplevid_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls style="max-width: 320px"></video></td>
         </tr>
         </tbody>
     </table>
@@ -51,11 +51,10 @@
     <ul>
         <li><a href="https://www.videolan.org/developers/x264.html">x264</a> encodes the video in H.264, which every browser plays. It is developed at VideoLAN. Licence: GPL 2 or later.</li>
         <li><a href="https://github.com/xiph/opus">libopus</a> encodes the sound for the browser. It is developed by the Xiph.Org Foundation, with Skype, Microsoft and others. Licence: BSD 3-clause.</li>
-        <li><a href="https://github.com/gpac/gpac">GPAC</a> reads and writes the media containers, and connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" force src="cinepak.avi" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.17</a>"
+    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" src="cinepak.avi" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.17</a>"
         with="<a href="https://github.com/Bevara/avidmx">avidmx_1</a>;<a href="https://github.com/Bevara/simplevid">simplevid_1</a>;<a href="https://github.com/Bevara/rgbyuv">rgbyuv_1</a>;<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>;<a href="https://github.com/Bevara/libopusenc">libopusenc_1</a>" use-worker controls&gt; &lt;/video&gt;
 </code></pre>
     <p><code>libopusenc_1</code> is for the sound, if there is any. For a QuickTime file, leave <code>avidmx_1</code> out.</p>

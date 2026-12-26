@@ -59,21 +59,20 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Display G-PCC point clouds using the &lt;img&gt; tag</h1>
     <p>G-PCC is MPEG's compression of clouds of points: scans, laser surveys, volumetric captures. <a href="https://github.com/Bevara/gpcc">gpcc_1</a> decodes the cloud, and <a href="https://github.com/Bevara/mesh3d">mesh3d_1</a> draws it in software, from one fixed point of view. The first of these clouds takes 41 KB here, and 3.4 MB as a PLY file. To turn them by hand, see <a href="../gpcc-canvas/">the same ones in a canvas</a>.</p>
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="knot_octree_raht.gpcc" using="mm_solver_minimal_1.0.8" with="gpcc_1;mesh3d_1" alt="G-PCC cloud of points of a trefoil knot in colours, coded as an octree" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="knot_trisoup.gpcc" using="mm_solver_minimal_1.0.8" with="gpcc_1;mesh3d_1" alt="G-PCC cloud of points of the same knot, coded as a triangle soup" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="street_predictive.gpcc" using="mm_solver_minimal_1.0.8" with="gpcc_1;mesh3d_1" alt="G-PCC cloud of points of a street seen by a spinning laser, in shades of grey" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="knot_octree_raht.gpcc" using="mm_solver_minimal_1.0.8" with="gpcc_1;mesh3d_1" alt="G-PCC cloud of points of a trefoil knot in colours, coded as an octree" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="knot_trisoup.gpcc" using="mm_solver_minimal_1.0.8" with="gpcc_1;mesh3d_1" alt="G-PCC cloud of points of the same knot, coded as a triangle soup" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="street_predictive.gpcc" using="mm_solver_minimal_1.0.8" with="gpcc_1;mesh3d_1" alt="G-PCC cloud of points of a street seen by a spinning laser, in shades of grey" />
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://github.com/MPEGGroup/mpeg-pcc-tmc13">TMC13</a> decodes the cloud. It is the test model of G-PCC, by MPEG (ISO/IEC) and its contributors. Licence: BSD 3-Clause, which grants no patent rights: G-PCC is a recent standard, and using it may take licences.</li>
-        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="knot_octree_raht.gpcc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="knot_octree_raht.gpcc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/gpcc">gpcc_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="knot_trisoup.gpcc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="knot_trisoup.gpcc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/gpcc">gpcc_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="street_predictive.gpcc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="street_predictive.gpcc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/gpcc">gpcc_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
 </code></pre>
     <h2> Specifications : </h2>

@@ -61,12 +61,11 @@
     <p>In pathology and in biology, a microscope scans a whole slide of glass and keeps it as one picture, of up to 100,000 pixels a side. <a href="https://github.com/Bevara/wsi">wsi_1</a> reads the files of Aperio, Hamamatsu and Zeiss, and shows the slide whole. It leaves out the photograph of the label, which often names a patient. This is not a tool for diagnosis.</p>
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="hamamatsu.ndpi" using="mm_solver_minimal_1.0.8" with="wsi_1" alt="Four sections of skin, coloured in pink and purple, on a Hamamatsu slide" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="aperio_jpeg.svs" using="mm_solver_minimal_1.0.8" with="wsi_1" alt="A piece of skin seen closer, on an Aperio slide" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="zeiss_fluorescence.czi" using="mm_solver_minimal_1.0.8" with="wsi_1" alt="Two areas of a tumour in fluorescence, four stains in blue, green, orange and red, in a Zeiss file" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="zeiss_fluorescence.czi" using="mm_solver_minimal_1.0.8" with="wsi_1" alt="Two areas of a tumour in fluorescence, four stains in blue, green, orange and red, in a Zeiss file" />
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://www.ijg.org/">libjpeg</a> (Independent JPEG Group), <a href="https://github.com/uclouvain/openjpeg">OpenJPEG</a> (UCLouvain, BSD 2-Clause), <a href="https://github.com/4creators/jxrlib">jxrlib</a> (Microsoft, BSD 2-Clause) and <a href="https://github.com/facebook/zstd">Zstandard</a> (Meta Platforms, BSD 3-Clause) decode the tiles of the slides.</li>
         <li><a href="https://openslide.org/">OpenSlide</a> and <a href="https://github.com/ZEISS/pylibczirw">pylibCZIrw</a> (Zeiss) are not in the page: the pictures were compared with theirs. The first two slides come from OpenSlide's test data.</li>
-        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
@@ -74,7 +73,7 @@
      with="<a href="https://github.com/Bevara/wsi">wsi_1</a>"&gt; &lt;/img&gt;
 &lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="aperio_jpeg.svs" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/wsi">wsi_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="zeiss_fluorescence.czi" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="zeiss_fluorescence.czi" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/wsi">wsi_1</a>"&gt; &lt;/img&gt;
 </code></pre>
     <h2> Specifications : </h2>

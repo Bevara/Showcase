@@ -52,15 +52,14 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Look around a 360 panorama in a &lt;canvas&gt;</h1>
     <p>This MP4 holds no video. It holds an MPEG-4 BIFS scene and six JPEG pictures, one for each face of a cube, and the viewer stands in the middle of the cube. <a href="https://github.com/Bevara/isobmff">isobmff_1</a> opens the file, <a href="https://github.com/Bevara/bifsdec">bifsdec_1</a> decodes the scene, <a href="https://github.com/Bevara/libjpeg">libjpeg_1</a> decodes the six faces, and the compositor draws the cube in 3D through WebGL. Drag in the picture to look around.</p>
-    <canvas id="scene" is="universal-canvas_1" registry="https://registry.bevara.ddns.net" force data-url="https://bevara.ddns.net/test-signals/live360/TimesSquare.mp4" using="mm_solver_1.0.17" with="isobmff_1;bifsdec_1;libjpeg_1" interactive width="320" height="240"></canvas>
+    <canvas id="scene" is="universal-canvas_1" registry="https://registry.bevara.ddns.net" data-url="https://bevara.ddns.net/test-signals/live360/TimesSquare.mp4" using="mm_solver_1.0.17" with="isobmff_1;bifsdec_1;libjpeg_1" interactive width="320" height="240"></canvas>
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="http://www.ijg.org/">libjpeg</a> decodes JPEG. It is by the Independent JPEG Group. Licence: IJG.</li>
-        <li><a href="https://github.com/gpac/gpac">GPAC</a> reads and writes the media containers, and connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;canvas is="<a href="https://github.com/Bevara/player">universal-canvas_1</a>" registry="https://registry.bevara.ddns.net" force data-url="<a href="https://bevara.ddns.net/test-signals/live360/TimesSquare.mp4">TimesSquare.mp4</a>" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.17</a>"
+    <pre><code>&lt;canvas is="<a href="https://github.com/Bevara/player">universal-canvas_1</a>" registry="https://registry.bevara.ddns.net" data-url="<a href="https://bevara.ddns.net/test-signals/live360/TimesSquare.mp4">TimesSquare.mp4</a>" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.17</a>"
         with="<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/bifsdec">bifsdec_1</a>;<a href="https://github.com/Bevara/libjpeg">libjpeg_1</a>" interactive&gt; &lt;/canvas&gt;
 </code></pre>
     <p>A panorama can also be a video: see the <a href="../h264-360/">360 video demo</a>, where each H.264 picture is mapped onto a sphere.</p>

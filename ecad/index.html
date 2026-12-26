@@ -59,22 +59,21 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Display chips and circuit boards using the &lt;img&gt; tag</h1>
     <p>The files that electronics are made from, which no browser shows by itself. A chip, in GDSII or OASIS, is drawn with all of its masks, each in a colour of its own; one layer of a printed circuit board, in Gerber, is drawn alone, as copper, solder mask, legend or paste; the holes of the board are in an Excellon file. The colours are not those of a given process, and the texts of a chip are not drawn. The file is read in this page and is not sent anywhere. Drawn here with <a href="https://github.com/Bevara/ecad">ecad_1</a></p>
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="flip-flop.gds" using="mm_solver_minimal_1.0.8" with="ecad_1" alt="GDSII masks of a flip-flop" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="housekeeping.oas" using="mm_solver_minimal_1.0.8" with="ecad_1" alt="OASIS masks of a block of a chip" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="copper.gbr" using="mm_solver_minimal_1.0.8" with="ecad_1" alt="Gerber copper layer of a clock board" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="legend.gbr" using="mm_solver_minimal_1.0.8" with="ecad_1" alt="Gerber legend of the same board" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="mask.gbr" using="mm_solver_minimal_1.0.8" with="ecad_1" alt="Gerber solder mask of the same board" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="holes.drl" using="mm_solver_minimal_1.0.8" with="ecad_1" alt="Excellon holes of the same board" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="flip-flop.gds" using="mm_solver_minimal_1.0.8" with="ecad_1" alt="GDSII masks of a flip-flop" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="housekeeping.oas" using="mm_solver_minimal_1.0.8" with="ecad_1" alt="OASIS masks of a block of a chip" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="copper.gbr" using="mm_solver_minimal_1.0.8" with="ecad_1" alt="Gerber copper layer of a clock board" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="legend.gbr" using="mm_solver_minimal_1.0.8" with="ecad_1" alt="Gerber legend of the same board" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="mask.gbr" using="mm_solver_minimal_1.0.8" with="ecad_1" alt="Gerber solder mask of the same board" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="holes.drl" using="mm_solver_minimal_1.0.8" with="ecad_1" alt="Excellon holes of the same board" />
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://zlib.net/">zlib</a> opens the compressed files, by Jean-loup Gailly and Mark Adler. Licence: zlib.</li>
-        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="flip-flop.gds" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="flip-flop.gds" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/ecad">ecad_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="copper.gbr" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="copper.gbr" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/ecad">ecad_1</a>"&gt; &lt;/img&gt;
 </code></pre>
     <h2> Specifications : </h2>

@@ -61,16 +61,15 @@
 
     <p>JBIG (ITU-T T.82) compresses bi-level images — scanned documents and faxes — with an arithmetic coder driven by the neighbouring pixels. The filter expands the single bit per pixel to grey levels. Decoded here with <a href="https://github.com/Bevara/libjbig">libjbig_1</a></p>
 
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard.jbg" using="mm_solver_minimal_1.0.8" with="libjbig_1" alt="JBIG bi-level image" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard.jbg" using="mm_solver_minimal_1.0.8" with="libjbig_1" alt="JBIG bi-level image" />
 
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://www.cl.cam.ac.uk/~mgk25/jbigkit/">JBIG-KIT</a> decodes JBIG. It was written by Markus Kuhn, at the University of Cambridge. Licence: GPL 2 or later.</li>
-        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.jbg" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="testcard.jbg" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/libjbig">libjbig_1</a>"&gt; &lt;/img&gt;
 </code></pre>
 

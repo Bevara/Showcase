@@ -27,11 +27,11 @@
         </tr>
         <tr>
             <td>DNxHD 120, 1920x1080<br><small>MXF, two fields per picture, with sound &mdash; 6.16 Mo</small></td>
-            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="dnxhd_1080i.mxf" using="mm_solver_1.0.17" with="mxfdmx_1;dnxhd_1;isobmff_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="dnxhd_1080i.mxf" using="mm_solver_1.0.17" with="mxfdmx_1;dnxhd_1;isobmff_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         <tr>
             <td>DNxHR 444, 640x360<br><small>red, green and blue in 10 bits &mdash; 2.51 Mo</small></td>
-            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="dnxhr_444.mov" using="mm_solver_1.0.17" with="dnxhd_1;isobmff_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="dnxhr_444.mov" using="mm_solver_1.0.17" with="dnxhd_1;isobmff_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         </tbody>
     </table>
@@ -40,11 +40,10 @@
         <li><a href="https://ffmpeg.org/">FFmpeg</a> is where this DNxHD decoder comes from. It was written by MirriAd Ltd, Christophe Gisquet and Michael Niedermayer. Licence: LGPL 2.1 or later.</li>
         <li><a href="https://www.videolan.org/developers/x264.html">x264</a> encodes the video in H.264, which every browser plays. It is developed at VideoLAN. Licence: GPL 2 or later.</li>
         <li><a href="https://github.com/xiph/opus">libopus</a> encodes the sound for the browser. It is developed by the Xiph.Org Foundation, with Skype, Microsoft and others. Licence: BSD 3-clause.</li>
-        <li><a href="https://github.com/gpac/gpac">GPAC</a> reads and writes the media containers, and connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" force src="dnxhd_1080i.mxf" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.17</a>"
+    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" src="dnxhd_1080i.mxf" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.17</a>"
         with="<a href="https://github.com/Bevara/mxfdmx">mxfdmx_1</a>;<a href="https://github.com/Bevara/dnxhd">dnxhd_1</a>;<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>;<a href="https://github.com/Bevara/libopusenc">libopusenc_1</a>" use-worker controls&gt; &lt;/video&gt;
 </code></pre>
     <p><code>mxfdmx_1</code> is for MXF files, <code>libopusenc_1</code> for the sound, if there is any.</p>

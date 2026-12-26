@@ -59,17 +59,16 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Display GRIB weather fields using the &lt;img&gt; tag</h1>
     <p>GRIB is the format in which weather services exchange their forecasts, and no browser shows it by itself. The first field of the file is drawn through a colour map, dark for the lowest values and yellow for the highest, north up and from the first longitude of the grid: here the Greenwich meridian is on the left edge. Editions 1 and 2 are read. Drawn here with <a href="https://github.com/Bevara/grib">grib_1</a></p>
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="temperature.grib2" using="mm_solver_minimal_1.0.8" with="grib_1" alt="GRIB2 field of the temperature near the ground, for the whole world" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="temperature.grib2" using="mm_solver_minimal_1.0.8" with="grib_1" alt="GRIB2 field of the temperature near the ground, for the whole world" />
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://github.com/uclouvain/openjpeg">OpenJPEG</a> decodes JPEG 2000. It is developed at UCLouvain, in Belgium, with its contributors, and is an official reference software of the standard. Licence: BSD 2-clause.</li>
         <li><a href="https://github.com/MathisRosenhauer/libaec">libaec</a> decodes the lossless compression used for scientific data (CCSDS, szip). It is developed by Mathis Rosenhauer and others. Licence: BSD 2-clause.</li>
         <li><a href="https://zlib.net/">zlib</a> decompresses the data. It is by Jean-loup Gailly and Mark Adler. Licence: zlib.</li>
-        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="temperature.grib2" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="temperature.grib2" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/grib">grib_1</a>"&gt; &lt;/img&gt;
 </code></pre>
     <h2> Specifications : </h2>

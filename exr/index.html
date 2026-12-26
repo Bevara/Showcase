@@ -19,17 +19,16 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Display OpenEXR images using the &lt;img&gt; tag</h1>
     <p>OpenEXR is the high-dynamic-range image format of visual effects and 3D rendering: linear light stored as 16- or 32-bit floats, with a dozen compression methods. Decoded here with <a href="https://github.com/Bevara/libexr">libexr_1</a>, on OpenEXRCore, the C library of OpenEXR 3. The picture is shown as an image viewer shows it at exposure 0: the display window, values clamped to [0, 1], then the sRGB curve.</p>
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="Desk.exr" using="mm_solver_minimal_1.0.8" with="libexr_1" alt="OpenEXR photograph, PIZ compression" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_piz.exr" using="mm_solver_minimal_1.0.8" with="libexr_1" alt="OpenEXR test card, PIZ compression" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_dwab.exr" using="mm_solver_minimal_1.0.8" with="libexr_1" alt="OpenEXR test card, DWAB compression" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="Desk.exr" using="mm_solver_minimal_1.0.8" with="libexr_1" alt="OpenEXR photograph, PIZ compression" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard_piz.exr" using="mm_solver_minimal_1.0.8" with="libexr_1" alt="OpenEXR test card, PIZ compression" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard_dwab.exr" using="mm_solver_minimal_1.0.8" with="libexr_1" alt="OpenEXR test card, DWAB compression" />
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://github.com/AcademySoftwareFoundation/openexr">OpenEXR</a> decodes the picture. It is developed by the contributors to the OpenEXR project, at the Academy Software Foundation. Licence: BSD 3-clause.</li>
-        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="Desk.exr" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="Desk.exr" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/libexr">libexr_1</a>"&gt; &lt;/img&gt;
 </code></pre>
     <h2> Specifications : </h2>

@@ -52,15 +52,14 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Play GSM 06.10 audio using the &lt;audio&gt; tag</h1>
     <p>GSM 06.10 full-rate is the speech codec of second-generation mobile telephony, and the <code>.gsm</code> files it leaves behind are still met in voicemail and telephony archives. The stream is headerless: 33-byte frames, one after another, 8 kHz mono by definition. Decoded by <a href="https://github.com/Bevara/libgsm">libgsm_1</a> &mdash; not one sample of 80&nbsp;160 differs from ffmpeg's decoder.</p>
-    <audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.gsm" using="mm_solver_minimal_1.0.8" with="libgsm_1" controls></audio>
+    <audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="testcard.gsm" using="mm_solver_minimal_1.0.8" with="libgsm_1" controls></audio>
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://www.quut.com/gsm/">libgsm</a> decodes GSM 06.10. It was written by Jutta Degener and Carsten Bormann at Technische Universit&auml;t Berlin. Licence: its own permissive licence.</li>
-        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.gsm" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" src="testcard.gsm" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
         with="<a href="https://github.com/Bevara/libgsm">libgsm_1</a>" controls&gt; &lt;/audio&gt;
 </code></pre>
     <h2> Specifications : </h2>

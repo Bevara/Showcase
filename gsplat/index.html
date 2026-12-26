@@ -59,22 +59,21 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Display 3D Gaussian splats using the &lt;img&gt; tag</h1>
     <p>These are not photographs: they are places captured in three dimensions, kept as hundreds of thousands of coloured, half-transparent ellipsoids. <a href="https://github.com/Bevara/gsplat">gsplat_1</a> reads them and draws them in software, without a GPU, from one fixed point of view. It takes SPZ, .splat, and the PLY files of splats.</p>
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="lizard.spz" using="mm_solver_minimal_1.0.8" with="gsplat_1" alt="Gaussian splats of a metal sculpture of a horned lizard on its plinth" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="raccoons.spz" using="mm_solver_minimal_1.0.8" with="gsplat_1" alt="Gaussian splats of a family of raccoons carved in a tree trunk" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="raccoons.splat" using="mm_solver_minimal_1.0.8" with="gsplat_1" alt="The same raccoons alone, from a .splat file" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="lizard.spz" using="mm_solver_minimal_1.0.8" with="gsplat_1" alt="Gaussian splats of a metal sculpture of a horned lizard on its plinth" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="raccoons.spz" using="mm_solver_minimal_1.0.8" with="gsplat_1" alt="Gaussian splats of a family of raccoons carved in a tree trunk" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="raccoons.splat" using="mm_solver_minimal_1.0.8" with="gsplat_1" alt="The same raccoons alone, from a .splat file" />
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://github.com/nianticlabs/spz">SPZ</a> is the format of the first two, and the two scenes come from its samples. By Niantic Labs, with its contributors. Licence: MIT. The filter has a reader of its own, compared with that library.</li>
         <li><a href="https://github.com/facebook/zstd">Zstandard</a> decompresses the recent SPZ files. By Meta Platforms and its contributors. Licence: BSD 3-Clause.</li>
-        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="lizard.spz" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="lizard.spz" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/gsplat">gsplat_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="raccoons.spz" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="raccoons.spz" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/gsplat">gsplat_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="raccoons.splat" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="raccoons.splat" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/gsplat">gsplat_1</a>"&gt; &lt;/img&gt;
 </code></pre>
     <h2> Specifications : </h2>

@@ -59,7 +59,7 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Play an OMAF 360 video (HEVC, MP4) in a &lt;canvas&gt;</h1>
     <p>OMAF (ISO/IEC 23090-2) describes 360-degree video in an MP4 file: the projection, how the picture is cut into regions, how the sphere is turned. This file is a cube map whose faces are packed out of order, turned, and surrounded by guard bands. <a href="https://github.com/Bevara/isobmff">isobmff_1</a> reads the description, <a href="https://github.com/Bevara/libde265">libde265_1</a> decodes the video, and the compositor puts each region back in its place on the sphere. Click the picture, then turn the view with the arrow keys.</p>
-    <canvas id="v360" is="universal-canvas_1" registry="https://registry.bevara.ddns.net" force using="mm_solver_1.0.17" with="isobmff_1;libde265_1" interactive width="960" height="540"></canvas>
+    <canvas id="v360" is="universal-canvas_1" registry="https://registry.bevara.ddns.net" using="mm_solver_1.0.17" with="isobmff_1;libde265_1" interactive width="960" height="540"></canvas>
     <script>
     /* data-url must be absolute: the compositor resolves it inside GPAC's own
        virtual filesystem, where a relative path has nothing to resolve against. */
@@ -69,11 +69,10 @@
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://github.com/strukturag/libde265">libde265</a> decodes HEVC. It is developed by Dirk Farin at struktur AG, in Germany. Licence: LGPL 3 or later.</li>
-        <li><a href="https://github.com/gpac/gpac">GPAC</a> reads and writes the media containers, and connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;canvas is="<a href="https://github.com/Bevara/player">universal-canvas_1</a>" registry="https://registry.bevara.ddns.net" force interactive
+    <pre><code>&lt;canvas is="<a href="https://github.com/Bevara/player">universal-canvas_1</a>" registry="https://registry.bevara.ddns.net" interactive
      data-url="<a href="https://bevara.github.io/Showcase/omaf-360/cmp-rwpk.mp4">cmp-rwpk.mp4</a>" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.17</a>"
      with="<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/libde265">libde265_1</a>"&gt; &lt;/canvas&gt;
 </code></pre>

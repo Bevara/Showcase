@@ -52,16 +52,15 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Decode Dirac video using the &lt;video&gt; tag</h1>
     <p>Dirac is the BBC's wavelet codec. The signal is a raw elementary stream - a chain of parse units, each opening with a 13-byte "BBCD" header - decoded here by <a href="https://github.com/Bevara/libschro">libschro_1</a>, on top of schroedinger, and re-encoded to MP4 by <a href="https://github.com/Bevara/libx264">libx264_1</a> with <a href="https://github.com/Bevara/isobmff">isobmff_1</a> for the &lt;video&gt; element.</p>
-    <video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard.drc" using="mm_solver_1.0.17" with="libschro_1;isobmff_1;libx264_1" controls></video>
+    <video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="testcard.drc" using="mm_solver_1.0.17" with="libschro_1;isobmff_1;libx264_1" controls></video>
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://github.com/Distrotech/schroedinger">Schr&ouml;dinger</a> decodes Dirac. The library was written by David Schleef; the format was created by BBC Research &amp; Development. Licence: MIT.</li>
         <li><a href="https://www.videolan.org/developers/x264.html">x264</a> encodes the video in H.264, which every browser plays. It is developed at VideoLAN. Licence: GPL 2 or later.</li>
-        <li><a href="https://github.com/gpac/gpac">GPAC</a> reads and writes the media containers, and connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.drc" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.17</a>"
+    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" src="testcard.drc" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.17</a>"
         with="<a href="https://github.com/Bevara/libschro">libschro_1</a>;<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>" controls&gt; &lt;/video&gt;
 </code></pre>
     <h2> Specifications : </h2>

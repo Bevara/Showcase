@@ -53,7 +53,7 @@
 
     <p>MIDI files store a sequence of note events rather than audio samples; this demo synthesizes actual audio from them in the browser using a WebAssembly build of TiMidity++ (<a href="https://github.com/Bevara/libmidi">libmidi_1</a>) with a bundled General MIDI patch set.</p>
 
-    <audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="test.mid" using="mm_solver_1.0.17" with="libmidi_1" controls stats>
+    <audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="test.mid" using="mm_solver_1.0.17" with="libmidi_1" controls stats>
     </audio>
 
 
@@ -61,11 +61,10 @@
     <ul>
         <li><a href="https://timidity.sourceforge.net/">TiMidity++</a> plays the MIDI file. It was started by Tuukka Toivonen and carried on by Masanao Izumo and others. Licence: GPL 2 or later.</li>
         <li><a href="https://freepats.zenvoid.org/">Freepats</a> provides the sounds of the instruments: a project for free instrument patches. Licence: GPL 2 or later.</li>
-        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" force src="test.mid" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.17</a>"
+    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" src="test.mid" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.17</a>"
         with="<a href="https://github.com/Bevara/libmidi">libmidi_1</a>" controls&gt; &lt;/audio&gt;
 </code></pre>
 

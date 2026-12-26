@@ -52,15 +52,14 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Play Bluetooth SBC audio using the &lt;audio&gt; tag</h1>
     <p>SBC is the mandatory codec of the Bluetooth A2DP profile &mdash; every pair of wireless headphones can decode it. Each frame carries its own syncword and parameters, so the stream needs no header. Decoded by <a href="https://github.com/Bevara/libsbc">libsbc_1</a>, BlueZ's implementation &mdash; not one sample of 881&nbsp;920 differs from ffmpeg's decoder.</p>
-    <audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.sbc" using="mm_solver_minimal_1.0.8" with="libsbc_1" controls></audio>
+    <audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="testcard.sbc" using="mm_solver_minimal_1.0.8" with="libsbc_1" controls></audio>
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://git.kernel.org/pub/scm/bluetooth/sbc.git">SBC</a> decodes SBC. It is by Marcel Holtmann and others, for BlueZ, the Bluetooth stack of Linux. Licence: LGPL 2.1 or later.</li>
-        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.sbc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" src="testcard.sbc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
         with="<a href="https://github.com/Bevara/libsbc">libsbc_1</a>" controls&gt; &lt;/audio&gt;
 </code></pre>
     <h2> Specifications : </h2>

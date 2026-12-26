@@ -19,17 +19,16 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Display electronic books: EPUB, FictionBook, Mobipocket using the &lt;img&gt; tag</h1>
     <p>An electronic book has no pages of its own: the reader lays them out. Done here with <a href="https://github.com/Bevara/libmupdf">libmupdf_1</a>, on <a href="https://mupdf.com/">MuPDF</a> (AGPL), with its own fonts: the first page, of A5 size.</p>
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard.epub" using="mm_solver_minimal_1.0.8" with="libmupdf_1" alt="EPUB test page" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard.fb2" using="mm_solver_minimal_1.0.8" with="libmupdf_1" alt="FictionBook test page" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard.mobi" using="mm_solver_minimal_1.0.8" with="libmupdf_1" alt="Mobipocket test page" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard.epub" using="mm_solver_minimal_1.0.8" with="libmupdf_1" alt="EPUB test page" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard.fb2" using="mm_solver_minimal_1.0.8" with="libmupdf_1" alt="FictionBook test page" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard.mobi" using="mm_solver_minimal_1.0.8" with="libmupdf_1" alt="Mobipocket test page" />
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://github.com/ArtifexSoftware/mupdf">MuPDF</a> reads and draws the document. It is developed by Artifex Software. Licence: AGPL 3 or later.</li>
-        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.epub" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="testcard.epub" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/libmupdf">libmupdf_1</a>"&gt; &lt;/img&gt;
 </code></pre>
     <h2> Specifications : </h2>

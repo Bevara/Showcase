@@ -77,7 +77,7 @@
         <a href="?model=knot_trisoup.gpcc">Triangle soup</a>
         <a href="?model=street_predictive.gpcc">Laser survey</a>
     </nav>
-    <canvas id="scene" is="universal-canvas_1" registry="https://registry.bevara.ddns.net" force using="mm_solver_1.0.17" with="gpcc_1;mesh3d_1" interactive width="640" height="480"></canvas>
+    <canvas id="scene" is="universal-canvas_1" registry="https://registry.bevara.ddns.net" using="mm_solver_1.0.17" with="gpcc_1;mesh3d_1" interactive width="640" height="480"></canvas>
     <script>
     /* Only the clouds of this page: the name comes from the address. */
     const links = [...document.querySelectorAll('nav a')];
@@ -92,11 +92,10 @@
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://github.com/MPEGGroup/mpeg-pcc-tmc13">TMC13</a> decodes the cloud. It is the test model of G-PCC, by MPEG (ISO/IEC) and its contributors. Licence: BSD 3-Clause, which grants no patent rights: G-PCC is a recent standard, and using it may take licences.</li>
-        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;canvas is="<a href="https://github.com/Bevara/player">universal-canvas_1</a>" registry="https://registry.bevara.ddns.net" force data-url="<a href="knot_octree_raht.gpcc">knot_octree_raht.gpcc</a>" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.17</a>"
+    <pre><code>&lt;canvas is="<a href="https://github.com/Bevara/player">universal-canvas_1</a>" registry="https://registry.bevara.ddns.net" data-url="<a href="knot_octree_raht.gpcc">knot_octree_raht.gpcc</a>" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.17</a>"
         with="<a href="https://github.com/Bevara/gpcc">gpcc_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>" interactive&gt; &lt;/canvas&gt;
 </code></pre>
     <h2> Specifications : </h2>

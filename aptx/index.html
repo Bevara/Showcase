@@ -25,11 +25,11 @@
         <tbody>
         <tr>
             <td>aptX<br><small>16 bits, 352 kbit/s &mdash; 0.48 Mo</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.aptx" using="mm_solver_minimal_1.0.8" with="libfreeaptx_1" controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="testcard.aptx" using="mm_solver_minimal_1.0.8" with="libfreeaptx_1" controls></audio></td>
         </tr>
         <tr>
             <td>aptX HD<br><small>24 bits, 576 kbit/s &mdash; 0.72 Mo</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" force src="testcard.aptxhd" using="mm_solver_minimal_1.0.8" with="libfreeaptx_1" controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="testcard.aptxhd" using="mm_solver_minimal_1.0.8" with="libfreeaptx_1" controls></audio></td>
         </tr>
         </tbody>
     </table>
@@ -37,11 +37,10 @@
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://github.com/iamthehorker/libfreeaptx">libfreeaptx</a> decodes aptX. It is by Aurelien Jacobs, Pali Roh&aacute;r and Hunter Wardlaw, from the codec of FFmpeg. Licence: LGPL 2.1 or later.</li>
-        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.aptx" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" src="testcard.aptx" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/libfreeaptx">libfreeaptx_1</a>" controls&gt; &lt;/audio&gt;
 </code></pre>
 

@@ -23,30 +23,29 @@
         <tbody>
         <tr>
             <td>FLI<br><small>320x200 and 256 colours of 64 levels, the first version &mdash; 0.21 Mo</small></td>
-            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard.fli" using="mm_solver_1.0.17" with="flic_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="testcard.fli" using="mm_solver_1.0.17" with="flic_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         <tr>
             <td>FLC<br><small>256 colours that change halfway, and the tall pixels of 320x200 screens &mdash; 0.22 Mo</small></td>
-            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard.flc" using="mm_solver_1.0.17" with="flic_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="testcard.flc" using="mm_solver_1.0.17" with="flic_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         <tr>
             <td>FLX<br><small>15 bits per pixel &mdash; 0.55 Mo</small></td>
-            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard.flx" using="mm_solver_1.0.17" with="flic_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="testcard.flx" using="mm_solver_1.0.17" with="flic_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         <tr>
             <td>FLC in 16 bits<br><small>as Dave's Targa Animator writes it &mdash; 0.42 Mo</small></td>
-            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_16bit.flc" using="mm_solver_1.0.17" with="flic_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="testcard_16bit.flc" using="mm_solver_1.0.17" with="flic_1;rgbyuv_1;isobmff_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         </tbody>
     </table>
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://www.videolan.org/developers/x264.html">x264</a> encodes the video in H.264, which every browser plays. It is developed at VideoLAN. Licence: GPL 2 or later.</li>
-        <li><a href="https://github.com/gpac/gpac">GPAC</a> reads and writes the media containers, and connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.flc" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.17</a>"
+    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" src="testcard.flc" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.17</a>"
         with="<a href="https://github.com/Bevara/flic">flic_1</a>;<a href="https://github.com/Bevara/rgbyuv">rgbyuv_1</a>;<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>" use-worker controls&gt; &lt;/video&gt;
 </code></pre>
     <h2> Specifications : </h2>

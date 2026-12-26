@@ -61,20 +61,19 @@
 
     <p>RECOIL decodes several hundred picture formats from 8 and 16-bit machines. Three are shown here: an Amiga IFF/ILBM file with its interleaved bitplanes, an Atari ST Degas PI1 file with its 3-bit-per-channel ST palette, and a Microsoft Paint 1.0 MSP bitmap — not a retro computer format, but nothing else in the player decodes it. Decoded here with <a href="https://github.com/Bevara/librecoil">librecoil_1</a></p>
 
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_uncompressed.iff" using="mm_solver_minimal_1.0.8" with="librecoil_1" alt="Amiga IFF/ILBM picture" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard.pi1" using="mm_solver_minimal_1.0.8" with="librecoil_1" alt="Atari ST Degas picture" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard.msp" using="mm_solver_minimal_1.0.8" with="librecoil_1" alt="Microsoft Paint MSP bitmap" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard_uncompressed.iff" using="mm_solver_minimal_1.0.8" with="librecoil_1" alt="Amiga IFF/ILBM picture" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard.pi1" using="mm_solver_minimal_1.0.8" with="librecoil_1" alt="Atari ST Degas picture" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard.msp" using="mm_solver_minimal_1.0.8" with="librecoil_1" alt="Microsoft Paint MSP bitmap" />
 
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://recoil.sourceforge.net/">RECOIL</a> decodes the pictures of old computers. It is by Piotr Fusik and others. Licence: GPL 2 or later.</li>
-        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard_uncompressed.iff" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="testcard_uncompressed.iff" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/librecoil">librecoil_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="testcard.pi1" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="testcard.pi1" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
      with="<a href="https://github.com/Bevara/librecoil">librecoil_1</a>"&gt; &lt;/img&gt;
 </code></pre>
 
