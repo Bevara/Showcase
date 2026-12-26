@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play E-AC-3, Dolby Digital Plus</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            color: #0b3d91;
+        }
+
+        code {
+            background: #eee;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+        }
+
+        table {
+            width: 300px;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .total-row {
+            border-top: 2px solid black;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play E-AC-3 (Dolby Digital Plus) using the &lt;audio&gt; tag</h1>
+    <p>E-AC-3 is the sound of streaming services and of digital television in much of the world: the successor of AC-3, at lower bit rates and with more channels. Few browsers play it, and none does it from a transport stream. Here <a href="https://github.com/Bevara/ffmpeg-eac3">ffmpeg-eac3_1</a> decodes it with the decoder of <a href="https://ffmpeg.org/">FFmpeg</a>, built alone, from raw streams, from MP4 files with <a href="https://github.com/Bevara/isobmff">isobmff_1</a> and from transport streams with <a href="https://github.com/Bevara/mpegdmx">mpegdmx_1</a>.</p>
+    <table style="width: auto">
+        <tbody>
+        <tr>
+            <td>5.1, raw stream<br><small>384 kbit/s, 5 s, 241 Ko</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="surround_5.1.eac3" using="mm_solver_1.0.18" with="ffmpeg-eac3_1;isobmff_1;mpegdmx_1" use-worker controls></audio></td>
+        </tr>
+        <tr>
+            <td>7.1, raw stream<br><small>a 5.1 frame and a dependent one, 640 kbit/s, 5 s, 401 Ko</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="surround_7.1.eac3" using="mm_solver_1.0.18" with="ffmpeg-eac3_1;isobmff_1;mpegdmx_1" use-worker controls></audio></td>
+        </tr>
+        <tr>
+            <td>5.1, in MP4<br><small>256 kbit/s, 5 s, 161 Ko</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="surround.mp4" using="mm_solver_1.0.18" with="ffmpeg-eac3_1;isobmff_1;mpegdmx_1" use-worker controls></audio></td>
+        </tr>
+        <tr>
+            <td>Stereo, in a transport stream<br><small>192 kbit/s, numbered as ATSC does, 5 s, 139 Ko</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="stereo.ts" using="mm_solver_1.0.18" with="ffmpeg-eac3_1;isobmff_1;mpegdmx_1" use-worker controls></audio></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://ffmpeg.org/">FFmpeg</a>, of which only the E-AC-3 decoder is built. Licence: LGPL 2.1 or later.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" src="surround_5.1.eac3" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.18</a>"
+        with="<a href="https://github.com/Bevara/ffmpeg-eac3">ffmpeg-eac3_1</a>;<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/mpegdmx">mpegdmx_1</a>" use-worker controls&gt; &lt;/audio&gt;
+</code></pre>
+    <p>For raw streams, <code>ffmpeg-eac3_1</code> alone is enough, with the smaller <code>mm_solver_minimal_1.0.9</code>.</p>
+    <h2> Specifications : </h2>
+    <p>The sound is synthetic, one tune per channel, and was encoded with ffmpeg. The objects of Dolby Atmos are not rendered: the channels they are carried in are played. Dolby Digital Plus and Dolby Atmos are trademarks of Dolby Laboratories, which licenses this format.</p>
+    <table style="width: 300px">
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>4, from 139 Ko to 401 Ko</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_1.0.18</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-audio_1.js"></script>
+</body>
+
+</html>
