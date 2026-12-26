@@ -57,10 +57,13 @@
 
 <body>
     <a href="javascript:history.back()">&larr; Back</a>
-    <h1>Display NIfTI volumes using the &lt;img&gt; tag</h1>
-    <p>NIfTI is the usual format of brain imaging research, and no browser shows it by itself. The middle slices are drawn side by side, axial, coronal and sagittal, in radiological convention: the patient's right is on the left of the first two. A compressed volume (<code>.nii.gz</code>) is inflated on the way, and nothing leaves the page. This is a view of the file, not for diagnosis. Drawn here with <a href="https://github.com/Bevara/nifti">nifti_1</a></p>
+    <h1>Display medical and microscopy volumes using the &lt;img&gt; tag</h1>
+    <p>NIfTI is the usual format of brain imaging research, NRRD and MetaImage those of medical software such as 3D Slicer and ITK, and MRC that of electron microscopy. No browser shows them by itself. The middle slices are drawn side by side, axial, coronal and sagittal, in radiological convention: the patient's right is on the left of the first two. A compressed volume (<code>.nii.gz</code>) is inflated on the way, and nothing leaves the page. This is a view of the file, not for diagnosis. Drawn here with <a href="https://github.com/Bevara/nifti">nifti_1</a></p>
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="brain.nii.gz" using="mm_solver_minimal_1.0.9" with="nifti_1" alt="NIfTI volume of a brain, compressed: axial, coronal and sagittal slices" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="anatomical.nii" using="mm_solver_minimal_1.0.9" with="nifti_1" alt="NIfTI volume of the middle of a brain: axial, coronal and sagittal slices" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="head.nrrd" using="mm_solver_minimal_1.0.9" with="nifti_1" alt="NRRD volume of a drawn head: axial, coronal and sagittal slices" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="head.mha" using="mm_solver_minimal_1.0.9" with="nifti_1" alt="MetaImage volume of the same head" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="emd_1010.map.gz" using="mm_solver_minimal_1.0.9" with="nifti_1" alt="MRC map of a ribosome by electron microscopy, compressed" />
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://zlib.net/">zlib</a> decompresses the data. It is by Jean-loup Gailly and Mark Adler. Licence: zlib.</li>
@@ -70,6 +73,12 @@
     <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="brain.nii.gz" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
      with="<a href="https://github.com/Bevara/nifti">nifti_1</a>"&gt; &lt;/img&gt;
 &lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="anatomical.nii" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/nifti">nifti_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="head.nrrd" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/nifti">nifti_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="head.mha" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/nifti">nifti_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="emd_1010.map.gz" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
      with="<a href="https://github.com/Bevara/nifti">nifti_1</a>"&gt; &lt;/img&gt;
 </code></pre>
     <h2> Specifications : </h2>
@@ -82,11 +91,11 @@
         <tbody>
             <tr>
                 <td>Format</td>
-                <td>Two test files of <a href="https://github.com/nipy/nibabel">nibabel</a> (MIT, see <a href="LICENSE-nibabel-samples">LICENSE-nibabel-samples</a>): two volumes of 128&times;96&times;24 voxels of 16 bits, of which the first is drawn, and one of 33&times;41&times;25 voxels</td>
+                <td>Two test files of <a href="https://github.com/nipy/nibabel">nibabel</a> (MIT, see <a href="LICENSE-nibabel-samples">LICENSE-nibabel-samples</a>): two volumes of 128&times;96&times;24 voxels of 16 bits, of which the first is drawn, and one of 33&times;41&times;25 voxels. The head in NRRD and MetaImage is drawn, and nobody's. The map is <a href="https://www.ebi.ac.uk/emdb/EMD-1010">EMD-1010</a>, a ribosome with its termination factor RF2, from the Electron Microscopy Data Bank (CC0)</td>
             </tr>
             <tr>
                 <td>FileSize</td>
-                <td>405 Ko</td>
+                <td>8.2 Mo</td>
             </tr>
             <tr>
                 <td>Solver</td>
