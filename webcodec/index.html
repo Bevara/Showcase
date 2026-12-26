@@ -60,7 +60,7 @@
 
     <div class="demo-section">
         <h2>Ogg / Theora</h2>
-        <div class="slot" data-src="../test_sequences/trailer_1080p.ogg" data-with="ogg_1;theora_1;vorbis_1;isobmff_1" data-progressive
+        <div class="slot" data-src="../test_sequences/trailer_1080p.ogg" data-with="ogg_1;theora_1;vorbis_1;mp4mx_1;rfnalu_1" data-progressive
              data-working="33 seconds of 1080p, picture and sound.">
             <p class="status">Queued: starts once the player above has finished transcoding.</p>
         </div>
@@ -69,9 +69,10 @@
             <a href="https://github.com/Bevara/theora">theora_1</a> and the sound by
             <a href="https://github.com/Bevara/vorbis">vorbis_1</a>, both read through
             <a href="https://github.com/Bevara/ogg">ogg_1</a>; the browser encodes them to H.264 and
-            AAC, and <a href="https://github.com/Bevara/isobmff">isobmff_1</a> puts them in an MP4:</p>
+            AAC, <a href="https://github.com/Bevara/rfnalu">rfnalu_1</a> cuts the H.264 into pictures, and
+            <a href="https://github.com/Bevara/mp4mx">mp4mx_1</a> puts them in an MP4:</p>
         <pre><code>&lt;video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="trailer_1080p.ogg"
-       using="mm_solver_1.0.18" with="ogg_1;theora_1;vorbis_1;isobmff_1"
+       using="mm_solver_1.0.18" with="ogg_1;theora_1;vorbis_1;mp4mx_1;rfnalu_1"
        use-webcodec="enc" progressive controls&gt;&lt;/video&gt;</code></pre>
         <p class="note">The video is played <strong>progressively</strong>: it starts after a few
             seconds and plays while the rest is still being transcoded. The picture and the sound are
@@ -81,7 +82,7 @@
 
     <div class="demo-section">
         <h2>Dirac</h2>
-        <div class="slot" data-src="dirac_testcard.drc" data-with="libschro_1;isobmff_1">
+        <div class="slot" data-src="dirac_testcard.drc" data-with="libschro_1;mp4mx_1;rfnalu_1">
             <p class="status">Queued: starts once the player above has finished transcoding.</p>
         </div>
         <p class="note">Decoded by <a href="https://github.com/Bevara/libschro">libschro_1</a>, a raw
@@ -90,7 +91,7 @@
 
     <div class="demo-section">
         <h2>WebM / VP8, two minutes</h2>
-        <div class="slot" data-src="../test_sequences/elephants-dream.webm" data-with="webmdmx_1;libvpx_1;vorbis_1;isobmff_1"
+        <div class="slot" data-src="../test_sequences/elephants-dream.webm" data-with="webmdmx_1;libvpx_1;vorbis_1;mp4mx_1;rfnalu_1"
              data-working="2 minutes of video, picture and sound: about three minutes on a laptop.">
             <p class="status">Queued: starts once the player above has finished transcoding.</p>
         </div>
@@ -100,7 +101,7 @@
             picture and <a href="https://github.com/Bevara/vorbis">vorbis_1</a> the sound; the browser
             encodes both, as above:</p>
         <pre><code>&lt;video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="elephants-dream.webm"
-       using="mm_solver_1.0.18" with="webmdmx_1;libvpx_1;vorbis_1;isobmff_1"
+       using="mm_solver_1.0.18" with="webmdmx_1;libvpx_1;vorbis_1;mp4mx_1;rfnalu_1"
        use-webcodec="enc" use-worker controls&gt;&lt;/video&gt;</code></pre>
         <p class="note">
             Elephants Dream © 2006 Blender Foundation / Netherlands Media Art Institute,
