@@ -335,6 +335,26 @@
         <p>One script, at the end of the page, brings all four tags to life:</p>
         <pre><code>&lt;script src="https://registry.bevara.ddns.net/accessors/universal-tags_1.js"&gt;&lt;/script&gt;</code></pre>
 
+        <h3>Other ways to use it</h3>
+        <ul>
+            <li><strong>Without changing your tags: the <a href="MutationObserver/">MutationObserver</a>.</strong> A script
+                watches the page and decodes the plain <code>&lt;img&gt;</code>, <code>&lt;audio&gt;</code> and
+                <code>&lt;video&gt;</code> tags as they are added. The solver finds the accessors each file needs.</li>
+            <li><strong>On any site you visit: the <a href="extension/">browser extension</a>.</strong> Bevara Universal
+                Media does the same on pages you do not control. It steps in only when the browser cannot read a
+                file.</li>
+            <li><strong>Inside the file itself: <a href="ServiceWorker/">pipelines embedded in containers</a>.</strong> An
+                MP4 file carries its own page and accessors next to the media. A service worker unpacks them, so the
+                file plays with the decoders it brings.</li>
+            <li><strong>To build a pipeline: the <a href="sandbox/">Bevara IDE</a>.</strong> Open a file in the browser,
+                choose its accessors, look at the graph and the statistics of the pipeline, and copy the HTML into your
+                page.</li>
+            <li><strong>To write your own accessor: the SDK for Visual Studio Code.</strong> The
+                <a href="https://marketplace.visualstudio.com/items?itemName=Bevara.bevara-access">Bevara Access</a>
+                extension opens the same formats in the editor. In an accessor's project, its SDK panel follows the
+                compilation to WebAssembly and installs the result for testing.</li>
+        </ul>
+
         <p>This page has more than 100 live demos. Pick a format below, or <a href="#test-your-file">test your own
             file</a>. The source code is on <a href="https://github.com/Bevara">GitHub</a>.</p>
     </div>
@@ -588,30 +608,6 @@
             </table>
         </section>
 
-    </div>
-    <div class="demo-section">
-        <section>
-            <h2>Test our advanced tools</h2>
-            <ul>
-                <li><a href="sandbox/">Bevara IDE : An easy-to-use tool to analyze a decoding and presentation pipeline. </a></li>
-                <li><a href="https://marketplace.visualstudio.com/items?itemName=Bevara.bevara-access">Bevara Access : a Visual Studio Code extension to provide platform-independent support for data formats. </a></li>
-                <li><a href="extension/">Bevara Universal Media : a browser extension that plays the formats your browser does not support, on any site, with no change to the page. </a></li>
-            </ul>
-            
-        </section>
-
-        
-    </div>
-
-    <div class="demo-section">
-        <section>
-            <h2>Some other integration examples</h2>
-            <ul>
-                <li><a href="MutationObserver/">Using filter pipelines with MutationObserver</a></li>
-                <li><a href="ServiceWorker/">Embedding filter pipelines within containers</a></li>
-                <li><a href="webcodec/">Royalty-free video: WebAssembly decoding, WebCodecs encoding</a></li>
-            </ul>
-        </section>
     </div>
 
     <p>The sample files and formats have been selected because they are license-free to use. All demos are downloaded in their entirety, please be patient, especially if you have a slow connection.
