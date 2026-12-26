@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Decode AV2 video</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            color: #0b3d91;
+        }
+
+        code {
+            background: #eee;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+        }
+
+        video {
+            max-width: 100%;
+        }
+
+        pre {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 300px;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .total-row {
+            border-top: 2px solid black;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Decode AV2 video using the &lt;video&gt; tag</h1>
+    <p>AV2 is the successor of AV1, by the same Alliance for Open Media: royalty-free, with a specification published in May 2026. As of December 2026, no browser plays it. This page does: <a href="https://github.com/Bevara/libdav2d">libdav2d_1</a> decodes the stream, and <a href="https://github.com/Bevara/libx264">libx264_1</a> with <a href="https://github.com/Bevara/isobmff">isobmff_1</a> turn it into an MP4 that the browser plays. Nothing to install, and nothing leaves the page.</p>
+    <video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="bbb.obu" using="mm_solver_1.0.18" with="libdav2d_1;isobmff_1;libx264_1" controls></video>
+    <p>The clip was encoded by the reference encoder of AV2, and every one of its 288 pictures was compared: the decoder gives the same samples as the reference decoder, bit for bit.</p>
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://code.videolan.org/videolan/dav2d">dav2d</a> decodes AV2. It is developed at VideoLAN, after dav1d, their decoder for AV1. Licence: BSD 2-clause.</li>
+        <li><a href="https://github.com/AOMediaCodec/avm">AVM</a> encoded the clip and served as the reference. It is the reference software of the Alliance for Open Media. Licence: BSD 3-clause Clear.</li>
+        <li><a href="https://www.videolan.org/developers/x264.html">x264</a> encodes the video in H.264, which every browser plays. It is developed at VideoLAN. Licence: GPL 2 or later.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" src="bbb.obu" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.18</a>"
+        with="<a href="https://github.com/Bevara/libdav2d">libdav2d_1</a>;<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>" controls&gt; &lt;/video&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>The specifications of the test sequence are : </p>
+    <table>
+        <colgroup>
+            <col>
+            <col>
+        </colgroup>
+        <tbody>
+            <tr>
+                <td>Format</td>
+                <td>AV2 raw stream (.obu), 640x360, 30 fps, 288 frames, no sound</td>
+            </tr>
+            <tr>
+                <td>FileSize</td>
+                <td>203 Ko</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_1.0.18</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>An extract of <a href="https://peach.blender.org/">Big Buck Bunny</a>, &copy; 2008 Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, scaled down and encoded in AV2.</p>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-video_1.js"></script>
+</body>
+
+</html>
