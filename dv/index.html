@@ -44,7 +44,7 @@
 </code></pre>
     <p>For an AVI file, put <code>avidmx_1</code> first. A QuickTime file needs nothing more.</p>
     <h2> Specifications : </h2>
-    <p>The clip is FFmpeg's <code>testsrc2</code> pattern, with 440 Hz on the left and 880 Hz on the right (<code>gen_dv_samples.sh</code>). Compared with FFmpeg's decoder, the sound is identical sample for sample, and the pictures differ by rounding only. Both 525/60 and 625/50, 4:3 and 16:9, are read, and 12-bit sound too. Not read: DVCPRO50 and DVCPRO HD.</p>
+    <p>The clip is FFmpeg's <code>testsrc2</code> pattern, with 440 Hz on the left and 880 Hz on the right (<code>gen_dv_samples.sh</code>). Compared with FFmpeg's decoder, the sound is identical sample for sample, and the pictures differ by rounding only. Both 525/60 and 625/50, 4:3 and 16:9, are read, and 12-bit sound too. DVCPRO50 and DVCPRO HD, at 50 and 100 Mb/s, are read as well: see <a href="../mxf/">the page about MXF</a>.</p>
     <table style="width: 300px">
         <tbody>
             <tr>
