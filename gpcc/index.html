@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Display G-PCC point clouds</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            color: #0b3d91;
+        }
+
+        code {
+            background: #eee;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+        }
+
+        img[is="universal-img_1"] {
+            display: block;
+            max-width: 768px;
+            max-height: 512px;
+            width: auto;
+            height: auto;
+        }
+
+        table {
+            width: 300px;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .total-row {
+            border-top: 2px solid black;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Display G-PCC point clouds using the &lt;img&gt; tag</h1>
+    <p>G-PCC is MPEG's compression of clouds of points: scans, laser surveys, volumetric captures. <a href="https://github.com/Bevara/gpcc">gpcc_1</a> decodes the cloud, and <a href="https://github.com/Bevara/mesh3d">mesh3d_1</a> draws it in software, from one fixed point of view. The first of these clouds takes 41 KB here, and 3.4 MB as a PLY file. To turn them by hand, see <a href="../gpcc-canvas/">the same ones in a canvas</a>.</p>
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="knot_octree_raht.gpcc" using="mm_solver_minimal_1.0.8" with="gpcc_1;mesh3d_1" alt="G-PCC cloud of points of a trefoil knot in colours, coded as an octree" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="knot_trisoup.gpcc" using="mm_solver_minimal_1.0.8" with="gpcc_1;mesh3d_1" alt="G-PCC cloud of points of the same knot, coded as a triangle soup" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="street_predictive.gpcc" using="mm_solver_minimal_1.0.8" with="gpcc_1;mesh3d_1" alt="G-PCC cloud of points of a street seen by a spinning laser, in shades of grey" />
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://github.com/MPEGGroup/mpeg-pcc-tmc13">TMC13</a> decodes the cloud. It is the test model of G-PCC, by MPEG (ISO/IEC) and its contributors. Licence: BSD 3-Clause, which grants no patent rights: G-PCC is a recent standard, and using it may take licences.</li>
+        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="knot_octree_raht.gpcc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+     with="<a href="https://github.com/Bevara/gpcc">gpcc_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="knot_trisoup.gpcc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+     with="<a href="https://github.com/Bevara/gpcc">gpcc_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="street_predictive.gpcc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+     with="<a href="https://github.com/Bevara/gpcc">gpcc_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>The specifications of the test sequence are : </p>
+    <table>
+        <colgroup><col><col></colgroup>
+        <tbody>
+            <tr><td>Format</td><td>G-PCC (ISO/IEC 23090-9): a trefoil knot in colours, as an octree of 126,000 points (41 KB) and as a triangle soup that gives 571,000 points (61 KB), and a street of 55,600 points as a spinning laser sees it, in predictive geometry with the reflectance (132 KB). Clouds of our own, encoded with MPEG's test model TMC13.</td></tr>
+            <tr><td>FileSize</td><td>229 Ko</td></tr>
+            <tr><td>Solver</td><td>mm_solver_minimal_1.0.8</td></tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>
+</body>
+
+</html>
