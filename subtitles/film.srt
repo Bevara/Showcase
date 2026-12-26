@@ -1,0 +1,21 @@
+﻿1
+00:00:01,000 --> 00:00:02,600
+Where does the light come from?
+
+2
+00:00:03,000 --> 00:00:05,000
+<i>From the sea,
+every morning.</i>
+
+3
+00:00:05,600 --> 00:00:07,600
+{\an8}<font color="#ffff00">À l'ouest, ça s'éteint déjà.</font>
+
+4
+00:00:08,000 --> 00:00:09,600
+It costs < £5 & is free
+for children under 12.
+
+5
+00:00:10,000 --> 00:00:11,600
+<font color="#00ffff"><i>♪ La, la, la... ♪</i></font>

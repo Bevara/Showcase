@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DCSubtitle Version="1.0">
+  <SubtitleID>d2b2a5f0-9d0c-4a34-8b2e-5a3c0b1e7f11</SubtitleID>
+  <MovieTitle>Bevara subtitle signal</MovieTitle>
+  <ReelNumber>1</ReelNumber>
+  <Language>English</Language>
+  <Font Color="FFFFFFFF" Size="42" Weight="normal">
+    <Subtitle SpotNumber="1" TimeIn="00:00:01:000" TimeOut="00:00:02:150" FadeUpTime="20" FadeDownTime="20">
+      <Text VAlign="bottom" VPosition="8" HAlign="center" HPosition="0">Where does the light come from?</Text>
+    </Subtitle>
+    <Subtitle SpotNumber="2" TimeIn="00:00:03:000" TimeOut="00:00:05:000" FadeUpTime="20" FadeDownTime="20">
+      <Text VAlign="bottom" VPosition="15" HAlign="center" HPosition="0"><Font Italic="yes">From the sea,</Font></Text>
+      <Text VAlign="bottom" VPosition="8" HAlign="center" HPosition="0"><Font Italic="yes">every morning.</Font></Text>
+    </Subtitle>
+    <Subtitle SpotNumber="3" TimeIn="00:00:05:150" TimeOut="00:00:07:150" FadeUpTime="20" FadeDownTime="20">
+      <Text VAlign="top" VPosition="8" HAlign="center" HPosition="0"><Font Color="FFFFFF00">À l'ouest, ça s'éteint déjà.</Font></Text>
+    </Subtitle>
+    <Subtitle SpotNumber="4" TimeIn="00:00:08:000" TimeOut="00:00:09:150" FadeUpTime="20" FadeDownTime="20">
+      <Text VAlign="bottom" VPosition="15" HAlign="center" HPosition="0">It costs &lt; £5 &amp; is free</Text>
+      <Text VAlign="bottom" VPosition="8" HAlign="center" HPosition="0">for children under 12.</Text>
+    </Subtitle>
+    <Subtitle SpotNumber="5" TimeIn="00:00:10:000" TimeOut="00:00:11:150" FadeUpTime="20" FadeDownTime="20">
+      <Text VAlign="bottom" VPosition="8" HAlign="center" HPosition="0"><Font Italic="yes" Color="FF00FFFF">♪ La, la, la... ♪</Font></Text>
+    </Subtitle>
+  </Font>
+</DCSubtitle>
