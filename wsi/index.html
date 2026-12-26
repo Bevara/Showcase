@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Display whole-slide images</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            color: #0b3d91;
+        }
+
+        code {
+            background: #eee;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+        }
+
+        img[is="universal-img_1"] {
+            display: block;
+            max-width: 768px;
+            max-height: 512px;
+            width: auto;
+            height: auto;
+        }
+
+        table {
+            width: 300px;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .total-row {
+            border-top: 2px solid black;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Display whole-slide images using the &lt;img&gt; tag</h1>
+    <p>In pathology and in biology, a microscope scans a whole slide of glass and keeps it as one picture, of up to 100,000 pixels a side. <a href="https://github.com/Bevara/wsi">wsi_1</a> reads the files of Aperio, Hamamatsu and Zeiss, and shows the slide whole. It leaves out the photograph of the label, which often names a patient. This is not a tool for diagnosis.</p>
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="hamamatsu.ndpi" using="mm_solver_minimal_1.0.8" with="wsi_1" alt="Four sections of skin, coloured in pink and purple, on a Hamamatsu slide" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="aperio_jpeg.svs" using="mm_solver_minimal_1.0.8" with="wsi_1" alt="A piece of skin seen closer, on an Aperio slide" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="zeiss_fluorescence.czi" using="mm_solver_minimal_1.0.8" with="wsi_1" alt="Two areas of a tumour in fluorescence, four stains in blue, green, orange and red, in a Zeiss file" />
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://www.ijg.org/">libjpeg</a> (Independent JPEG Group), <a href="https://github.com/uclouvain/openjpeg">OpenJPEG</a> (UCLouvain, BSD 2-Clause), <a href="https://github.com/4creators/jxrlib">jxrlib</a> (Microsoft, BSD 2-Clause) and <a href="https://github.com/facebook/zstd">Zstandard</a> (Meta Platforms, BSD 3-Clause) decode the tiles of the slides.</li>
+        <li><a href="https://openslide.org/">OpenSlide</a> and <a href="https://github.com/ZEISS/pylibczirw">pylibCZIrw</a> (Zeiss) are not in the page: the pictures were compared with theirs. The first two slides come from OpenSlide's test data.</li>
+        <li><a href="https://github.com/gpac/gpac">GPAC</a> connects the steps, from the file to the page. It is mainly developed in the Multimedia group of T&eacute;l&eacute;com Paris, in France, with its contributors. Licence: LGPL 2.1 or later.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="hamamatsu.ndpi" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+     with="<a href="https://github.com/Bevara/wsi">wsi_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="aperio_jpeg.svs" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+     with="<a href="https://github.com/Bevara/wsi">wsi_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="zeiss_fluorescence.czi" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.8</a>"
+     with="<a href="https://github.com/Bevara/wsi">wsi_1</a>"&gt; &lt;/img&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>The specifications of the test sequence are : </p>
+    <table>
+        <colgroup><col><col></colgroup>
+        <tbody>
+            <tr><td>Format</td><td>Hamamatsu NDPI: the smaller sizes, up to 3200 x 2384 pixels, of a slide of 51,200 x 38,144 (CMU-1, public domain, CC0). Aperio SVS: 2220 x 2967 pixels cut from a slide (CMU-1-Small-Region, CC0). Zeiss CZI: four stains on 16 bits, two scenes and three focal planes, made from a crop of &ldquo;LuCa-7color_Scan1&rdquo;, &copy; the OME Consortium and PerkinElmer, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; four of its five stains are kept, with colours of our own.</td></tr>
+            <tr><td>FileSize</td><td>8.9 Mo</td></tr>
+            <tr><td>Solver</td><td>mm_solver_minimal_1.0.8</td></tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>
+</body>
+
+</html>
