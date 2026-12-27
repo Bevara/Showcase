@@ -63,7 +63,7 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Decode AV2 video (MP4) using the &lt;canvas&gt; tag</h1>
     <p>The same file as the <a href="../av2/">video tag version</a>, drawn directly to a &lt;canvas&gt; instead of being encoded again in H.264: <a href="https://github.com/Bevara/isobmff">isobmff_1</a> reads the MP4 file and <a href="https://github.com/Bevara/libdav2d">libdav2d_1</a> decodes the video. As of December 2026, no browser plays AV2.</p>
-    <canvas is="universal-canvas_1" registry="https://registry.bevara.ddns.net" force data-url="../av2/bbb.mp4" using="mm_solver_1.0.18" with="isobmff_1;libdav2d_1;libopus_1"> </canvas>
+    <canvas is="universal-canvas_1" registry="https://registry.bevara.ddns.net" data-url="../av2/bbb.mp4" using="mm_solver_1.0.18" with="isobmff_1;libdav2d_1;libopus_1"> </canvas>
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://code.videolan.org/videolan/dav2d">dav2d</a> decodes AV2. It is developed at VideoLAN, after dav1d, their decoder for AV1. Licence: BSD 2-clause.</li>
@@ -72,10 +72,9 @@
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;canvas is="<a href="https://github.com/Bevara/player">universal-canvas_1</a>" registry="https://registry.bevara.ddns.net" force data-url="bbb.mp4" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.18</a>"
+    <pre><code>&lt;canvas is="<a href="https://github.com/Bevara/player">universal-canvas_1</a>" registry="https://registry.bevara.ddns.net" data-url="bbb.mp4" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.18</a>"
      with="<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/libdav2d">libdav2d_1</a>;<a href="https://github.com/Bevara/libopus">libopus_1</a>"&gt; &lt;/canvas&gt;
 </code></pre>
-    <p><code>force</code> is needed here: the browser reads the Opus sound of the file, and would play it with no picture.</p>
     <h2> Specifications : </h2>
     <p>The specifications of the test sequence are : </p>
     <table>
