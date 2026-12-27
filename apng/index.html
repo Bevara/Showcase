@@ -24,11 +24,11 @@
     <table>
         <tbody>
         <tr>
-            <td>APNG from FFmpeg<br><small>50 frames, partial updates &mdash; 12 Ko</small></td>
+            <td>APNG from FFmpeg<br><small>50 frames, partial updates</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" using="mm_solver_1.0.18" with="apng_1;rgbyuv_1;mp4mx_1;libx264_1" use-worker controls style="max-width: 480px" src="testcard.apng"></video></td>
         </tr>
         <tr>
-            <td>APNG from Pillow<br><small>24 frames, every way of disposing and blending, delays from 40 to 333 ms &mdash; 0.26 Mo</small></td>
+            <td>APNG from Pillow<br><small>24 frames, every way of disposing and blending, delays from 40 to 333 ms</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" using="mm_solver_1.0.18" with="apng_1;rgbyuv_1;mp4mx_1;libx264_1" use-worker controls style="max-width: 480px" src="testcard_ops.apng"></video></td>
         </tr>
         <tr>
@@ -51,9 +51,10 @@
 
     <h2> Specifications : </h2>
     <p>Every frame was compared with FFmpeg's and Pillow's decoders, and with a compositor written from the specification. Philip Taylor's APNG test suite gives what it expects, except gamma, which the player does not apply. The player outputs RGB: transparency is dropped.</p>
-    <table style="width: 300px">
+    <table>
         <tbody>
             <tr><td>Images</td><td>320x180</td></tr>
+            <tr><td>Filters</td><td>apng_1&nbsp;31&nbsp;KB, rgbyuv_1&nbsp;1&nbsp;KB, mp4mx_1&nbsp;206&nbsp;KB, libx264_1&nbsp;265&nbsp;KB<br>503 KB in all, compressed</td></tr>
             <tr><td>Solver</td><td>mm_solver_1.0.18 (video), mm_solver_minimal_1.0.9 (image)</td></tr>
         </tbody>
     </table>

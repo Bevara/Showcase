@@ -18,10 +18,10 @@
 <body>
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Display comic books using the &lt;img&gt; tag</h1>
-    <p>A comic book file is an archive of pictures, one per page, in the order of their names. None of the filters here decodes a picture: each one opens its kind of archive, takes the first page out and hands it to the decoder of its format, here <a href="https://github.com/Bevara/libjpeg">libjpeg_1</a>, <a href="https://github.com/Bevara/libpng">libpng_1</a> or <a href="https://github.com/Bevara/libwebp">libwebp_1</a>. ZIP and TAR archives go through <a href="https://github.com/Bevara/comiczip">comiczip_1</a>, 7 Ko.</p>
+    <p>A comic book file is an archive of pictures, one per page, in the order of their names. None of the filters here decodes a picture: each one opens its kind of archive, takes the first page out and hands it to the decoder of its format, here <a href="https://github.com/Bevara/libjpeg">libjpeg_1</a>, <a href="https://github.com/Bevara/libpng">libpng_1</a> or <a href="https://github.com/Bevara/libwebp">libwebp_1</a>. ZIP and TAR archives go through <a href="https://github.com/Bevara/comiczip">comiczip_1</a>, 6 KB.</p>
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard.cbz" using="mm_solver_minimal_1.0.9" with="comiczip_1;libjpeg_1;libpng_1" alt="ZIP comic book" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard.cbt" using="mm_solver_minimal_1.0.9" with="comiczip_1;libjpeg_1;libpng_1" alt="TAR comic book" />
-    <p>RAR archives go through <a href="https://github.com/Bevara/libarchive">libarchive_1</a>, 57 Ko, and 7z ones through <a href="https://github.com/Bevara/comic7z">comic7z_1</a>, 72 Ko. Without <code>with</code>, a page would load only the two modules its file needs, among all of these.</p>
+    <p>RAR archives go through <a href="https://github.com/Bevara/libarchive">libarchive_1</a>, 50 KB, and 7z ones through <a href="https://github.com/Bevara/comic7z">comic7z_1</a>, 64 KB. Without <code>with</code>, a page would load only the two modules its file needs, among all of these.</p>
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard.cbr" using="mm_solver_minimal_1.0.9" with="libarchive_1;libjpeg_1;libpng_1;libwebp_1" alt="RAR 5 comic book" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard-rar4.cbr" using="mm_solver_minimal_1.0.9" with="libarchive_1;libjpeg_1;libpng_1;libwebp_1" alt="RAR 4 comic book" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard.cb7" using="mm_solver_minimal_1.0.9" with="comic7z_1;libjpeg_1;libpng_1;libwebp_1" alt="7z comic book" />
@@ -67,6 +67,10 @@
             <tr>
                 <td>Not read</td>
                 <td>Archives protected by a password or in several volumes, and CBA (ACE)</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>comiczip_1&nbsp;6&nbsp;KB, libjpeg_1&nbsp;65&nbsp;KB, libpng_1&nbsp;46&nbsp;KB, libarchive_1&nbsp;50&nbsp;KB, libwebp_1&nbsp;39&nbsp;KB, comic7z_1&nbsp;64&nbsp;KB<br>271 KB in all, compressed</td>
             </tr>
         </tbody>
     </table>

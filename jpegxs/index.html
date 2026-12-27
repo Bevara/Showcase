@@ -24,11 +24,11 @@
     <table>
         <tbody>
         <tr>
-            <td>RGB, lossless<br><small>reversible colour transform, 700x320 &mdash; 327 Ko</small></td>
+            <td>RGB, lossless<br><small>reversible colour transform, 700x320</small></td>
             <td><img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="Freedom_rct_lossless.jxs" using="mm_solver_1.0.18" with="libjpegxs_1" use-worker /></td>
         </tr>
         <tr>
-            <td>YUV 4:2:2<br><small>10-bit, 2 bits per pixel, 700x320 &mdash; 55 Ko</small></td>
+            <td>YUV 4:2:2<br><small>10-bit, 2 bits per pixel, 700x320</small></td>
             <td><img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="Freedom_422_10bit.jxs" using="mm_solver_1.0.18" with="libjpegxs_1" use-worker /></td>
         </tr>
         </tbody>
@@ -37,19 +37,19 @@
     <table>
         <tbody>
         <tr>
-            <td>YUV 4:2:2<br><small>10-bit, 3 bits per pixel &mdash; 1.1 Mo</small></td>
+            <td>YUV 4:2:2<br><small>10-bit, 3 bits per pixel</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="testcard_422_10bit.mp4" using="mm_solver_1.0.18" with="isobmff_1;libjpegxs_1;rgbyuv_1;mp4mx_1;libx264_1" use-worker controls></video></td>
         </tr>
         <tr>
-            <td>YUV 4:2:0<br><small>8-bit, 2 bits per pixel &mdash; 0.7 Mo</small></td>
+            <td>YUV 4:2:0<br><small>8-bit, 2 bits per pixel</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="testcard_420_8bit.mp4" using="mm_solver_1.0.18" with="isobmff_1;libjpegxs_1;rgbyuv_1;mp4mx_1;libx264_1" use-worker controls></video></td>
         </tr>
         <tr>
-            <td>YUV 4:4:4<br><small>12-bit, lossless &mdash; 3.8 Mo</small></td>
+            <td>YUV 4:4:4<br><small>12-bit, lossless</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="testcard_444_12bit_lossless.mp4" using="mm_solver_1.0.18" with="isobmff_1;libjpegxs_1;rgbyuv_1;mp4mx_1;libx264_1" use-worker controls></video></td>
         </tr>
         <tr>
-            <td>RGB<br><small>8-bit, reversible colour transform, 4 bits per pixel &mdash; 1.4 Mo</small></td>
+            <td>RGB<br><small>8-bit, reversible colour transform, 4 bits per pixel</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="testcard_rgb_rct.mp4" using="mm_solver_1.0.18" with="isobmff_1;libjpegxs_1;rgbyuv_1;mp4mx_1;libx264_1" use-worker controls></video></td>
         </tr>
         </tbody>
@@ -69,15 +69,19 @@
 </code></pre>
     <h2> Specifications : </h2>
     <p>Every file was written by SVT-JPEG-XS's own encoder. The stills are a 700x320 photograph; the MP4 files hold 50 frames of a 320x180 test pattern at 25 fps. The decoding is byte for byte the same as SVT-JPEG-XS's native decoder, and the lossless files give back their source picture exactly. Y'CbCr is shown as BT.709 video range, which the codestream does not state. JPEG XS is covered by essential patents licensed through a pool: using it may require a licence.</p>
-    <table style="width: 300px">
+    <table>
         <tbody>
             <tr>
                 <td>Files</td>
-                <td>6, 55 Ko to 3.8 Mo</td>
+                <td>6</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>libjpegxs_1&nbsp;20&nbsp;KB, isobmff_1&nbsp;158&nbsp;KB, rgbyuv_1&nbsp;1&nbsp;KB, mp4mx_1&nbsp;206&nbsp;KB, libx264_1&nbsp;265&nbsp;KB<br>650 KB in all, compressed</td>
             </tr>
             <tr>
                 <td>Solver</td>
-                <td>mm_solver_1.0.18</td>
+                <td>mm_solver_1.0.18, 1.6 MB</td>
             </tr>
         </tbody>
     </table>

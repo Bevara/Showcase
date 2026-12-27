@@ -22,19 +22,19 @@
     <table>
         <tbody>
         <tr>
-            <td>GoPro sample<br><small>YUV 4:2:2 10-bit, 1920x1080, AVI, written by GoPro&rsquo;s encoder &mdash; 6.9 Mo</small></td>
+            <td>GoPro sample<br><small>YUV 4:2:2 10-bit, 1920x1080, AVI, written by GoPro&rsquo;s encoder</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="CFHDsample422.avi" using="mm_solver_1.0.18" with="avidmx_1;libcineform_1;rgbyuv_1;mp4mx_1;libx264_1" use-worker controls></video></td>
         </tr>
         <tr>
-            <td>YUV 4:2:2<br><small>10-bit, QuickTime &mdash; 2.2 Mo</small></td>
+            <td>YUV 4:2:2<br><small>10-bit, QuickTime</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="testcard_422.mov" using="mm_solver_1.0.18" with="isobmff_1;libcineform_1;rgbyuv_1;mp4mx_1;libx264_1" use-worker controls></video></td>
         </tr>
         <tr>
-            <td>RGB 4:4:4<br><small>12-bit, QuickTime &mdash; 2.7 Mo</small></td>
+            <td>RGB 4:4:4<br><small>12-bit, QuickTime</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="testcard_rgb.mov" using="mm_solver_1.0.18" with="isobmff_1;libcineform_1;rgbyuv_1;mp4mx_1;libx264_1" use-worker controls></video></td>
         </tr>
         <tr>
-            <td>RGBA 4:4:4:4<br><small>12-bit, QuickTime, alpha not shown &mdash; 3.1 Mo</small></td>
+            <td>RGBA 4:4:4:4<br><small>12-bit, QuickTime, alpha not shown</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="testcard_rgba.mov" using="mm_solver_1.0.18" with="isobmff_1;libcineform_1;rgbyuv_1;mp4mx_1;libx264_1" use-worker controls></video></td>
         </tr>
         </tbody>
@@ -51,15 +51,19 @@
 </code></pre>
     <h2> Specifications : </h2>
     <p>The GoPro sample comes from the CineForm SDK repository: one second of a 1080p test pattern at 23.976 fps. The three QuickTime files hold the same 50 frames of 320x180 at 25 fps, a test pattern, written by ffmpeg's CineForm encoder. The decoding is the SDK's, byte for byte the same as a native build; it matches ffmpeg's CineForm decoder to within 3 steps out of 1023 (4:2:2) and 4 out of 4095 (4:4:4).</p>
-    <table style="width: 300px">
+    <table>
         <tbody>
             <tr>
                 <td>Files</td>
-                <td>4, 2.2 Mo to 6.9 Mo</td>
+                <td>4</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>avidmx_1&nbsp;21&nbsp;KB, libcineform_1&nbsp;206&nbsp;KB, rgbyuv_1&nbsp;1&nbsp;KB, mp4mx_1&nbsp;206&nbsp;KB, libx264_1&nbsp;265&nbsp;KB, isobmff_1&nbsp;158&nbsp;KB<br>856 KB in all, compressed</td>
             </tr>
             <tr>
                 <td>Solver</td>
-                <td>mm_solver_1.0.18</td>
+                <td>mm_solver_1.0.18, 1.6 MB</td>
             </tr>
         </tbody>
     </table>

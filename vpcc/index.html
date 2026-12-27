@@ -58,10 +58,10 @@
 <body>
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Display V-PCC point clouds using the &lt;img&gt; tag</h1>
-    <p>V-PCC is MPEG's other compression of clouds of points, made for people and objects captured in volume: the cloud is cut into patches, laid flat, and coded as videos. <a href="https://github.com/Bevara/vpcc">vpcc_1</a> decodes the videos and puts the points back in space, and <a href="https://github.com/Bevara/mesh3d">mesh3d_1</a> draws them in software, from one fixed point of view. The first of these clouds takes 93 KB here, and 3.7 MB as a PLY file. To turn them by hand, see <a href="../vpcc-canvas/">the same ones in a canvas</a>; for scans and laser surveys, see <a href="../gpcc/">G-PCC</a>.</p>
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="knot_smoothed.vpcc" using="mm_solver_minimal_1.0.9" with="vpcc_1;mesh3d_1" alt="V-PCC cloud of points of a trefoil knot in colours, coded with losses" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="knot_tiles.vpcc" using="mm_solver_minimal_1.0.9" with="vpcc_1;mesh3d_1" alt="V-PCC cloud of points of the same knot, cut into three tiles" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="knot_lossless.vpcc" using="mm_solver_minimal_1.0.9" with="vpcc_1;mesh3d_1" alt="V-PCC cloud of points of the same knot, coded without loss" />
+    <p>V-PCC is MPEG's other compression of clouds of points, made for people and objects captured in volume: the cloud is cut into patches, laid flat, and coded as videos. <a href="https://github.com/Bevara/vpcc">vpcc_1</a> reads the patches, has the videos decoded by <a href="https://github.com/Bevara/libde265">libde265_1</a> and puts the points back in space, and <a href="https://github.com/Bevara/mesh3d">mesh3d_1</a> draws them in software, from one fixed point of view. The first of these clouds takes 93 KB here, and 3.7 MB as a PLY file. To turn them by hand, see <a href="../vpcc-canvas/">the same ones in a canvas</a>; for scans and laser surveys, see <a href="../gpcc/">G-PCC</a>.</p>
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="knot_smoothed.vpcc" using="mm_solver_minimal_1.0.9" with="vpcc_1;libde265_1;mesh3d_1" alt="V-PCC cloud of points of a trefoil knot in colours, coded with losses" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="knot_tiles.vpcc" using="mm_solver_minimal_1.0.9" with="vpcc_1;libde265_1;mesh3d_1" alt="V-PCC cloud of points of the same knot, cut into three tiles" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="knot_lossless.vpcc" using="mm_solver_minimal_1.0.9" with="vpcc_1;libde265_1;mesh3d_1" alt="V-PCC cloud of points of the same knot, coded without loss" />
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://github.com/strukturag/libde265">libde265</a> decodes the HEVC videos that hold the patches of the cloud. By struktur AG. Licence: LGPL-3.0.</li>
@@ -70,11 +70,11 @@
 
     <h2>Code snippet</h2>
     <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="knot_smoothed.vpcc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
-     with="<a href="https://github.com/Bevara/vpcc">vpcc_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
+     with="<a href="https://github.com/Bevara/vpcc">vpcc_1</a>;<a href="https://github.com/Bevara/libde265">libde265_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
 &lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="knot_tiles.vpcc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
-     with="<a href="https://github.com/Bevara/vpcc">vpcc_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
+     with="<a href="https://github.com/Bevara/vpcc">vpcc_1</a>;<a href="https://github.com/Bevara/libde265">libde265_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
 &lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="knot_lossless.vpcc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
-     with="<a href="https://github.com/Bevara/vpcc">vpcc_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
+     with="<a href="https://github.com/Bevara/vpcc">vpcc_1</a>;<a href="https://github.com/Bevara/libde265">libde265_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
 </code></pre>
     <h2> Specifications : </h2>
     <p>The specifications of the test sequence are : </p>
@@ -82,8 +82,8 @@
         <colgroup><col><col></colgroup>
         <tbody>
             <tr><td>Format</td><td>V-PCC (ISO/IEC 23090-5): a trefoil knot in colours, 249,000 points, coded with losses in HEVC videos (93 KB), the same in three tiles (92 KB), and without loss, some of its points in auxiliary videos (298 KB). A cloud of our own, encoded with MPEG's test model TMC2.</td></tr>
-            <tr><td>FileSize</td><td>482 Ko</td></tr>
-            <tr><td>Solver</td><td>mm_solver_minimal_1.0.9</td></tr>
+            <tr><td>Filters</td><td>vpcc_1&nbsp;29&nbsp;KB, libde265_1&nbsp;78&nbsp;KB, mesh3d_1&nbsp;17&nbsp;KB<br>124 KB in all, compressed</td></tr>
+            <tr><td>Solver</td><td>mm_solver_minimal_1.0.9, 378 KB</td></tr>
         </tbody>
     </table>
     <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>

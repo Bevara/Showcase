@@ -42,15 +42,19 @@
 </code></pre>
     <h2> Specifications : </h2>
     <p>The test sequences are the same 10 s recording, down-mixed to mono at 16 kHz and encoded by ffmpeg twice: with its default encoder, whose output matches the ITU-T reference encoder byte for byte, and with a trellis search, which picks different code words for the same audio.</p>
-    <table style="width: 300px">
+    <table>
         <tbody>
             <tr>
                 <td>Files</td>
-                <td>2, 78 Ko each</td>
+                <td>2</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>libg722_1&nbsp;3&nbsp;KB, compressed</td>
             </tr>
             <tr>
                 <td>Solver</td>
-                <td>mm_solver_minimal_1.0.9</td>
+                <td>mm_solver_minimal_1.0.9, 378 KB</td>
             </tr>
         </tbody>
     </table>

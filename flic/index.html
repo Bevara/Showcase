@@ -22,19 +22,19 @@
     <table>
         <tbody>
         <tr>
-            <td>FLI<br><small>320x200 and 256 colours of 64 levels, the first version &mdash; 0.21 Mo</small></td>
+            <td>FLI<br><small>320x200 and 256 colours of 64 levels, the first version</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="testcard.fli" using="mm_solver_1.0.18" with="flic_1;rgbyuv_1;mp4mx_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         <tr>
-            <td>FLC<br><small>256 colours that change halfway, and the tall pixels of 320x200 screens &mdash; 0.22 Mo</small></td>
+            <td>FLC<br><small>256 colours that change halfway, and the tall pixels of 320x200 screens</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="testcard.flc" using="mm_solver_1.0.18" with="flic_1;rgbyuv_1;mp4mx_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         <tr>
-            <td>FLX<br><small>15 bits per pixel &mdash; 0.55 Mo</small></td>
+            <td>FLX<br><small>15 bits per pixel</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="testcard.flx" using="mm_solver_1.0.18" with="flic_1;rgbyuv_1;mp4mx_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         <tr>
-            <td>FLC in 16 bits<br><small>as Dave's Targa Animator writes it &mdash; 0.42 Mo</small></td>
+            <td>FLC in 16 bits<br><small>as Dave's Targa Animator writes it</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="testcard_16bit.flc" using="mm_solver_1.0.18" with="flic_1;rgbyuv_1;mp4mx_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         </tbody>
@@ -50,15 +50,19 @@
 </code></pre>
     <h2> Specifications : </h2>
     <p>The clips show FFmpeg's <code>testsrc2</code> pattern. No free encoder exists, so a small one was written for them (<code>gen_flic_samples.py</code>). The format is exact, and the decoder was compared with FFmpeg's picture by picture: all are identical on these files. Not supported: the variants of the games Magic Carpet and X-COM.</p>
-    <table style="width: 300px">
+    <table>
         <tbody>
             <tr>
                 <td>Files</td>
-                <td>4, 0.21 Mo to 0.55 Mo, 2 s each</td>
+                <td>4, 2 s each</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>flic_1&nbsp;3&nbsp;KB, rgbyuv_1&nbsp;1&nbsp;KB, mp4mx_1&nbsp;206&nbsp;KB, libx264_1&nbsp;265&nbsp;KB<br>476 KB in all, compressed</td>
             </tr>
             <tr>
                 <td>Solver</td>
-                <td>mm_solver_1.0.18</td>
+                <td>mm_solver_1.0.18, 1.6 MB</td>
             </tr>
         </tbody>
     </table>

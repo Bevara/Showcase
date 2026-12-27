@@ -55,15 +55,15 @@
     <table style="width: auto">
         <tbody>
         <tr>
-            <td>Objects that move<br><small>a bell turns around you, a wind comes near, a drum jumps from side to side; 3 channels, 1.5 Mo</small></td>
+            <td>Objects that move<br><small>a bell turns around you, a wind comes near, a drum jumps from side to side; 3 channels</small></td>
             <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="objects.wav" using="mm_solver_minimal_1.0.9" with="libadm_1;rfpcm_1" use-worker controls></audio></td>
         </tr>
         <tr>
-            <td>A bed and an object<br><small>10 loudspeakers (5.1.4), and a bird that flies through the room; 11 channels, BW64, 5.3 Mo</small></td>
+            <td>A bed and an object<br><small>10 loudspeakers (5.1.4), and a bird that flies through the room; 11 channels, BW64</small></td>
             <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="bed.bw64" using="mm_solver_minimal_1.0.9" with="libadm_1;rfpcm_1" use-worker controls></audio></td>
         </tr>
         <tr>
-            <td>A sound field<br><small>third-order ambisonics: a melody goes around you; 16 channels, 7.7 Mo</small></td>
+            <td>A sound field<br><small>third-order ambisonics: a melody goes around you; 16 channels</small></td>
             <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="field.wav" using="mm_solver_minimal_1.0.9" with="libadm_1;rfpcm_1" use-worker controls></audio></td>
         </tr>
         </tbody>
@@ -81,15 +81,19 @@
     <p>For files named <code>.bw64</code>, <code>libadm_1</code> alone is enough.</p>
     <h2> Specifications : </h2>
     <p>The test files are synthetic, made for this page. The output is always stereo. It is that of the <a href="https://github.com/ebu/ebu_adm_renderer">EBU ADM Renderer</a>, the reference of the recommendation, within 1 unit of 32768.</p>
-    <table style="width: 300px">
+    <table>
         <tbody>
             <tr>
                 <td>Files</td>
-                <td>3, from 1.5 Mo to 7.7 Mo</td>
+                <td>3</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>libadm_1&nbsp;300&nbsp;KB, rfpcm_1&nbsp;29&nbsp;KB<br>330 KB in all, compressed</td>
             </tr>
             <tr>
                 <td>Solver</td>
-                <td>mm_solver_minimal_1.0.9</td>
+                <td>mm_solver_minimal_1.0.9, 378 KB</td>
             </tr>
         </tbody>
     </table>

@@ -55,19 +55,19 @@
     <table style="width: auto">
         <tbody>
         <tr>
-            <td>5.1, raw stream<br><small>384 kbit/s, 5 s, 241 Ko</small></td>
+            <td>5.1, raw stream<br><small>384 kbit/s, 5 s</small></td>
             <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="surround_5.1.eac3" using="mm_solver_1.0.18" with="ffmpeg-eac3_1;mpegdmx_1" use-worker controls></audio></td>
         </tr>
         <tr>
-            <td>7.1, raw stream<br><small>a 5.1 frame and a dependent one, 640 kbit/s, 5 s, 401 Ko</small></td>
+            <td>7.1, raw stream<br><small>a 5.1 frame and a dependent one, 640 kbit/s, 5 s</small></td>
             <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="surround_7.1.eac3" using="mm_solver_1.0.18" with="ffmpeg-eac3_1;mpegdmx_1" use-worker controls></audio></td>
         </tr>
         <tr>
-            <td>5.1, in MP4<br><small>256 kbit/s, 5 s, 161 Ko</small></td>
+            <td>5.1, in MP4<br><small>256 kbit/s, 5 s</small></td>
             <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="surround.mp4" using="mm_solver_1.0.18" with="ffmpeg-eac3_1;isobmff_1;mpegdmx_1" use-worker controls></audio></td>
         </tr>
         <tr>
-            <td>Stereo, in a transport stream<br><small>192 kbit/s, numbered as ATSC does, 5 s, 139 Ko</small></td>
+            <td>Stereo, in a transport stream<br><small>192 kbit/s, numbered as ATSC does, 5 s</small></td>
             <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="stereo.ts" using="mm_solver_1.0.18" with="ffmpeg-eac3_1;mpegdmx_1" use-worker controls></audio></td>
         </tr>
         </tbody>
@@ -84,15 +84,19 @@
     <p>For raw streams, <code>ffmpeg-eac3_1</code> alone is enough, with the smaller <code>mm_solver_minimal_1.0.9</code>.</p>
     <h2> Specifications : </h2>
     <p>The sound is synthetic, one tune per channel, and was encoded with ffmpeg. The objects of Dolby Atmos are not rendered: the channels they are carried in are played. Dolby Digital Plus and Dolby Atmos are trademarks of Dolby Laboratories, which licenses this format.</p>
-    <table style="width: 300px">
+    <table>
         <tbody>
             <tr>
                 <td>Files</td>
-                <td>4, from 139 Ko to 401 Ko</td>
+                <td>4</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>ffmpeg-eac3_1&nbsp;125&nbsp;KB, mpegdmx_1&nbsp;31&nbsp;KB, isobmff_1&nbsp;158&nbsp;KB<br>314 KB in all, compressed</td>
             </tr>
             <tr>
                 <td>Solver</td>
-                <td>mm_solver_1.0.18</td>
+                <td>mm_solver_1.0.18, 1.6 MB</td>
             </tr>
         </tbody>
     </table>

@@ -22,15 +22,15 @@
     <table>
         <tbody>
         <tr>
-            <td>DNxHR LB, 1280x720<br><small>QuickTime, with sound &mdash; 2.24 Mo</small></td>
+            <td>DNxHR LB, 1280x720<br><small>QuickTime, with sound</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="dnxhr_lb.mov" using="mm_solver_1.0.18" with="isobmff_1;dnxhd_1;mp4mx_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         <tr>
-            <td>DNxHD 120, 1920x1080<br><small>MXF, two fields per picture, with sound &mdash; 6.16 Mo</small></td>
+            <td>DNxHD 120, 1920x1080<br><small>MXF, two fields per picture, with sound</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="dnxhd_1080i.mxf" using="mm_solver_1.0.18" with="mxfdmx_1;dnxhd_1;mp4mx_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         <tr>
-            <td>DNxHR 444, 640x360<br><small>red, green and blue in 10 bits &mdash; 2.51 Mo</small></td>
+            <td>DNxHR 444, 640x360<br><small>red, green and blue in 10 bits</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="dnxhr_444.mov" using="mm_solver_1.0.18" with="isobmff_1;dnxhd_1;mp4mx_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         </tbody>
@@ -49,15 +49,19 @@
     <p><code>mxfdmx_1</code> is for MXF files, <code>libopusenc_1</code> for the sound, if there is any.</p>
     <h2> Specifications : </h2>
     <p>The clips are FFmpeg's <code>testsrc2</code> pattern (<code>gen_dnxhd_samples.sh</code>). On one file for each of 19 variants and on 10 real files, every decoded sample is the same as FFmpeg's. The pictures shown here are reduced to 8 bits and 4:2:0, and the alpha channel is dropped.</p>
-    <table style="width: 300px">
+    <table>
         <tbody>
             <tr>
                 <td>Files</td>
-                <td>3, 2.24 Mo to 6.16 Mo, 0.4 to 1 s each</td>
+                <td>3, 0.4 to 1 s each</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>isobmff_1&nbsp;158&nbsp;KB, dnxhd_1&nbsp;9&nbsp;KB, mp4mx_1&nbsp;206&nbsp;KB, libx264_1&nbsp;265&nbsp;KB, libopusenc_1&nbsp;112&nbsp;KB, mxfdmx_1&nbsp;19&nbsp;KB<br>768 KB in all, compressed</td>
             </tr>
             <tr>
                 <td>Solver</td>
-                <td>mm_solver_1.0.18</td>
+                <td>mm_solver_1.0.18, 1.6 MB</td>
             </tr>
         </tbody>
     </table>

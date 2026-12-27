@@ -24,11 +24,11 @@
     <table>
         <tbody>
         <tr>
-            <td>G.729 Annex A<br><small>raw frames &mdash; 10 Ko</small></td>
+            <td>G.729 Annex A<br><small>raw frames</small></td>
             <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="testcard.g729" using="mm_solver_minimal_1.0.9" with="libbcg729_1" controls></audio></td>
         </tr>
         <tr>
-            <td>G.729 Annex B<br><small>serial bitstream, with a pause in comfort noise &mdash; 0.13 Mo</small></td>
+            <td>G.729 Annex B<br><small>serial bitstream, with a pause in comfort noise</small></td>
             <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="testcard_vad.bit" using="mm_solver_minimal_1.0.9" with="libbcg729_1" controls></audio></td>
         </tr>
         </tbody>
@@ -46,10 +46,11 @@
 
     <h2> Specifications : </h2>
     <p>Ten seconds encoded by bcg729's own encoder. The decoder gives exactly the expected output on all 16 sequences of the ITU-T test vectors, frame erasures and comfort noise included.</p>
-    <table style="width: 300px">
+    <table>
         <tbody>
             <tr><td>Audio</td><td>16-bit mono, 8 kHz, 10 s</td></tr>
-            <tr><td>Solver</td><td>mm_solver_minimal_1.0.9</td></tr>
+            <tr><td>Filters</td><td>libbcg729_1&nbsp;12&nbsp;KB, compressed</td></tr>
+            <tr><td>Solver</td><td>mm_solver_minimal_1.0.9, 378 KB</td></tr>
         </tbody>
     </table>
     <script src="https://registry.bevara.ddns.net/accessors/universal-audio_1.js"></script>

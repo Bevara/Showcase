@@ -24,11 +24,11 @@
     <table>
         <tbody>
         <tr>
-            <td>aptX<br><small>16 bits, 352 kbit/s &mdash; 0.48 Mo</small></td>
+            <td>aptX<br><small>16 bits, 352 kbit/s</small></td>
             <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="testcard.aptx" using="mm_solver_minimal_1.0.9" with="libfreeaptx_1" controls></audio></td>
         </tr>
         <tr>
-            <td>aptX HD<br><small>24 bits, 576 kbit/s &mdash; 0.72 Mo</small></td>
+            <td>aptX HD<br><small>24 bits, 576 kbit/s</small></td>
             <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="testcard.aptxhd" using="mm_solver_minimal_1.0.9" with="libfreeaptx_1" controls></audio></td>
         </tr>
         </tbody>
@@ -46,10 +46,11 @@
 
     <h2> Specifications : </h2>
     <p>Ten seconds of Geminiani, encoded by FFmpeg. The decoder gives the same samples as FFmpeg's, without its 90-sample codec delay. The file does not carry its rate: 48 kHz is assumed, as FFmpeg does.</p>
-    <table style="width: 300px">
+    <table>
         <tbody>
             <tr><td>Audio</td><td>stereo, 48 kHz, 10 s</td></tr>
-            <tr><td>Solver</td><td>mm_solver_minimal_1.0.9</td></tr>
+            <tr><td>Filters</td><td>libfreeaptx_1&nbsp;7&nbsp;KB, compressed</td></tr>
+            <tr><td>Solver</td><td>mm_solver_minimal_1.0.9, 378 KB</td></tr>
         </tbody>
     </table>
     <script src="https://registry.bevara.ddns.net/accessors/universal-audio_1.js"></script>

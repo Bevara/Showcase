@@ -22,11 +22,11 @@
     <table>
         <tbody>
         <tr>
-            <td>DCP in two reels, 2048x858 at 24 pictures/s<br><small>JPEG 2000 in XYZ, 5.1 sound in 24 bits &mdash; 7 files, 4.2 Mo. The second reel has other colours and a higher tone</small></td>
+            <td>DCP in two reels, 2048x858 at 24 pictures/s<br><small>JPEG 2000 in XYZ, 5.1 sound in 24 bits &mdash; 7 files. The second reel has other colours and a higher tone</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="dcp/ASSETMAP.xml" using="mm_solver_1.0.18" with="mxfdmx_1;openjpeg_1;rgbyuv_1;mp4mx_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         <tr>
-            <td>IMF master, 960x540<br><small>JPEG 2000 4:2:2 in 10 bits &mdash; 5 files, 1.5 Mo. The playlist takes six pictures, then plays three others three times</small></td>
+            <td>IMF master, 960x540<br><small>JPEG 2000 4:2:2 in 10 bits &mdash; 5 files. The playlist takes six pictures, then plays three others three times</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="imf/CPL_edited.xml" using="mm_solver_1.0.18" with="mxfdmx_1;openjpeg_1;rgbyuv_1;mp4mx_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         </tbody>
@@ -44,15 +44,19 @@
 </code></pre>
     <h2> Specifications : </h2>
     <p>Both packages were made for this page (<code>gen_package_samples.py</code>): FFmpeg's <code>testsrc2</code> pattern, with the number of each picture written in binary at the top. The files hold more than the lists use, with a loud noise around the sound: one sample too many would be heard. The reader was also tried on two packages of FFmpeg's test suite and on a 4K master published by Netflix, and its reading of the lists was compared on 244 others. Single MXF files have <a href="../mxf/">their own page</a>. Not supported: encrypted packages, as those sent to theatres usually are, 3D, subtitles, and feature films, whose reels do not fit in the memory of a page.</p>
-    <table style="width: 300px">
+    <table>
         <tbody>
             <tr>
                 <td>Packages</td>
                 <td>2, about 1 s each</td>
             </tr>
             <tr>
+                <td>Filters</td>
+                <td>mxfdmx_1&nbsp;19&nbsp;KB, openjpeg_1&nbsp;59&nbsp;KB, rgbyuv_1&nbsp;1&nbsp;KB, mp4mx_1&nbsp;206&nbsp;KB, libx264_1&nbsp;265&nbsp;KB, libopusenc_1&nbsp;112&nbsp;KB<br>662 KB in all, compressed</td>
+            </tr>
+            <tr>
                 <td>Solver</td>
-                <td>mm_solver_1.0.18</td>
+                <td>mm_solver_1.0.18, 1.6 MB</td>
             </tr>
         </tbody>
     </table>

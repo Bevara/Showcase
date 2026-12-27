@@ -22,15 +22,15 @@
     <table>
         <tbody>
         <tr>
-            <td>ProRes 422, 1280x720<br><small>BT.709, with 24-bit PCM sound &mdash; 3.83 Mo</small></td>
+            <td>ProRes 422, 1280x720<br><small>BT.709, with 24-bit PCM sound</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_422.mov" using="mm_solver_1.0.18" with="isobmff_1;prores_1;mp4mx_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         <tr>
-            <td>ProRes 422 Proxy, 720x576<br><small>interlaced, 4:3 &mdash; 1.95 Mo</small></td>
+            <td>ProRes 422 Proxy, 720x576<br><small>interlaced, 4:3</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_proxy.mov" using="mm_solver_1.0.18" with="isobmff_1;prores_1;mp4mx_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         <tr>
-            <td>ProRes 4444, 640x360<br><small>4:4:4, with an alpha channel &mdash; 1.08 Mo</small></td>
+            <td>ProRes 4444, 640x360<br><small>4:4:4, with an alpha channel</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_4444.mov" using="mm_solver_1.0.18" with="isobmff_1;prores_1;mp4mx_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         </tbody>
@@ -48,15 +48,19 @@
     <p><code>libopusenc_1</code> is for the sound, if there is any.</p>
     <h2> Specifications : </h2>
     <p>The clips are FFmpeg's <code>testsrc2</code> pattern (<code>gen_prores_samples.sh</code>). The decoder was written from SMPTE RDD 36. On 29 files, some of them from Apple's encoder, no sample differs from FFmpeg's by more than one unit of 10 or 12 bits. The pictures shown here are reduced to 8 bits and 4:2:0, and the alpha channel is dropped. Not supported: ProRes RAW. ProRes in MXF files is read through <a href="../mxf/">another demultiplexer</a>.</p>
-    <table style="width: 300px">
+    <table>
         <tbody>
             <tr>
                 <td>Files</td>
-                <td>3, 1.08 Mo to 3.83 Mo, 1 to 2 s each</td>
+                <td>3, 1 to 2 s each</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>isobmff_1&nbsp;158&nbsp;KB, prores_1&nbsp;5&nbsp;KB, mp4mx_1&nbsp;206&nbsp;KB, libx264_1&nbsp;265&nbsp;KB, libopusenc_1&nbsp;112&nbsp;KB<br>745 KB in all, compressed</td>
             </tr>
             <tr>
                 <td>Solver</td>
-                <td>mm_solver_1.0.18</td>
+                <td>mm_solver_1.0.18, 1.6 MB</td>
             </tr>
         </tbody>
     </table>

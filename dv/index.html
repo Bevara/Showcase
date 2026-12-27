@@ -22,11 +22,11 @@
     <table>
         <tbody>
         <tr>
-            <td>Raw DV, 720x576 shown in 4:3, 25 fps<br><small>interlaced, 48 kHz 16-bit sound &mdash; 7.20 Mo</small></td>
+            <td>Raw DV, 720x576 shown in 4:3, 25 fps<br><small>interlaced, 48 kHz 16-bit sound</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="testcard_pal.dv" using="mm_solver_1.0.18" with="libdv_1;mp4mx_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         <tr>
-            <td>AVI of type 1, the same capture<br><small>one stream only: the sound stays in the frames, as Windows Movie Maker left it &mdash; 7.20 Mo</small></td>
+            <td>AVI of type 1, the same capture<br><small>one stream only: the sound stays in the frames, as Windows Movie Maker left it</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="testcard_type1.avi" using="mm_solver_1.0.18" with="avidmx_1;libdv_1;mp4mx_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         </tbody>
@@ -45,15 +45,19 @@
     <p>For an AVI file, put <code>avidmx_1</code> first. A QuickTime file needs nothing more.</p>
     <h2> Specifications : </h2>
     <p>The clip is FFmpeg's <code>testsrc2</code> pattern, with 440 Hz on the left and 880 Hz on the right (<code>gen_dv_samples.sh</code>). Compared with FFmpeg's decoder, the sound is identical sample for sample, and the pictures differ by rounding only. Both 525/60 and 625/50, 4:3 and 16:9, are read, and 12-bit sound too. DVCPRO50 and DVCPRO HD, at 50 and 100 Mb/s, are read as well: see <a href="../mxf/">the page about MXF</a>.</p>
-    <table style="width: 300px">
+    <table>
         <tbody>
             <tr>
                 <td>Files</td>
-                <td>2, 7.20 Mo to 7.20 Mo, 2 s each</td>
+                <td>2, 2 s each</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>libdv_1&nbsp;24&nbsp;KB, mp4mx_1&nbsp;206&nbsp;KB, libx264_1&nbsp;265&nbsp;KB, libopusenc_1&nbsp;112&nbsp;KB, avidmx_1&nbsp;21&nbsp;KB<br>627 KB in all, compressed</td>
             </tr>
             <tr>
                 <td>Solver</td>
-                <td>mm_solver_1.0.18</td>
+                <td>mm_solver_1.0.18, 1.6 MB</td>
             </tr>
         </tbody>
     </table>

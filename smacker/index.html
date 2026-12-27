@@ -22,15 +22,15 @@
     <table>
         <tbody>
         <tr>
-            <td>SMK2, 320x240, 25 fps<br><small>palette rewritten halfway, 16-bit stereo DPCM sound &mdash; 0.29 Mo</small></td>
+            <td>SMK2, 320x240, 25 fps<br><small>palette rewritten halfway, 16-bit stereo DPCM sound</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="testcard_smk2.smk" using="mm_solver_1.0.18" with="libsmacker_1;rgbyuv_1;mp4mx_1;libx264_1;libopusenc_1" use-worker controls></video></td>
         </tr>
         <tr>
-            <td>SMK4, 320x120 interlaced &rarr; 320x240, 20 fps<br><small>a black line between two stored ones, 8-bit mono raw sound &mdash; 0.09 Mo</small></td>
+            <td>SMK4, 320x120 interlaced &rarr; 320x240, 20 fps<br><small>a black line between two stored ones, 8-bit mono raw sound</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="testcard_smk4_interlace.smk" using="mm_solver_1.0.18" with="libsmacker_1;rgbyuv_1;mp4mx_1;libx264_1;libopusenc_1" use-worker controls></video></td>
         </tr>
         <tr>
-            <td>SMK4, 320x120 doubled &rarr; 320x240, 20 fps<br><small>each line repeated, 8-bit stereo DPCM sound &mdash; 0.14 Mo</small></td>
+            <td>SMK4, 320x120 doubled &rarr; 320x240, 20 fps<br><small>each line repeated, 8-bit stereo DPCM sound</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="testcard_smk4_double.smk" using="mm_solver_1.0.18" with="libsmacker_1;rgbyuv_1;mp4mx_1;libx264_1;libopusenc_1" use-worker controls></video></td>
         </tr>
         </tbody>
@@ -49,15 +49,19 @@
     <p>Without <code>libopusenc_1</code>, the sound is stored in the MP4 as PCM, which browsers do not play.</p>
     <h2> Specifications : </h2>
     <p>No free Smacker encoder exists, and the files found on the web come from commercial games: these three clips are written by a small encoder of ours (<code>gen_smk_samples.py</code>), from FFmpeg's <code>testsrc2</code> pattern and two tone sweeps. The decoding is byte for byte the same as FFmpeg's Smacker decoders, pictures and sound, on these clips and on RAD-encoded game files. Bink audio, used by some late Smacker files, is not decoded by libsmacker: those files play without sound.</p>
-    <table style="width: 300px">
+    <table>
         <tbody>
             <tr>
                 <td>Files</td>
-                <td>3, 0.09 Mo to 0.29 Mo, 2 s each</td>
+                <td>3, 2 s each</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>libsmacker_1&nbsp;9&nbsp;KB, rgbyuv_1&nbsp;1&nbsp;KB, mp4mx_1&nbsp;206&nbsp;KB, libx264_1&nbsp;265&nbsp;KB, libopusenc_1&nbsp;112&nbsp;KB<br>593 KB in all, compressed</td>
             </tr>
             <tr>
                 <td>Solver</td>
-                <td>mm_solver_1.0.18</td>
+                <td>mm_solver_1.0.18, 1.6 MB</td>
             </tr>
         </tbody>
     </table>

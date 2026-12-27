@@ -22,27 +22,27 @@
     <table>
         <tbody>
         <tr>
-            <td>MPEG-2 4:2:2, 1280x720 at 50 pictures/s<br><small>as XDCAM HD422, sound in 24 bits &mdash; 1.55 Mo</small></td>
+            <td>MPEG-2 4:2:2, 1280x720 at 50 pictures/s<br><small>as XDCAM HD422, sound in 24 bits</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="xdcam_hd422.mxf" using="mm_solver_1.0.18" with="mxfdmx_1;libmpeg2_1;mp4mx_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         <tr>
-            <td>H.264, 1280x720<br><small>as XAVC, not encoded again &mdash; 0.94 Mo</small></td>
+            <td>H.264, 1280x720<br><small>as XAVC, not encoded again</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="avc_long.mxf" using="mm_solver_1.0.18" with="mxfdmx_1;mp4mx_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         <tr>
-            <td>JPEG 2000 4:2:2 in 10 bits, 640x360<br><small>as in archives and IMF &mdash; 1.22 Mo</small></td>
+            <td>JPEG 2000 4:2:2 in 10 bits, 640x360<br><small>as in archives and IMF</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="j2k_422_10.mxf" using="mm_solver_1.0.18" with="mxfdmx_1;openjpeg_1;mp4mx_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         <tr>
-            <td>ProRes 422, 640x360<br><small>sound in 24 bits &mdash; 1.85 Mo</small></td>
+            <td>ProRes 422, 640x360<br><small>sound in 24 bits</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="prores.mxf" using="mm_solver_1.0.18" with="mxfdmx_1;prores_1;mp4mx_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         <tr>
-            <td>DVCPRO HD, 1080 lines interlaced<br><small>100 Mb/s, stored with 1440 columns &mdash; 5.86 Mo</small></td>
+            <td>DVCPRO HD, 1080 lines interlaced<br><small>100 Mb/s, stored with 1440 columns</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="dvcprohd_1080i50.mxf" using="mm_solver_1.0.18" with="mxfdmx_1;libdv_1;mp4mx_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         <tr>
-            <td>Uncompressed 4:2:2 in 10 bits, 640x360<br><small>6 pictures &mdash; 3.87 Mo</small></td>
+            <td>Uncompressed 4:2:2 in 10 bits, 640x360<br><small>6 pictures</small></td>
             <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="raw_v210.mxf" using="mm_solver_1.0.18" with="mxfdmx_1;mp4mx_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
         </tr>
         </tbody>
@@ -61,15 +61,19 @@
 </code></pre>
     <h2> Specifications : </h2>
     <p>The clips are FFmpeg's <code>testsrc2</code> pattern (<code>gen_mxf_samples.sh</code>, <code>gen_dvcpro_samples.sh</code>, <code>gen_mxf_raw_samples.py</code>). The demultiplexer was written for this player. On 29 files, 12 of them from Avid, Sony, Omneon and other makers, it finds the same bytes, pictures and samples of sound as FFmpeg. The pictures of digital cinema, in XYZ colours, are read too. DNxHD in MXF files has <a href="../dnxhd/">its own page</a>. The pictures of DVCPRO50 and DVCPRO HD are the same as FFmpeg's to the bit. Not supported: encrypted files, and clips whose tracks are in separate files.</p>
-    <table style="width: 300px">
+    <table>
         <tbody>
             <tr>
                 <td>Files</td>
                 <td>6, up to 2 s each</td>
             </tr>
             <tr>
+                <td>Filters</td>
+                <td>mxfdmx_1&nbsp;19&nbsp;KB, libmpeg2_1&nbsp;17&nbsp;KB, mp4mx_1&nbsp;206&nbsp;KB, libx264_1&nbsp;265&nbsp;KB, libopusenc_1&nbsp;112&nbsp;KB, openjpeg_1&nbsp;59&nbsp;KB, prores_1&nbsp;5&nbsp;KB, libdv_1&nbsp;24&nbsp;KB<br>707 KB in all, compressed</td>
+            </tr>
+            <tr>
                 <td>Solver</td>
-                <td>mm_solver_1.0.18</td>
+                <td>mm_solver_1.0.18, 1.6 MB</td>
             </tr>
         </tbody>
     </table>
