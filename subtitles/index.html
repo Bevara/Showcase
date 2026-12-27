@@ -55,46 +55,46 @@
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 16px">
         <div><b>SubRip</b> <small>film.srt, the format of most films and series</small><br>
         <video src="film.mp4" controls muted width="400">
-            <track is="universal-track_1" default srclang="en" label="English" src="film.srt" registry="https://registry.bevara.ddns.net" using="mm_solver_minimal_1.0.9" with="subtitles_1" use-worker>
+            <track is="universal-track_1" default srclang="en" label="English" src="film.srt" registry="https://registry.bevara.ddns.net" using="mm_solver_minimal_1.0.10" with="subtitles_1" use-worker>
         </video></div>
         <div><b>SubStation Alpha</b> <small>film.ass, fansubs, with styles</small><br>
         <video src="film.mp4" controls muted width="400">
-            <track is="universal-track_1" default srclang="en" label="English" src="film.ass" registry="https://registry.bevara.ddns.net" using="mm_solver_minimal_1.0.9" with="subtitles_1" use-worker>
+            <track is="universal-track_1" default srclang="en" label="English" src="film.ass" registry="https://registry.bevara.ddns.net" using="mm_solver_minimal_1.0.10" with="subtitles_1" use-worker>
         </video></div>
         <div><b>TTML (IMSC)</b> <small>film.ttml, streaming platforms and packages</small><br>
         <video src="film.mp4" controls muted width="400">
-            <track is="universal-track_1" default srclang="en" label="English" src="film.ttml" registry="https://registry.bevara.ddns.net" using="mm_solver_minimal_1.0.9" with="subtitles_1" use-worker>
+            <track is="universal-track_1" default srclang="en" label="English" src="film.ttml" registry="https://registry.bevara.ddns.net" using="mm_solver_minimal_1.0.10" with="subtitles_1" use-worker>
         </video></div>
         <div><b>EBU STL</b> <small>film.stl, European television</small><br>
         <video src="film.mp4" controls muted width="400">
-            <track is="universal-track_1" default srclang="en" label="English" src="film.stl" registry="https://registry.bevara.ddns.net" using="mm_solver_minimal_1.0.9" with="subtitles_1" use-worker>
+            <track is="universal-track_1" default srclang="en" label="English" src="film.stl" registry="https://registry.bevara.ddns.net" using="mm_solver_minimal_1.0.10" with="subtitles_1" use-worker>
         </video></div>
         <div><b>Scenarist SCC</b> <small>film.scc, closed captions of American television</small><br>
         <video src="film.mp4" controls muted width="400">
-            <track is="universal-track_1" default srclang="en" label="English" src="film.scc" registry="https://registry.bevara.ddns.net" using="mm_solver_minimal_1.0.9" with="subtitles_1" use-worker>
+            <track is="universal-track_1" default srclang="en" label="English" src="film.scc" registry="https://registry.bevara.ddns.net" using="mm_solver_minimal_1.0.10" with="subtitles_1" use-worker>
         </video></div>
         <div><b>Digital cinema</b> <small>cinema.xml, the subtitles of a DCP</small><br>
         <video src="film.mp4" controls muted width="400">
-            <track is="universal-track_1" default srclang="en" label="English" src="cinema.xml" registry="https://registry.bevara.ddns.net" using="mm_solver_minimal_1.0.9" with="subtitles_1" use-worker>
+            <track is="universal-track_1" default srclang="en" label="English" src="cinema.xml" registry="https://registry.bevara.ddns.net" using="mm_solver_minimal_1.0.10" with="subtitles_1" use-worker>
         </video></div>
         <div><b>3GPP text track</b> <small>film_tx3g.mp4, inside the MP4 film</small><br>
         <video src="film.mp4" controls muted width="400">
-            <track is="universal-track_1" default srclang="en" label="English" src="film_tx3g.mp4" registry="https://registry.bevara.ddns.net" using="mm_solver_1.0.18" with="isobmff_1;subtitles_1" use-worker>
+            <track is="universal-track_1" default srclang="en" label="English" src="film_tx3g.mp4" registry="https://registry.bevara.ddns.net" using="mm_solver_1.0.20" with="isobmff_1;subtitles_1" use-worker>
         </video></div>
         <div><b>TTML track</b> <small>film_stpp.mp4, inside the MP4 film</small><br>
         <video src="film.mp4" controls muted width="400">
-            <track is="universal-track_1" default srclang="en" label="English" src="film_stpp.mp4" registry="https://registry.bevara.ddns.net" using="mm_solver_1.0.18" with="isobmff_1;subtitles_1" use-worker>
+            <track is="universal-track_1" default srclang="en" label="English" src="film_stpp.mp4" registry="https://registry.bevara.ddns.net" using="mm_solver_1.0.20" with="isobmff_1;subtitles_1" use-worker>
         </video></div>
     </div>
 
     <h2>Code snippet</h2>
     <pre><code>&lt;video src="film.mp4" controls&gt;
     &lt;track is="<a href="https://github.com/Bevara/player">universal-track_1</a>" default srclang="en" label="English" src="film.srt"
-           registry="https://registry.bevara.ddns.net" using="<a href="https://github.com/Bevara/solver_minimal">mm_solver_minimal_1.0.9</a>" with="<a href="https://github.com/Bevara/subtitles">subtitles_1</a>" use-worker&gt;
+           registry="https://registry.bevara.ddns.net" using="<a href="https://github.com/Bevara/solver_minimal">mm_solver_minimal_1.0.10</a>" with="<a href="https://github.com/Bevara/subtitles">subtitles_1</a>" use-worker&gt;
 &lt;/video&gt;
 &lt;script src="https://registry.bevara.ddns.net/accessors/universal-track_1.js"&gt;&lt;/script&gt;
 </code></pre>
-    <p>For the text track of a film, <code>src</code> names the film, with <code>using="mm_solver_1.0.18"</code> and <code>with="isobmff_1;subtitles_1"</code>.</p>
+    <p>For the text track of a film, <code>src</code> names the film, with <code>using="mm_solver_1.0.20"</code> and <code>with="isobmff_1;subtitles_1"</code>.</p>
     <h2> Specifications : </h2>
     <p>The film and its subtitles were made for this page. The eight say the same thing: small differences of place and style are those of the formats. Kept: italics, bold, underline, colours and place. Subtitles that are pictures are not read.</p>
     <table>
@@ -105,7 +105,7 @@
             </tr>
             <tr>
                 <td>Solvers</td>
-                <td>mm_solver_minimal_1.0.9, mm_solver_1.0.18</td>
+                <td>mm_solver_minimal_1.0.10, mm_solver_1.0.20</td>
             </tr>
             <tr>
                 <td>Filters</td>

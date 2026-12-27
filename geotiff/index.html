@@ -59,10 +59,10 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Display GeoTIFF maps using the &lt;img&gt; tag</h1>
     <p>GeoTIFF keeps elevations, satellite pictures and aerial photographs with their place on Earth. Their numbers are rarely colours: metres in floating point, or bands of light on 16 bits. Elevations are drawn as a relief, with a light from the north-west; the bands of a satellite are stretched and put in natural colours; what is not data stays light grey. In a cloud optimized file, the size that suits the page is the one that is read. Decoded here with <a href="https://github.com/Bevara/libtiff">libtiff_1</a>, which leaves what is in JPEG to <a href="https://github.com/Bevara/libjpeg">libjpeg_1</a></p>
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="whitney.tif" using="mm_solver_minimal_1.0.9" with="libtiff_1" alt="GeoTIFF elevations around Mount Whitney, drawn as a relief" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="earth.tif" using="mm_solver_minimal_1.0.9" with="libtiff_1" alt="GeoTIFF elevations of land and sea" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="sentinel2.tif" using="mm_solver_minimal_1.0.9" with="libtiff_1" alt="GeoTIFF picture of Provence by the satellite Sentinel-2" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="ortho.tif" using="mm_solver_minimal_1.0.9" with="libtiff_1;libjpeg_1" alt="Cloud optimized GeoTIFF in JPEG with a mask" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="whitney.tif" using="mm_solver_minimal_1.0.10" with="libtiff_1" alt="GeoTIFF elevations around Mount Whitney, drawn as a relief" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="earth.tif" using="mm_solver_minimal_1.0.10" with="libtiff_1" alt="GeoTIFF elevations of land and sea" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="sentinel2.tif" using="mm_solver_minimal_1.0.10" with="libtiff_1" alt="GeoTIFF picture of Provence by the satellite Sentinel-2" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="ortho.tif" using="mm_solver_minimal_1.0.10" with="libtiff_1;libjpeg_1" alt="Cloud optimized GeoTIFF in JPEG with a mask" />
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://libtiff.gitlab.io/libtiff/">LibTIFF</a> reads TIFF. It was created by Sam Leffler and is maintained by its community. Licence: libtiff.</li>
@@ -71,13 +71,13 @@
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="whitney.tif" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="whitney.tif" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.10</a>"
      with="<a href="https://github.com/Bevara/libtiff">libtiff_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="earth.tif" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="earth.tif" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.10</a>"
      with="<a href="https://github.com/Bevara/libtiff">libtiff_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="sentinel2.tif" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="sentinel2.tif" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.10</a>"
      with="<a href="https://github.com/Bevara/libtiff">libtiff_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="ortho.tif" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="ortho.tif" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.10</a>"
      with="<a href="https://github.com/Bevara/libtiff">libtiff_1</a>;<a href="https://github.com/Bevara/libjpeg">libjpeg_1</a>"&gt; &lt;/img&gt;
 </code></pre>
     <h2> Specifications : </h2>
@@ -98,7 +98,7 @@
             </tr>
             <tr>
                 <td>Solver</td>
-                <td>mm_solver_minimal_1.0.9, 378 KB</td>
+                <td>mm_solver_minimal_1.0.10, 380 KB</td>
             </tr>
         </tbody>
     </table>

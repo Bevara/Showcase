@@ -59,9 +59,9 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Display OpenVDB volumes using the &lt;img&gt; tag</h1>
     <p>OpenVDB is how visual effects programs such as Houdini and Blender exchange what has no surface: smoke, clouds and fire, stored as sparse grids of voxels. No browser shows it by itself. Here the smoke is lit by a sun, the fire shines from its temperature, and a surface given as a distance is drawn as clay. The point of view is fixed, and nothing leaves the page. Drawn here with <a href="https://github.com/Bevara/openvdb">openvdb_1</a></p>
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="smoke.vdb" using="mm_solver_minimal_1.0.9" with="openvdb_1" alt="A plume of smoke, from an OpenVDB volume" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="fire.vdb" using="mm_solver_minimal_1.0.9" with="openvdb_1" alt="A flame, from the density and the temperature of an OpenVDB volume" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="knot.vdb" using="mm_solver_minimal_1.0.9" with="openvdb_1" alt="A knotted tube, from an OpenVDB level set" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="smoke.vdb" using="mm_solver_minimal_1.0.10" with="openvdb_1" alt="A plume of smoke, from an OpenVDB volume" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="fire.vdb" using="mm_solver_minimal_1.0.10" with="openvdb_1" alt="A flame, from the density and the temperature of an OpenVDB volume" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="knot.vdb" using="mm_solver_minimal_1.0.10" with="openvdb_1" alt="A knotted tube, from an OpenVDB level set" />
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://zlib.net/">zlib</a> decompresses the grids that are not in Blosc. It is by Jean-loup Gailly and Mark Adler. Licence: zlib.</li>
@@ -69,11 +69,11 @@
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="smoke.vdb" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="smoke.vdb" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.10</a>"
      with="<a href="https://github.com/Bevara/openvdb">openvdb_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="fire.vdb" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="fire.vdb" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.10</a>"
      with="<a href="https://github.com/Bevara/openvdb">openvdb_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="knot.vdb" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="knot.vdb" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.10</a>"
      with="<a href="https://github.com/Bevara/openvdb">openvdb_1</a>"&gt; &lt;/img&gt;
 </code></pre>
     <h2> Specifications : </h2>
@@ -94,7 +94,7 @@
             </tr>
             <tr>
                 <td>Solver</td>
-                <td>mm_solver_minimal_1.0.9, 378 KB</td>
+                <td>mm_solver_minimal_1.0.10, 380 KB</td>
             </tr>
         </tbody>
     </table>

@@ -56,27 +56,27 @@
         <tbody>
         <tr>
             <td>5.1, raw stream<br><small>TrueHD, 24 bits, 4 s</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="surround_5.1.thd" using="mm_solver_1.0.18" with="ffmpeg-truehd_1" use-worker controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="surround_5.1.thd" using="mm_solver_1.0.20" with="ffmpeg-truehd_1" use-worker controls></audio></td>
         </tr>
         <tr>
             <td>5.1, with its AC-3 version<br><small>as on a Blu-ray disc, 4 s</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="surround_disc.thd" using="mm_solver_1.0.18" with="ffmpeg-truehd_1" use-worker controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="surround_disc.thd" using="mm_solver_1.0.20" with="ffmpeg-truehd_1" use-worker controls></audio></td>
         </tr>
         <tr>
             <td>Stereo at 96 kHz<br><small>MLP, 16 bits, 4 s</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="stereo_96k.mlp" using="mm_solver_1.0.18" with="ffmpeg-truehd_1" use-worker controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="stereo_96k.mlp" using="mm_solver_1.0.20" with="ffmpeg-truehd_1" use-worker controls></audio></td>
         </tr>
         <tr>
             <td>5.1, in Matroska<br><small>TrueHD, 24 bits, 4 s</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="truehd.mkv" using="mm_solver_1.0.18" with="ffmpeg-truehd_1;webmdmx_1" use-worker controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="truehd.mkv" using="mm_solver_1.0.20" with="ffmpeg-truehd_1;webmdmx_1" use-worker controls></audio></td>
         </tr>
         <tr>
             <td>5.1, in MP4<br><small>TrueHD, 24 bits, 4 s</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="surround.mp4" using="mm_solver_1.0.18" with="ffmpeg-truehd_1;isobmff_1" use-worker controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="surround.mp4" using="mm_solver_1.0.20" with="ffmpeg-truehd_1;isobmff_1" use-worker controls></audio></td>
         </tr>
         <tr>
             <td>Stereo, in a transport stream<br><small>TrueHD, 24 bits, 4 s</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="stereo.m2ts" using="mm_solver_1.0.18" with="ffmpeg-truehd_1;mpegdmx_1" use-worker controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="stereo.m2ts" using="mm_solver_1.0.20" with="ffmpeg-truehd_1;mpegdmx_1" use-worker controls></audio></td>
         </tr>
         </tbody>
     </table>
@@ -86,10 +86,10 @@
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" src="surround_5.1.thd" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.18</a>"
+    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" src="surround_5.1.thd" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.20</a>"
         with="<a href="https://github.com/Bevara/ffmpeg-truehd">ffmpeg-truehd_1</a>" use-worker controls&gt; &lt;/audio&gt;
 </code></pre>
-    <p>For raw streams, the smaller <code>mm_solver_minimal_1.0.9</code> is enough.</p>
+    <p>For raw streams, the smaller <code>mm_solver_minimal_1.0.10</code> is enough.</p>
     <h2> Specifications : </h2>
     <p>The sound is synthetic, one tune per channel, and was encoded with ffmpeg. Both formats are lossless, and the samples are those that went in, played in 16 bits. The objects of Dolby Atmos are not rendered: the channels they are carried in are played. Dolby TrueHD and Dolby Atmos are trademarks of Dolby Laboratories, which licenses these formats.</p>
     <table>
@@ -104,7 +104,7 @@
             </tr>
             <tr>
                 <td>Solver</td>
-                <td>mm_solver_1.0.18, 1.6 MB</td>
+                <td>mm_solver_1.0.20, 1.6 MB</td>
             </tr>
         </tbody>
     </table>

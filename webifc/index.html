@@ -59,9 +59,9 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Display IFC building models using the &lt;img&gt; tag</h1>
     <p>IFC is the open format of building information models (BIM): architects, engineers and builders exchange it between their programs. <a href="https://github.com/Bevara/webifc">webifc_1</a> reads the model, cuts the openings out of the walls and gives a glTF file, that <a href="https://github.com/Bevara/meshgltf">meshgltf_1</a> reads and <a href="https://github.com/Bevara/mesh3d">mesh3d_1</a> draws it in software, from one fixed point of view. The file stays in the browser. To turn the models by hand, see <a href="../webifc-canvas/">the same ones in a canvas</a>.</p>
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="house.ifc" using="mm_solver_minimal_1.0.9" with="webifc_1;meshgltf_1;mesh3d_1" alt="IFC model of a small house with a red roof, brick gables and a glazed terrace" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="bridge.ifc" using="mm_solver_minimal_1.0.9" with="webifc_1;meshgltf_1;mesh3d_1" alt="IFC model of a stone viaduct and a small wooden bridge" />
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="terrain.ifc" using="mm_solver_minimal_1.0.9" with="webifc_1;meshgltf_1;mesh3d_1" alt="IFC model of a green terrain with an excavation and a tree" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="house.ifc" using="mm_solver_minimal_1.0.10" with="webifc_1;meshgltf_1;mesh3d_1" alt="IFC model of a small house with a red roof, brick gables and a glazed terrace" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="bridge.ifc" using="mm_solver_minimal_1.0.10" with="webifc_1;meshgltf_1;mesh3d_1" alt="IFC model of a stone viaduct and a small wooden bridge" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="terrain.ifc" using="mm_solver_minimal_1.0.10" with="webifc_1;meshgltf_1;mesh3d_1" alt="IFC model of a green terrain with an excavation and a tree" />
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://github.com/ThatOpen/engine_web-ifc">web-ifc</a>, by That Open Company and its contributors, reads the file and builds the shapes. Licence: MPL-2.0.</li>
@@ -69,11 +69,11 @@
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="house.ifc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="house.ifc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.10</a>"
      with="<a href="https://github.com/Bevara/webifc">webifc_1</a>;<a href="https://github.com/Bevara/meshgltf">meshgltf_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="bridge.ifc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="bridge.ifc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.10</a>"
      with="<a href="https://github.com/Bevara/webifc">webifc_1</a>;<a href="https://github.com/Bevara/meshgltf">meshgltf_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
-&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="terrain.ifc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="terrain.ifc" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.10</a>"
      with="<a href="https://github.com/Bevara/webifc">webifc_1</a>;<a href="https://github.com/Bevara/meshgltf">meshgltf_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
 </code></pre>
     <h2> Specifications : </h2>
@@ -83,7 +83,7 @@
         <tbody>
             <tr><td>Format</td><td>IFC (ISO 16739): a house of our own in IFC4, with extruded walls, openings, a gable cut by its roof and glass (41 KB); bridges in IFC2x3 (808 KB) and a terrain in IFC4x3 (1.1 MB), both from the <a href="https://github.com/buildingSMART/Sample-Test-Files">sample files of buildingSMART</a>, © buildingSMART International Ltd., <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, unmodified.</td></tr>
             <tr><td>Filters</td><td>webifc_1&nbsp;399&nbsp;KB, meshgltf_1&nbsp;33&nbsp;KB, mesh3d_1&nbsp;17&nbsp;KB<br>450 KB in all, compressed</td></tr>
-            <tr><td>Solver</td><td>mm_solver_minimal_1.0.9, 378 KB</td></tr>
+            <tr><td>Solver</td><td>mm_solver_minimal_1.0.10, 380 KB</td></tr>
         </tbody>
     </table>
     <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>

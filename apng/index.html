@@ -25,15 +25,15 @@
         <tbody>
         <tr>
             <td>APNG from FFmpeg<br><small>50 frames, partial updates</small></td>
-            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" using="mm_solver_1.0.18" with="apng_1;rgbyuv_1;mp4mx_1;libx264_1" use-worker controls style="max-width: 480px" src="testcard.apng"></video></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" using="mm_solver_1.0.20" with="apng_1;rgbyuv_1;mp4mx_1;libx264_1" use-worker controls style="max-width: 480px" src="testcard.apng"></video></td>
         </tr>
         <tr>
             <td>APNG from Pillow<br><small>24 frames, every way of disposing and blending, delays from 40 to 333 ms</small></td>
-            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" using="mm_solver_1.0.18" with="apng_1;rgbyuv_1;mp4mx_1;libx264_1" use-worker controls style="max-width: 480px" src="testcard_ops.apng"></video></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" using="mm_solver_1.0.20" with="apng_1;rgbyuv_1;mp4mx_1;libx264_1" use-worker controls style="max-width: 480px" src="testcard_ops.apng"></video></td>
         </tr>
         <tr>
             <td>First frame, in an &lt;img&gt;</td>
-            <td><img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_ops.apng" using="mm_solver_minimal_1.0.9" with="apng_1" alt="First frame of the APNG" /></td>
+            <td><img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_ops.apng" using="mm_solver_minimal_1.0.10" with="apng_1" alt="First frame of the APNG" /></td>
         </tr>
         </tbody>
     </table>
@@ -45,7 +45,7 @@
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" src="testcard.apng" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.18</a>"
+    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" src="testcard.apng" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.20</a>"
         with="<a href="https://github.com/Bevara/apng">apng_1</a>;<a href="https://github.com/Bevara/rgbyuv">rgbyuv_1</a>;<a href="https://github.com/Bevara/mp4mx">mp4mx_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>" use-worker controls&gt; &lt;/video&gt;
 </code></pre>
 
@@ -55,7 +55,7 @@
         <tbody>
             <tr><td>Images</td><td>320x180</td></tr>
             <tr><td>Filters</td><td>apng_1&nbsp;31&nbsp;KB, rgbyuv_1&nbsp;1&nbsp;KB, mp4mx_1&nbsp;206&nbsp;KB, libx264_1&nbsp;265&nbsp;KB<br>503 KB in all, compressed</td></tr>
-            <tr><td>Solver</td><td>mm_solver_1.0.18 (video), mm_solver_minimal_1.0.9 (image)</td></tr>
+            <tr><td>Solver</td><td>mm_solver_1.0.20 (video), mm_solver_minimal_1.0.10 (image)</td></tr>
         </tbody>
     </table>
     <script src="https://registry.bevara.ddns.net/accessors/universal-tags_1.js"></script>

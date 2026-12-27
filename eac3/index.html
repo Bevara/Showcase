@@ -56,19 +56,19 @@
         <tbody>
         <tr>
             <td>5.1, raw stream<br><small>384 kbit/s, 5 s</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="surround_5.1.eac3" using="mm_solver_1.0.18" with="ffmpeg-eac3_1;mpegdmx_1" use-worker controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="surround_5.1.eac3" using="mm_solver_1.0.20" with="ffmpeg-eac3_1;mpegdmx_1" use-worker controls></audio></td>
         </tr>
         <tr>
             <td>7.1, raw stream<br><small>a 5.1 frame and a dependent one, 640 kbit/s, 5 s</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="surround_7.1.eac3" using="mm_solver_1.0.18" with="ffmpeg-eac3_1;mpegdmx_1" use-worker controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="surround_7.1.eac3" using="mm_solver_1.0.20" with="ffmpeg-eac3_1;mpegdmx_1" use-worker controls></audio></td>
         </tr>
         <tr>
             <td>5.1, in MP4<br><small>256 kbit/s, 5 s</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="surround.mp4" using="mm_solver_1.0.18" with="ffmpeg-eac3_1;isobmff_1;mpegdmx_1" use-worker controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="surround.mp4" using="mm_solver_1.0.20" with="ffmpeg-eac3_1;isobmff_1;mpegdmx_1" use-worker controls></audio></td>
         </tr>
         <tr>
             <td>Stereo, in a transport stream<br><small>192 kbit/s, numbered as ATSC does, 5 s</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="stereo.ts" using="mm_solver_1.0.18" with="ffmpeg-eac3_1;mpegdmx_1" use-worker controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="stereo.ts" using="mm_solver_1.0.20" with="ffmpeg-eac3_1;mpegdmx_1" use-worker controls></audio></td>
         </tr>
         </tbody>
     </table>
@@ -78,10 +78,10 @@
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" src="surround_5.1.eac3" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.18</a>"
+    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" src="surround_5.1.eac3" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.20</a>"
         with="<a href="https://github.com/Bevara/ffmpeg-eac3">ffmpeg-eac3_1</a>;<a href="https://github.com/Bevara/mpegdmx">mpegdmx_1</a>" use-worker controls&gt; &lt;/audio&gt;
 </code></pre>
-    <p>For raw streams, <code>ffmpeg-eac3_1</code> alone is enough, with the smaller <code>mm_solver_minimal_1.0.9</code>.</p>
+    <p>For raw streams, <code>ffmpeg-eac3_1</code> alone is enough, with the smaller <code>mm_solver_minimal_1.0.10</code>.</p>
     <h2> Specifications : </h2>
     <p>The sound is synthetic, one tune per channel, and was encoded with ffmpeg. The objects of Dolby Atmos are not rendered: the channels they are carried in are played. Dolby Digital Plus and Dolby Atmos are trademarks of Dolby Laboratories, which licenses this format.</p>
     <table>
@@ -96,7 +96,7 @@
             </tr>
             <tr>
                 <td>Solver</td>
-                <td>mm_solver_1.0.18, 1.6 MB</td>
+                <td>mm_solver_1.0.20, 1.6 MB</td>
             </tr>
         </tbody>
     </table>

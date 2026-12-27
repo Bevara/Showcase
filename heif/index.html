@@ -61,12 +61,12 @@
 
     <p>HEIF (<code>.heif</code>, <code>.heic</code>), the format of iPhone photographs, is a container: the picture inside is one of a video codec, HEVC most of the time. So a photograph is decoded by the filters that already do it for films: <a href="https://github.com/Bevara/heif">heif_1</a> takes the picture out of the file, <a href="https://github.com/Bevara/libde265">libde265_1</a> decodes it, and <a href="https://github.com/Bevara/yuvrgb">yuvrgb_1</a> converts its colours.</p>
 
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="example_flower_hevc.heif" using="mm_solver_minimal_1.0.9" with="heif_1;libde265_1;yuvrgb_1" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="example_flower_hevc.heif" using="mm_solver_minimal_1.0.10" with="heif_1;libde265_1;yuvrgb_1" />
 
     <h2>A picture in tiles</h2>
     <p>Phones cut a large photograph into tiles, coded one by one, and note how the phone was held rather than turning the pixels. This test picture has four tiles, a crop, a quarter turn and a mirror: libde265 decodes the tiles as the pictures of a film, and yuvrgb puts them together.</p>
 
-    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_grid.heic" using="mm_solver_minimal_1.0.9" with="heif_1;libde265_1;yuvrgb_1" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" force src="testcard_grid.heic" using="mm_solver_minimal_1.0.10" with="heif_1;libde265_1;yuvrgb_1" />
 
     <h2>The open source projects behind it</h2>
     <ul>
@@ -75,7 +75,7 @@
     </ul>
 
     <h2>Code snippet</h2>
-    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="example_flower_hevc.heif" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" force src="example_flower_hevc.heif" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.10</a>"
      with="<a href="https://github.com/Bevara/heif">heif_1</a>;<a href="https://github.com/Bevara/libde265">libde265_1</a>;<a href="https://github.com/Bevara/yuvrgb">yuvrgb_1</a>"&gt; &lt;/img&gt;
 </code></pre>
 
@@ -98,7 +98,7 @@
             </tr>
             <tr>
                 <td>Solver</td>
-                <td>mm_solver_minimal_1.0.9, 378 KB</td>
+                <td>mm_solver_minimal_1.0.10, 380 KB</td>
             </tr>
         </tbody>
     </table>
