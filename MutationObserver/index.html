@@ -58,6 +58,9 @@ href="https://samples.ffmpeg.org/A-codecs/AC3/Canyon-5.1-48khz-448kbit.ac3">Cany
 and the the ogg file <a
 href="http://download.blender.org/peach/trailer/trailer_1080p.ogg">trailer_1080p.ogg</a>
 using conventional, img, audio and video tag. We use MutationObserver to monitor and detect changes in the DOM and decode seamlessly these formats. </p>
+  <p>The browser is given the first try. The observer steps in only when an element cannot be decoded, or when a
+    <code>&lt;video&gt;</code> has found nothing but its sound: a file the browser reads is left to it, and the solver is not
+    even fetched. A <code>force</code> attribute on the element decodes it in the pipeline from the start.</p>
   <p>From mm_solver 1.0.14 on, the observer names no filter: the solver looks for those a file needs in the <a
     href="https://registry.bevara.ddns.net">registry</a> while it runs, and the lists below are only what it finds. The solver is the latest one of the registry. An element
     can still name its own with a <code>with</code> attribute.</p>
@@ -66,7 +69,7 @@ using conventional, img, audio and video tag. We use MutationObserver to monitor
   <img src="../test_sequences/zoltan-tasi-CLJeQCr2F_A-unsplash.jxl" use-worker>
 <p>
 
-In this image, the MutationObserver is using <a href="https://github.com/Bevara/solver">mm_solver</a> with <a href="https://github.com/Bevara/libjxl">libjxl_1</a> on :
+A browser that reads JPEG XL shows this image itself. In any other, the MutationObserver is using <a href="https://github.com/Bevara/solver">mm_solver</a> with <a href="https://github.com/Bevara/libjxl">libjxl_1</a> on :
 
   <pre><code>&lt;img src="../test_sequences/zoltan-tasi-CLJeQCr2F_A-unsplash.jxl" / &gt;
 </code></pre>

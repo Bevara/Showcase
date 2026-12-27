@@ -273,6 +273,14 @@
     }
   }
 
+  /* What the element shows: its src, data-url for a canvas, which has no such
+   * attribute, or the first <source> of a player. */
+  function sourceOf(el) {
+    if (el instanceof HTMLCanvasElement) return el.getAttribute("data-url");
+    const child = el instanceof HTMLMediaElement && el.querySelector("source[src]");
+    return el.getAttribute("src") || (child ? child.getAttribute("src") : null);
+  }
+
   /* el_with: the accessors, or null to let the solver find them */
   async function decode(el, el_using, el_with) {
     let js = null;
@@ -292,9 +300,8 @@
     }
 
     // Set source
-    let src = el.getAttribute("src");
+    let src = sourceOf(el);
     if (el instanceof HTMLCanvasElement){
-      src = el.getAttribute("data-url"); // canvas is using a special attribute since its not standard
       el.setAttribute("id", "canvas"); //FIXME : This is only for the demo
     }
 
@@ -373,27 +380,73 @@
     for (const attr of Array.from(el.attributes)) {
       upgraded.setAttribute(attr.name, attr.value);
     }
+    upgraded.setAttribute("src", sourceOf(el));
     upgraded.setAttribute("is", "universal-video_1");
     upgraded.setAttribute("using", using);
     /* a tag that names a registry and no accessor looks for them itself */
     if (with_list) upgraded.setAttribute("with", with_list);
-    /* The solver and the accessors come from the registry; force keeps the
-     * decode in the pipeline even where the browser could play the source. */
+    /* The solver and the accessors come from the registry. The browser has had
+     * its try on the plain element: force spares a second one. */
     upgraded.setAttribute("registry", REGISTRY);
     upgraded.setAttribute("force", "");
     el.replaceWith(upgraded);
   }
 
-  new MutationObserver(mutations => mutations.forEach(mutation => mutation.addedNodes.forEach(el => {
-    const kind = el instanceof HTMLImageElement || el instanceof HTMLPictureElement ? "image"
-      : el instanceof HTMLAudioElement ? "audio" : el instanceof HTMLVideoElement ? "video"
-        : el instanceof HTMLCanvasElement ? "canvas" : null;
-    if (!kind) return;
-    SOLVER.then(solver => {
+  const kindOf = el => el instanceof HTMLImageElement ? "image"
+    : el instanceof HTMLAudioElement ? "audio" : el instanceof HTMLVideoElement ? "video"
+      : el instanceof HTMLCanvasElement ? "canvas" : null;
+
+  /* The browser is given the first try, as the universal tags do: the solver
+   * is only fetched once the element reports that it cannot decode its source.
+   * The listener stays until then, so a src set or changed later is covered.
+   * A <video> that has only found its sound failed too: Chrome reads the
+   * Vorbis of an Ogg file, not its Theora, and reports no error.
+   * "force" on the element decodes at once; a canvas has no native decoder. */
+  function onNativeFailure(el, kind) {
+    return new Promise(resolve => {
+      if (el.hasAttribute("force") || kind === "canvas") return resolve();
+      const failed = () => {
+        el.removeEventListener("error", onError, true);
+        el.removeEventListener("loadedmetadata", onMetadata);
+        resolve();
+      };
+      const onMetadata = () => { if (kind === "video" && !el.videoWidth) failed(); };
+      const onError = e => {
+        if (e.target === el) return failed();
+        /* one <source> was refused: the element fails with the last of them,
+         * and says so in networkState only, just after this event */
+        setTimeout(() => { if (el.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) failed(); }, 0);
+      };
+      el.addEventListener("error", onError, true);
+      el.addEventListener("loadedmetadata", onMetadata);
+      /* it failed before anyone listened */
+      if (kind === "image") {
+        if (el.getAttribute("src") && el.complete) el.decode().catch(failed);
+      } else if (el.error || (sourceOf(el) && el.networkState === HTMLMediaElement.NETWORK_NO_SOURCE)) failed();
+      else if (el.readyState >= HTMLMediaElement.HAVE_METADATA) onMetadata();
+    });
+  }
+
+  /* Each element once: the parser reports a node and may report its parent. */
+  const seen = new WeakSet();
+  function watch(el) {
+    const kind = kindOf(el);
+    if (!kind || seen.has(el)) return;
+    seen.add(el);
+    if (el.getAttribute("is")) return;                            // a universal tag does all this itself
+    if (kind === "canvas" && !el.getAttribute("data-url")) return; // a canvas of the page's own
+    onNativeFailure(el, kind).then(() => SOLVER).then(solver => {
+      if (!sourceOf(el)) return;
       /* an element that names its accessors keeps them */
       const named = el.getAttribute("with");
       if (kind === "video") upgradeToUniversalVideo(el, solver.name, named || (solver.deferVideo ? null : ACCESSORS.video));
-      else decode(el, solver.name, named || (solver.defer ? null : ACCESSORS[kind]));
-    }, () => { });      // said once, above
+      else return decode(el, solver.name, named || (solver.defer ? null : ACCESSORS[kind]));
+    }).catch(() => { });      // said once, above
+  }
+
+  new MutationObserver(mutations => mutations.forEach(mutation => mutation.addedNodes.forEach(node => {
+    if (node.nodeType !== Node.ELEMENT_NODE) return;
+    watch(node);
+    node.querySelectorAll("img, audio, video, canvas").forEach(watch);   // inserted with their parent
   }))).observe(document.documentElement, { subtree: true, childList: true });
 }());
