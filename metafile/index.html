@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Display WMF and EMF drawings</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            color: #0b3d91;
+        }
+
+        code {
+            background: #eee;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+        }
+
+        img[is="universal-img_1"] {
+            display: block;
+            max-width: 768px;
+            max-height: 512px;
+            width: auto;
+            height: auto;
+        }
+
+        table {
+            width: 300px;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .total-row {
+            border-top: 2px solid black;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Display WMF and EMF drawings using the &lt;img&gt; tag</h1>
+    <p>WMF and EMF are the drawings of Windows: the equations, charts and clip art of older office documents are kept in them. A small filter reads their records and writes them as SVG, and lunasvg draws it, as it does with an SVG file.</p>
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="chart.emf" using="mm_solver_minimal_1.0.9" with="metafile_1;lunasvg_1" alt="EMF chart: a filled curve with its axes and a legend" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="equation.wmf" using="mm_solver_minimal_1.0.9" with="metafile_1;lunasvg_1" alt="WMF equation with a tall brace, a fraction and a root" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="plan.wmf" using="mm_solver_minimal_1.0.9" with="metafile_1;lunasvg_1" alt="WMF plan with hatches, dashes and a round picture" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="signs.emf" using="mm_solver_minimal_1.0.9" with="metafile_1;lunasvg_1" alt="EMF drawing with turned shapes, a region, a pattern and texts" />
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://github.com/sammycage/lunasvg">lunasvg</a> draws the SVG. It is by Samuel Ugochukwu. Licence: MIT.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="chart.emf" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/metafile">metafile_1</a>;<a href="https://github.com/Bevara/lunasvg">lunasvg_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="equation.wmf" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/metafile">metafile_1</a>;<a href="https://github.com/Bevara/lunasvg">lunasvg_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="plan.wmf" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/metafile">metafile_1</a>;<a href="https://github.com/Bevara/lunasvg">lunasvg_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="signs.emf" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/metafile">metafile_1</a>;<a href="https://github.com/Bevara/lunasvg">lunasvg_1</a>"&gt; &lt;/img&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>The specifications of the test sequence are : </p>
+    <table>
+        <colgroup>
+            <col>
+            <col>
+        </colgroup>
+        <tbody>
+            <tr>
+                <td>Format</td>
+                <td>Four drawings that were written record by record for these tests: two EMF files of 900&times;600 units, a WMF file with the header that gives its size and one without it</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>metafile_1&nbsp;24&nbsp;KB, lunasvg_1&nbsp;314&nbsp;KB<br>339 KB in all, compressed</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_minimal_1.0.9, 378 KB</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>
+</body>
+
+</html>
