@@ -18,20 +18,20 @@
 <body>
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Play Windows Media Audio using the &lt;audio&gt; tag</h1>
-    <p>Windows Media Audio versions 1 and 2 in ASF (<code>.wma</code>), decoded to 16-bit PCM by <a href="https://github.com/Bevara/libwma">libwma_1</a>, built on the fixed-point libwma of <a href="https://www.rockbox.org">Rockbox</a>. Checked against ffmpeg's decoder, an independent floating-point implementation: every sample within 1 on the 16-bit scale, 2 on WMA v1 at 44.1 kHz. WMA Pro, Lossless and Voice are other codecs and are not read.</p>
+    <p>Windows Media Audio versions 1 and 2 in ASF (<code>.wma</code>), opened by <a href="https://github.com/Bevara/asfdmx">asfdmx_1</a> and decoded to 16-bit PCM by <a href="https://github.com/Bevara/libwma">libwma_1</a>, built on the fixed-point libwma of <a href="https://www.rockbox.org">Rockbox</a>. Checked against ffmpeg's decoder, an independent floating-point implementation: every sample within 1 on the 16-bit scale, 2 on WMA v1 at 44.1 kHz. WMA Pro, Lossless and Voice are other codecs and are not read.</p>
     <table>
         <tbody>
         <tr>
             <td>WMA v2<br><small>44.1 kHz stereo, 128 kbit/s, 5 s</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="testcard_v2_44k_stereo.wma" using="mm_solver_minimal_1.0.9" with="libwma_1" controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="testcard_v2_44k_stereo.wma" using="mm_solver_minimal_1.0.9" with="asfdmx_1;libwma_1" controls></audio></td>
         </tr>
         <tr>
             <td>WMA v2<br><small>16 kHz mono, 24 kbit/s, 5 s</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="testcard_v2_16k_mono.wma" using="mm_solver_minimal_1.0.9" with="libwma_1" controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="testcard_v2_16k_mono.wma" using="mm_solver_minimal_1.0.9" with="asfdmx_1;libwma_1" controls></audio></td>
         </tr>
         <tr>
             <td>WMA v1<br><small>22.05 kHz stereo, 32 kbit/s, 5 s</small></td>
-            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="testcard_v1_22k_stereo.wma" using="mm_solver_minimal_1.0.9" with="libwma_1" controls></audio></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="testcard_v1_22k_stereo.wma" using="mm_solver_minimal_1.0.9" with="asfdmx_1;libwma_1" controls></audio></td>
         </tr>
         </tbody>
     </table>
@@ -42,7 +42,7 @@
 
     <h2>Code snippet</h2>
     <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" src="testcard_v2_44k_stereo.wma" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
-        with="<a href="https://github.com/Bevara/libwma">libwma_1</a>" controls&gt; &lt;/audio&gt;
+        with="<a href="https://github.com/Bevara/asfdmx">asfdmx_1</a>;<a href="https://github.com/Bevara/libwma">libwma_1</a>" controls&gt; &lt;/audio&gt;
 </code></pre>
     <h2> Specifications : </h2>
     <p>The test sequences are cut from the same recording and encoded by ffmpeg's wmav1 and wmav2 encoders (test_signals/tools/gen_wma_samples.sh).</p>
@@ -54,7 +54,7 @@
             </tr>
             <tr>
                 <td>Filters</td>
-                <td>libwma_1&nbsp;57&nbsp;KB, compressed</td>
+                <td>asfdmx_1&nbsp;4&nbsp;KB, libwma_1&nbsp;55&nbsp;KB<br>58 KB in all, compressed</td>
             </tr>
             <tr>
                 <td>Solver</td>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play Windows Media Video (WMV)</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            color: #0b3d91;
+        }
+
+        code {
+            background: #eee;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+        }
+
+        table {
+            width: 300px;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .total-row {
+            border-top: 2px solid black;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play Windows Media Video (WMV) using the &lt;video&gt; tag</h1>
+    <p>Windows Media files filled computers and web sites for ten years, and no browser plays them. Here <a href="https://github.com/Bevara/asfdmx">asfdmx_1</a> opens the file, in 4 KB, and hands each stream to the filter that decodes it: <a href="https://github.com/Bevara/ffmpeg-vc1">ffmpeg-vc1_1</a> for WMV 9 and VC-1, <a href="https://github.com/Bevara/ffmpeg-msmpeg4">ffmpeg-msmpeg4_1</a> for WMV 7 and 8 and for the MPEG-4 of Microsoft, which the first DivX files hold too, and <a href="https://github.com/Bevara/libwma">libwma_1</a> for the sound. Only those that a file needs are loaded.</p>
+    <table style="width: auto">
+        <tbody>
+        <tr>
+            <td>WMV 9 and WMA 2<br><small>346 x 260, 10 s, NASA, 2008</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="wmv9_wma2.wmv" using="mm_solver_1.0.18" with="asfdmx_1;ffmpeg-vc1_1;libwma_1;mp4mx_1;libx264_1" use-worker controls width=320></video></td>
+        </tr>
+        <tr>
+            <td>WMV 8<br><small>346 x 260, 6 s, NASA, 2006</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="wmv8.wmv" using="mm_solver_1.0.18" with="asfdmx_1;ffmpeg-msmpeg4_1;mp4mx_1;libx264_1" use-worker controls width=320></video></td>
+        </tr>
+        <tr>
+            <td>WMV 7 and WMA 1<br><small>320 x 240, 3 s</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="wmv7_wma1.wmv" using="mm_solver_1.0.18" with="asfdmx_1;ffmpeg-msmpeg4_1;libwma_1;mp4mx_1;libx264_1" use-worker controls width=320></video></td>
+        </tr>
+        <tr>
+            <td>Microsoft MPEG-4 version 3<br><small>320 x 240, 3 s, in ASF</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="msmpeg4v3.asf" using="mm_solver_1.0.18" with="asfdmx_1;ffmpeg-msmpeg4_1;libwma_1;mp4mx_1;libx264_1" use-worker controls width=320></video></td>
+        </tr>
+        <tr>
+            <td>DivX 3<br><small>320 x 240, 3 s, in AVI</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="divx3.avi" using="mm_solver_1.0.18" with="avidmx_1;ffmpeg-msmpeg4_1;mp4mx_1;libx264_1" use-worker controls width=320></video></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://ffmpeg.org/">FFmpeg</a>, of which only the VC-1, WMV and Microsoft MPEG-4 decoders are built. Licence: LGPL 2.1 or later.</li>
+        <li><a href="https://www.rockbox.org/">Rockbox</a> decodes the sound. This free firmware for music players adapted the WMA decoder of FFmpeg. Licence: GPL 2 or later.</li>
+        <li><a href="https://www.videolan.org/developers/x264.html">x264</a> encodes the pictures again, for the browser. Licence: GPL 2 or later.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" src="wmv9_wma2.wmv" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.18</a>"
+        with="<a href="https://github.com/Bevara/asfdmx">asfdmx_1</a>;<a href="https://github.com/Bevara/ffmpeg-vc1">ffmpeg-vc1_1</a>;<a href="https://github.com/Bevara/libwma">libwma_1</a>;<a href="https://github.com/Bevara/mp4mx">mp4mx_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>" use-worker controls&gt; &lt;/video&gt;
+</code></pre>
+    <p>VC-1 is read from MP4 files and transport streams too, with <code>isobmff_1</code> or <code>mpegdmx_1</code> in the place of <code>asfdmx_1</code>. WMA Pro, Lossless and Voice are decoded by <a href="https://github.com/Bevara/ffmpeg-wmapro">ffmpeg-wmapro_1</a>.</p>
+    <h2> Specifications : </h2>
+    <p>The first two are cut from videos of NASA/Goddard Space Flight Center, in the public domain: <a href="https://svs.gsfc.nasa.gov/3595">Sentinels of the Heliosphere</a> and <a href="https://svs.gsfc.nasa.gov/3354">27 Storms: Arlene to Zeta</a>. The others are synthetic, and were encoded with ffmpeg. Files protected by DRM are not read. Windows Media is a trademark of Microsoft.</p>
+    <table>
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>5</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>asfdmx_1&nbsp;4&nbsp;KB, ffmpeg-vc1_1&nbsp;181&nbsp;KB, libwma_1&nbsp;55&nbsp;KB, mp4mx_1&nbsp;206&nbsp;KB, libx264_1&nbsp;265&nbsp;KB, ffmpeg-msmpeg4_1&nbsp;150&nbsp;KB, avidmx_1&nbsp;21&nbsp;KB<br>880 KB in all, compressed</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_1.0.18, 1.6 MB</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-audio_1.js"></script>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-video_1.js"></script>
+</body>
+
+</html>
