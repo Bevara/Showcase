@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Display STL, OBJ, PLY, glTF, 3MF, FBX, USDZ, LAZ, E57 and CIF 3D models</title>
+    <title>Display STL, OBJ, PLY, glTF, 3MF, FBX, USDZ, COLLADA, OFF, LAZ, E57, PCD, CIF, PDB and SDF 3D models</title>
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <style>
         body {
@@ -58,7 +58,7 @@
 <body>
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Display 3D models using the &lt;img&gt; tag</h1>
-    <p>The formats of 3D printing, scanning and real-time graphics: STL, Wavefront OBJ, PLY, glTF 2.0, 3MF, FBX, USD (USDZ), the laser surveys of LAS, LAZ and E57, and the crystals and proteins of CIF. The model is read and drawn in software, from one fixed point of view, into an ordinary picture: no WebGL, and nothing to interact with - to turn the models by hand, see <a href="../mesh3d-canvas/">the same ones in a canvas</a>. Drawn here with <a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>, which reads STL, OBJ and PLY; each other format has a small filter of its own, loaded only for its files.</p>
+    <p>The formats of 3D printing, scanning and real-time graphics: STL, Wavefront OBJ, PLY, glTF 2.0, 3MF, FBX, USD (USDZ), COLLADA, OFF, the clouds of points of LAS, LAZ, E57, PCD, PTX and PTS, the crystals and proteins of CIF, and the molecules of PDB, MOL, SDF, MOL2 and XYZ. The model is read and drawn in software, from one fixed point of view, into an ordinary picture: no WebGL, and nothing to interact with - to turn the models by hand, see <a href="../mesh3d-canvas/">the same ones in a canvas</a>. Drawn here with <a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>, which reads STL, OBJ and PLY; each other format has a small filter of its own, loaded only for its files.</p>
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="fox.glb" using="mm_solver_minimal_1.0.9" with="meshgltf_1;mesh3d_1" alt="glTF binary (GLB) model of a fox" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="knot.stl" using="mm_solver_minimal_1.0.9" with="mesh3d_1" alt="STL model with VisCAM colours" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="knot.obj" using="mm_solver_minimal_1.0.9" with="mesh3d_1" alt="Wavefront OBJ model" />
@@ -70,6 +70,11 @@
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="molecule.cif" using="mm_solver_minimal_1.0.9" with="meshcif_1;mesh3d_1" alt="CIF of a molecular crystal in its unit cell" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="park.laz" using="mm_solver_minimal_1.0.9" with="meshscan_1;mesh3d_1" alt="LAZ cloud of points of a park, measured by laser from an aircraft" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="pump.e57" using="mm_solver_minimal_1.0.9" with="meshscan_1;mesh3d_1" alt="E57 scan of a pump and its pipes" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="dna.pdb" using="mm_solver_minimal_1.0.9" with="meshmol_1;meshcif_1;mesh3d_1" alt="PDB of a piece of DNA" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="caffeine.sdf" using="mm_solver_minimal_1.0.9" with="meshmol_1;meshcif_1;mesh3d_1" alt="SDF of caffeine" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="table.pcd" using="mm_solver_minimal_1.0.9" with="meshcloud_1;mesh3d_1" alt="PCD scan of a table, in greys by the light sent back" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="knot.off" using="mm_solver_minimal_1.0.9" with="meshoff_1;mesh3d_1" alt="OFF model with colours" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="teapots.dae" using="mm_solver_minimal_1.0.9" with="meshdae_1;mesh3d_1" alt="COLLADA scene of three teapots, one of them transparent" />
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://github.com/jkuhlmann/cgltf">cgltf</a> reads glTF. It is by Johannes Kuhlmann. Licence: MIT.</li>
@@ -99,6 +104,16 @@
      with="<a href="https://github.com/Bevara/meshcif">meshcif_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
 &lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="park.laz" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
      with="<a href="https://github.com/Bevara/meshscan">meshscan_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="dna.pdb" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/meshmol">meshmol_1</a>;<a href="https://github.com/Bevara/meshcif">meshcif_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="caffeine.sdf" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/meshmol">meshmol_1</a>;<a href="https://github.com/Bevara/meshcif">meshcif_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="table.pcd" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/meshcloud">meshcloud_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="knot.off" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/meshoff">meshoff_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="teapots.dae" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/meshdae">meshdae_1</a>;<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>"&gt; &lt;/img&gt;
 </code></pre>
     <h2> Specifications : </h2>
     <p>The specifications of the test sequence are : </p>
@@ -110,11 +125,11 @@
         <tbody>
             <tr>
                 <td>Format</td>
-                <td>GLB with a texture and a skeleton: the Fox of Khronos&#39;s glTF sample assets (model CC0; rigging and animation by tomkranis, glTF conversion by @AsoboStudio and @scurest, CC BY 4.0); the same trefoil knot as a coloured binary STL, an OBJ with normals and a coloured PLY; a small room as USDZ, made of layers that reference one another; human haemoglobin (4HHB) from the Protein Data Bank (CC0) and a molecular crystal (7204732) from the Crystallography Open Database (public domain) as CIF; a coloured chain of the 3MF Consortium&#39;s samples (BSD-2-Clause, see <a href="LICENSE-3mf-samples">LICENSE-3mf-samples</a>); a textured cube saved as FBX 6.1 by 3ds Max 2009, from the tests of ufbx (MIT, see <a href="LICENSE-ufbx-samples">LICENSE-ufbx-samples</a>); a laser survey of 110,000 coloured points as LAZ, from the tests of PDAL (BSD, see <a href="LICENSE-pdal-samples">LICENSE-pdal-samples</a>); a scan of a pump and its pipes, 155,000 coloured points, as E57, from the tests of pye57 (MIT, see <a href="LICENSE-pye57-samples">LICENSE-pye57-samples</a>). All are drawn at 1024&times;768</td>
+                <td>GLB with a texture and a skeleton: the Fox of Khronos&#39;s glTF sample assets (model CC0; rigging and animation by tomkranis, glTF conversion by @AsoboStudio and @scurest, CC BY 4.0); the same trefoil knot as a coloured binary STL, an OBJ with normals and a coloured PLY; a small room as USDZ, made of layers that reference one another; human haemoglobin (4HHB) from the Protein Data Bank (CC0) and a molecular crystal (7204732) from the Crystallography Open Database (public domain) as CIF; a coloured chain of the 3MF Consortium&#39;s samples (BSD-2-Clause, see <a href="LICENSE-3mf-samples">LICENSE-3mf-samples</a>); a textured cube saved as FBX 6.1 by 3ds Max 2009, from the tests of ufbx (MIT, see <a href="LICENSE-ufbx-samples">LICENSE-ufbx-samples</a>); a laser survey of 110,000 coloured points as LAZ, from the tests of PDAL (BSD, see <a href="LICENSE-pdal-samples">LICENSE-pdal-samples</a>); a scan of a pump and its pipes, 155,000 coloured points, as E57, from the tests of pye57 (MIT, see <a href="LICENSE-pye57-samples">LICENSE-pye57-samples</a>); a piece of DNA, entry 1BNA of the Protein Data Bank (CC0); caffeine from PubChem (public domain); one point out of five of a laser scan of the Point Cloud Library (BSD 3-Clause); three teapots from the test files of assimp (BSD 3-Clause). All are drawn at 1024&times;768</td>
             </tr>
             <tr>
                 <td>Filters</td>
-                <td>meshgltf_1&nbsp;33&nbsp;KB, mesh3d_1&nbsp;17&nbsp;KB, mesh3mf_1&nbsp;19&nbsp;KB, meshfbx_1&nbsp;98&nbsp;KB, meshusd_1&nbsp;39&nbsp;KB, meshcif_1&nbsp;12&nbsp;KB, meshscan_1&nbsp;15&nbsp;KB<br>232 KB in all, compressed</td>
+                <td>meshgltf_1&nbsp;33&nbsp;KB, mesh3d_1&nbsp;17&nbsp;KB, mesh3mf_1&nbsp;19&nbsp;KB, meshfbx_1&nbsp;98&nbsp;KB, meshusd_1&nbsp;39&nbsp;KB, meshcif_1&nbsp;12&nbsp;KB, meshscan_1&nbsp;15&nbsp;KB, meshmol_1&nbsp;6&nbsp;KB, meshcloud_1&nbsp;6&nbsp;KB, meshoff_1&nbsp;4&nbsp;KB, meshdae_1&nbsp;10&nbsp;KB<br>259 KB in all, compressed</td>
             </tr>
             <tr>
                 <td>Solver</td>

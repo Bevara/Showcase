@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>STL, OBJ, PLY, glTF, 3MF, FBX, USDZ, LAZ, E57 and CIF 3D models in an interactive canvas</title>
+    <title>STL, OBJ, PLY, glTF, 3MF, FBX, USDZ, COLLADA, OFF, LAZ, E57, PCD, CIF, PDB and SDF 3D models in an interactive canvas</title>
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <style>
         body {
@@ -71,7 +71,7 @@
 <body>
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Turn a 3D model by hand in a &lt;canvas&gt;</h1>
-    <p>STL, Wavefront OBJ, PLY, glTF 2.0, 3MF, FBX, USD (USDZ), the laser surveys of LAS, LAZ and E57, and the crystals and proteins of CIF. The filter of its format reads the model (<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a> itself for STL, OBJ and PLY), and <a href="https://github.com/Bevara/mesh3d">mesh3d_1</a> builds the compositor's scene graph from it - the same nodes that an <a href="../x3d/">X3D</a> file describes - which is rendered in 3D through WebGL. <strong>Drag in the picture to turn around the model, and use the wheel to come closer.</strong> The same module also draws these models as <a href="../mesh3d/">ordinary pictures</a>, without WebGL.</p>
+    <p>STL, Wavefront OBJ, PLY, glTF 2.0, 3MF, FBX, USD (USDZ), COLLADA, OFF, the clouds of points of LAS, LAZ, E57, PCD, PTX and PTS, the crystals and proteins of CIF, and the molecules of PDB, MOL, SDF, MOL2 and XYZ. The filter of its format reads the model (<a href="https://github.com/Bevara/mesh3d">mesh3d_1</a> itself for STL, OBJ and PLY), and <a href="https://github.com/Bevara/mesh3d">mesh3d_1</a> builds the compositor's scene graph from it - the same nodes that an <a href="../x3d/">X3D</a> file describes - which is rendered in 3D through WebGL. <strong>Drag in the picture to turn around the model, and use the wheel to come closer.</strong> The same module also draws these models as <a href="../mesh3d/">ordinary pictures</a>, without WebGL.</p>
     <nav aria-label="Models">
         <a href="?model=fox.glb" data-reader="meshgltf_1">glTF (GLB)</a>
         <a href="?model=knot.stl">STL</a>
@@ -83,6 +83,11 @@
         <a href="?model=4HHB.cif" data-reader="meshcif_1">CIF</a>
         <a href="?model=park.laz" data-reader="meshscan_1">LAZ</a>
         <a href="?model=pump.e57" data-reader="meshscan_1">E57</a>
+        <a href="?model=dna.pdb" data-reader="meshmol_1;meshcif_1">PDB</a>
+        <a href="?model=caffeine.sdf" data-reader="meshmol_1;meshcif_1">SDF</a>
+        <a href="?model=table.pcd" data-reader="meshcloud_1">PCD</a>
+        <a href="?model=knot.off" data-reader="meshoff_1">OFF</a>
+        <a href="?model=teapots.dae" data-reader="meshdae_1">COLLADA</a>
     </nav>
     <canvas id="scene" is="universal-canvas_1" registry="https://registry.bevara.ddns.net" using="mm_solver_1.0.18" with="meshgltf_1;mesh3d_1" interactive width="640" height="480"></canvas>
     <script>
@@ -116,7 +121,7 @@
     <table>
         <colgroup><col><col></colgroup>
         <tbody>
-            <tr><td>Format</td><td>GLB with a texture and a skeleton: the Fox of Khronos&#39;s glTF sample assets (model CC0; rigging and animation by tomkranis, glTF conversion by @AsoboStudio and @scurest, CC BY 4.0); the same trefoil knot as a coloured binary STL, an OBJ with normals and a coloured PLY; a small room as USDZ, made of layers that reference one another; human haemoglobin (4HHB) from the Protein Data Bank (CC0) as CIF; a coloured chain of the 3MF Consortium&#39;s samples (BSD-2-Clause, see <a href="LICENSE-3mf-samples">LICENSE-3mf-samples</a>); a textured cube saved as FBX 6.1 by 3ds Max 2009, from the tests of ufbx (MIT, see <a href="LICENSE-ufbx-samples">LICENSE-ufbx-samples</a>); a laser survey of 110,000 coloured points as LAZ, from the tests of PDAL (BSD, see <a href="LICENSE-pdal-samples">LICENSE-pdal-samples</a>); a scan of a pump and its pipes, 155,000 coloured points, as E57, from the tests of pye57 (MIT, see <a href="LICENSE-pye57-samples">LICENSE-pye57-samples</a>)</td></tr>
+            <tr><td>Format</td><td>GLB with a texture and a skeleton: the Fox of Khronos&#39;s glTF sample assets (model CC0; rigging and animation by tomkranis, glTF conversion by @AsoboStudio and @scurest, CC BY 4.0); the same trefoil knot as a coloured binary STL, an OBJ with normals and a coloured PLY; a small room as USDZ, made of layers that reference one another; human haemoglobin (4HHB) from the Protein Data Bank (CC0) as CIF; a coloured chain of the 3MF Consortium&#39;s samples (BSD-2-Clause, see <a href="LICENSE-3mf-samples">LICENSE-3mf-samples</a>); a textured cube saved as FBX 6.1 by 3ds Max 2009, from the tests of ufbx (MIT, see <a href="LICENSE-ufbx-samples">LICENSE-ufbx-samples</a>); a laser survey of 110,000 coloured points as LAZ, from the tests of PDAL (BSD, see <a href="LICENSE-pdal-samples">LICENSE-pdal-samples</a>); a scan of a pump and its pipes, 155,000 coloured points, as E57, from the tests of pye57 (MIT, see <a href="LICENSE-pye57-samples">LICENSE-pye57-samples</a>); a piece of DNA, entry 1BNA of the Protein Data Bank (CC0); caffeine from PubChem (public domain); one point out of five of a laser scan of the Point Cloud Library (BSD 3-Clause); three teapots from the test files of assimp (BSD 3-Clause)</td></tr>
             <tr><td>Filters</td><td>meshgltf_1&nbsp;33&nbsp;KB, mesh3d_1&nbsp;17&nbsp;KB<br>50 KB in all, compressed</td></tr>
             <tr><td>Solver</td><td>mm_solver_1.0.18, 1.6 MB</td></tr>
         </tbody>
