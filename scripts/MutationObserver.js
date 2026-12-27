@@ -38,7 +38,7 @@
   const ACCESSORS = {
     image: "libjxl_1",
     audio: "liba52_1",
-    video: "ogg_1;vorbis_1;theora_1;isobmff_1;libx264_1;libopusenc_1",
+    video: "ogg_1;vorbis_1;theora_1;isobmff_1;mp4mx_1;libx264_1;libopusenc_1",
     canvas: "ogg_1;vorbis_1;theora_1"
   };
 
