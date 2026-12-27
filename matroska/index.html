@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play Matroska (MKV)</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            color: #0b3d91;
+        }
+
+        code {
+            background: #eee;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+        }
+
+        table {
+            width: 300px;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .total-row {
+            border-top: 2px solid black;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play Matroska (MKV) using the &lt;video&gt; and &lt;audio&gt; tags</h1>
+    <p>Matroska holds nearly any codec, and is the usual container of copies of discs. Browsers read WebM, a small part of it. Here <a href="https://github.com/Bevara/webmdmx">webmdmx_1</a> opens the file with <a href="https://github.com/mozilla/nestegg">nestegg</a> and hands each track to the filter that decodes its codec: only those that a file needs are loaded.</p>
+    <table style="width: auto">
+        <tbody>
+        <tr>
+            <td>H.264 and AAC<br><small>320 x 240, 3 s</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="h264_aac.mkv" using="mm_solver_1.0.18" with="webmdmx_1;ffmpeg-h264_1;libfaad_1;mp4mx_1;libx264_1" use-worker controls width=320></video></td>
+        </tr>
+        <tr>
+            <td>HEVC and E-AC-3<br><small>320 x 240, sound in 5.1, 3 s</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="hevc_eac3.mkv" using="mm_solver_1.0.18" with="webmdmx_1;libde265_1;ffmpeg-eac3_1;mp4mx_1;libx264_1" use-worker controls width=320></video></td>
+        </tr>
+        <tr>
+            <td>FLAC<br><small>stereo, 4 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="flac.mkv" using="mm_solver_1.0.18" with="webmdmx_1;libflac_1" use-worker controls></audio></td>
+        </tr>
+        <tr>
+            <td>Dolby TrueHD<br><small>5.1, 4 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="truehd.mkv" using="mm_solver_1.0.18" with="webmdmx_1;ffmpeg-truehd_1" use-worker controls></audio></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://github.com/mozilla/nestegg">nestegg</a>, by Mozilla, reads the container. Licence: ISC.</li>
+        <li><a href="https://ffmpeg.org/">FFmpeg</a>, of which only the H.264, E-AC-3 and TrueHD decoders are built. Licence: LGPL 2.1 or later.</li>
+        <li><a href="https://github.com/strukturag/libde265">libde265</a> decodes HEVC. Licence: LGPL 3 or later.</li>
+        <li><a href="https://github.com/knik0/faad2">FAAD2</a> decodes AAC. Licence: GPL 2 or later.</li>
+        <li><a href="https://xiph.org/flac/">libFLAC</a> decodes FLAC. Licence: BSD.</li>
+        <li><a href="https://www.videolan.org/developers/x264.html">x264</a> encodes the pictures again, for the browser. Licence: GPL 2 or later.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" src="h264_aac.mkv" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.18</a>"
+        with="<a href="https://github.com/Bevara/webmdmx">webmdmx_1</a>;<a href="https://github.com/Bevara/ffmpeg-h264">ffmpeg-h264_1</a>;<a href="https://github.com/Bevara/libfaad">libfaad_1</a>;<a href="https://github.com/Bevara/mp4mx">mp4mx_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>" use-worker controls&gt; &lt;/video&gt;
+</code></pre>
+    <p>AV1, VP8, VP9, Vorbis, Opus, MP3 and AC-3 tracks are read too, with their own filters.</p>
+    <h2> Specifications : </h2>
+    <p>The picture and the sound are synthetic, and were encoded with ffmpeg. Subtitles and chapters are not read.</p>
+    <table>
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>4</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>webmdmx_1&nbsp;11&nbsp;KB, ffmpeg-h264_1&nbsp;216&nbsp;KB, libfaad_1&nbsp;127&nbsp;KB, mp4mx_1&nbsp;206&nbsp;KB, libx264_1&nbsp;265&nbsp;KB, libde265_1&nbsp;78&nbsp;KB, ffmpeg-eac3_1&nbsp;125&nbsp;KB, libflac_1&nbsp;20&nbsp;KB, ffmpeg-truehd_1&nbsp;85&nbsp;KB<br>1.1 MB in all, compressed</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_1.0.18, 1.6 MB</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-audio_1.js"></script>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-video_1.js"></script>
+</body>
+
+</html>

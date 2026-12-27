@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play Dolby TrueHD and MLP</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            color: #0b3d91;
+        }
+
+        code {
+            background: #eee;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+        }
+
+        table {
+            width: 300px;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .total-row {
+            border-top: 2px solid black;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play Dolby TrueHD and MLP using the &lt;audio&gt; tag</h1>
+    <p>Dolby TrueHD is the lossless sound of Blu-ray discs, and MLP, its elder, that of DVD-Audio. No browser plays them. Here <a href="https://github.com/Bevara/ffmpeg-truehd">ffmpeg-truehd_1</a> decodes both with the decoders of <a href="https://ffmpeg.org/">FFmpeg</a>, built alone, from raw streams, from Matroska files with <a href="https://github.com/Bevara/webmdmx">webmdmx_1</a>, from MP4 files with <a href="https://github.com/Bevara/isobmff">isobmff_1</a> and from the transport streams of discs with <a href="https://github.com/Bevara/mpegdmx">mpegdmx_1</a>.</p>
+    <table style="width: auto">
+        <tbody>
+        <tr>
+            <td>5.1, raw stream<br><small>TrueHD, 24 bits, 4 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="surround_5.1.thd" using="mm_solver_1.0.18" with="ffmpeg-truehd_1" use-worker controls></audio></td>
+        </tr>
+        <tr>
+            <td>5.1, with its AC-3 version<br><small>as on a Blu-ray disc, 4 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="surround_disc.thd" using="mm_solver_1.0.18" with="ffmpeg-truehd_1" use-worker controls></audio></td>
+        </tr>
+        <tr>
+            <td>Stereo at 96 kHz<br><small>MLP, 16 bits, 4 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="stereo_96k.mlp" using="mm_solver_1.0.18" with="ffmpeg-truehd_1" use-worker controls></audio></td>
+        </tr>
+        <tr>
+            <td>5.1, in Matroska<br><small>TrueHD, 24 bits, 4 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="truehd.mkv" using="mm_solver_1.0.18" with="ffmpeg-truehd_1;webmdmx_1" use-worker controls></audio></td>
+        </tr>
+        <tr>
+            <td>5.1, in MP4<br><small>TrueHD, 24 bits, 4 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="surround.mp4" using="mm_solver_1.0.18" with="ffmpeg-truehd_1;isobmff_1" use-worker controls></audio></td>
+        </tr>
+        <tr>
+            <td>Stereo, in a transport stream<br><small>TrueHD, 24 bits, 4 s</small></td>
+            <td><audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="stereo.m2ts" using="mm_solver_1.0.18" with="ffmpeg-truehd_1;mpegdmx_1" use-worker controls></audio></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://ffmpeg.org/">FFmpeg</a>, of which only the TrueHD and MLP decoders are built. Licence: LGPL 2.1 or later.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" src="surround_5.1.thd" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.18</a>"
+        with="<a href="https://github.com/Bevara/ffmpeg-truehd">ffmpeg-truehd_1</a>" use-worker controls&gt; &lt;/audio&gt;
+</code></pre>
+    <p>For raw streams, the smaller <code>mm_solver_minimal_1.0.9</code> is enough.</p>
+    <h2> Specifications : </h2>
+    <p>The sound is synthetic, one tune per channel, and was encoded with ffmpeg. Both formats are lossless, and the samples are those that went in, played in 16 bits. The objects of Dolby Atmos are not rendered: the channels they are carried in are played. Dolby TrueHD and Dolby Atmos are trademarks of Dolby Laboratories, which licenses these formats.</p>
+    <table>
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>6</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>ffmpeg-truehd_1&nbsp;85&nbsp;KB, webmdmx_1&nbsp;11&nbsp;KB, isobmff_1&nbsp;158&nbsp;KB, mpegdmx_1&nbsp;31&nbsp;KB<br>285 KB in all, compressed</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_1.0.18, 1.6 MB</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-audio_1.js"></script>
+</body>
+
+</html>
