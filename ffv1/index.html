@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play FFV1 archives</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play FFV1 archives using the &lt;video&gt; tag</h1>
+    <p>FFV1 keeps every sample of a picture as it was, in a third to a half of its size. National archives, libraries and television stations store their digitised films and tapes with it, mostly in Matroska with uncompressed sound. No browser plays it. <a href="https://github.com/Bevara/webmdmx">webmdmx_1</a> opens the Matroska file and <a href="https://github.com/Bevara/avidmx">avidmx_1</a> the AVI one, <a href="https://github.com/Bevara/ffmpeg-ffv1">ffmpeg-ffv1_1</a> decodes the pictures, whatever their depth and colours, and <a href="https://github.com/Bevara/libx264">libx264_1</a> encodes them in the H.264 that browsers know.</p>
+    <table>
+        <tbody>
+        <tr>
+            <td>4:2:2, 10 bits, 640x360, with sound on 24 bits, in Matroska<br><small>the way digitised tapes are kept: each picture alone, in slices that carry a checksum</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="archive_422_10bit.mkv" using="mm_solver_1.0.18" with="webmdmx_1;ffmpeg-ffv1_1;mp4mx_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
+        </tr>
+        <tr>
+            <td>RGB, 16 bits, 480x270, in Matroska<br><small>the colours of scanned film</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="film_rgb_16bit.mkv" using="mm_solver_1.0.18" with="webmdmx_1;ffmpeg-ffv1_1;mp4mx_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
+        </tr>
+        <tr>
+            <td>4:2:0, 8 bits, 480x270, in AVI</td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="video_420.avi" using="mm_solver_1.0.18" with="avidmx_1;ffmpeg-ffv1_1;mp4mx_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://ffmpeg.org/">FFmpeg</a> is where FFV1 was born and where this decoder comes from. It was written by Michael Niedermayer and others; the format is now a standard, <a href="https://www.rfc-editor.org/rfc/rfc9043">RFC 9043</a>. Licence: LGPL 2.1 or later.</li>
+        <li><a href="https://github.com/mozilla/nestegg">nestegg</a> reads Matroska. It is developed at Mozilla. Licence: ISC.</li>
+        <li><a href="https://www.videolan.org/developers/x264.html">x264</a> encodes the video in H.264, which every browser plays. It is developed at VideoLAN. Licence: GPL 2 or later.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" force src="archive_422_10bit.mkv" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.18</a>"
+        with="<a href="https://github.com/Bevara/webmdmx">webmdmx_1</a>;<a href="https://github.com/Bevara/ffmpeg-ffv1">ffmpeg-ffv1_1</a>;<a href="https://github.com/Bevara/mp4mx">mp4mx_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>" use-worker controls&gt; &lt;/video&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>The clips are FFmpeg's <code>testsrc2</code> pattern. Before the encoding in H.264, the decoded pictures were compared with those of FFmpeg in 21 formats of pixels, from 8 to 16 bits; those shown here are reduced to 8 bits and 4:2:0.</p>
+    <table>
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>3, 1 to 2 s each</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>webmdmx_1&nbsp;12&nbsp;KB, ffmpeg-ffv1_1&nbsp;86&nbsp;KB, mp4mx_1&nbsp;206&nbsp;KB, libx264_1&nbsp;265&nbsp;KB, avidmx_1&nbsp;21&nbsp;KB<br>590 KB in all, compressed</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_1.0.18, 1.6 MB</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-video_1.js"></script>
+</body>
+</html>
