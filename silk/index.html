@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play SILK voice messages</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            color: #0b3d91;
+        }
+
+        code {
+            background: #eee;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+        }
+
+        table {
+            width: 300px;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .total-row {
+            border-top: 2px solid black;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play SILK voice messages using the &lt;audio&gt; tag</h1>
+
+    <p>SILK is the speech codec that Skype published in 2010. It became one half of Opus, but its own files (.silk, .slk) are still what WeChat and QQ use for voice messages. They are not Opus streams: the header of their frames differs, and no browser plays them. Decoded here with <a href="https://github.com/Bevara/libsilk">libsilk_1</a></p>
+
+    <audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="testcard.silk" using="mm_solver_minimal_1.0.9" with="libsilk_1" controls stats>
+    </audio>
+
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li>The SILK SDK decodes the speech. It is by Skype Limited, and its sources are kept by <a href="https://github.com/kn007/silk-v3-decoder">silk-v3-decoder</a>. Licence: BSD of three clauses, without any patent right.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" src="testcard.silk" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/libsilk">libsilk_1</a>" controls&gt; &lt;/audio&gt;
+</code></pre>
+
+    <h2> Specifications : </h2>
+
+    <p>The specifications of the test sequence are : </p>
+    <table>
+        <colgroup><col><col></colgroup>
+        <tbody>
+            <tr><td>Format</td><td>SILK version 3, a test signal</td></tr>
+            <tr><td>Audio</td><td>mono, 10 s, given at 24 kHz</td></tr>
+            <tr><td>Filters</td><td>libsilk_1&nbsp;32&nbsp;KB, compressed</td></tr>
+            <tr><td>Solver</td><td>mm_solver_minimal_1.0.9, 378 KB</td></tr>
+        </tbody>
+    </table>
+
+    <script src="https://registry.bevara.ddns.net/accessors/universal-audio_1.js"></script>
+</body>
+
+</html>

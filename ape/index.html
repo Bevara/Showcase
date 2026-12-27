@@ -53,17 +53,17 @@
 
     <p>Monkey&#39;s Audio (.ape) is a lossless codec that trades encoding speed for compression ratio - it typically beats FLAC by a few percent at the cost of much slower decoding. No browser supports it. Decoded here with <a href="https://github.com/Bevara/libape">libape_1</a>, built on the Monkey&#39;s Audio SDK itself.</p>
 
-    <audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" script-directory="./" src="ff-16b-2c-44100hz.ape" using="mm_solver_minimal_1.0.9" with="libape_1" controls stats>
+    <audio is="universal-audio_1" registry="https://registry.bevara.ddns.net" src="ff-16b-2c-44100hz.ape" using="mm_solver_minimal_1.0.9" with="libape_1" controls stats>
     </audio>
 
     <h2>The open source projects behind it</h2>
     <ul>
-        <li><a href="https://www.monkeysaudio.com/">Monkey's Audio</a> decodes the APE file. The format and its codec are by Matthew T. Ashland; this port is by <a href="https://github.com/fernandotcl/monkeys-audio">fernandotcl</a>. Licence: its own licence.</li>
+        <li><a href="https://www.monkeysaudio.com/">Monkey's Audio</a> decodes the APE file. The format and its codec are by Matthew T. Ashland; this port is by <a href="https://github.com/fernandotcl/monkeys-audio">fernandotcl</a>. Licence: its own, which allows any product to play the format.</li>
     </ul>
 
     <h2>Code snippet</h2>
     <pre><code>&lt;audio is="<a href="https://github.com/Bevara/player">universal-audio_1</a>" registry="https://registry.bevara.ddns.net" src="ff-16b-2c-44100hz.ape" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
-     with="libape_1" controls&gt; &lt;/audio&gt;
+     with="<a href="https://github.com/Bevara/libape">libape_1</a>" controls&gt; &lt;/audio&gt;
 </code></pre>
 
     <h2> Specifications : </h2>
@@ -74,7 +74,7 @@
         <tbody>
             <tr><td>Format</td><td>Monkey&#39;s Audio, normal compression</td></tr>
             <tr><td>Audio</td><td>16-bit stereo, 44.1 kHz</td></tr>
-            <tr><td>Filters</td><td>libape_1&nbsp;16&nbsp;KB, compressed</td></tr>
+            <tr><td>Filters</td><td>libape_1&nbsp;14&nbsp;KB, compressed</td></tr>
             <tr><td>Solver</td><td>mm_solver_minimal_1.0.9, 378 KB</td></tr>
         </tbody>
     </table>
