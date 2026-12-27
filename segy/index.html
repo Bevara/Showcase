@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Display SEG-Y seismic sections</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        h1,
+        h2 {
+            color: #0b3d91;
+        }
+
+        code {
+            background: #eee;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+        }
+
+        img[is="universal-img_1"] {
+            display: block;
+            max-width: 768px;
+            max-height: 512px;
+            width: auto;
+            height: auto;
+        }
+
+        table {
+            width: 300px;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .total-row {
+            border-top: 2px solid black;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Display SEG-Y seismic sections using the &lt;img&gt; tag</h1>
+    <p>SEG-Y is what seismic surveys are recorded and exchanged in: each trace is what one place of the ground sent back, and time goes down. Of a volume, the section in the middle is drawn. What goes both ways is drawn from blue to red, and what has one sign, such as a model of speeds, from violet to yellow.</p>
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="volume.sgy" using="mm_solver_minimal_1.0.9" with="segy_1" alt="SEG-Y volume: the section in the middle, layers cut by a fault" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="line_le.sgy" using="mm_solver_minimal_1.0.9" with="segy_1" alt="SEG-Y line of revision 2, little endian" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="speeds.sgy" using="mm_solver_minimal_1.0.9" with="segy_1" alt="SEG-Y model of speeds" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="shot.sgy" using="mm_solver_minimal_1.0.9" with="segy_1" alt="SEG-Y record of one shot, traces of different lengths" />
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="volume.sgy" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/segy">segy_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="line_le.sgy" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/segy">segy_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="speeds.sgy" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/segy">segy_1</a>"&gt; &lt;/img&gt;
+&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="shot.sgy" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.9</a>"
+     with="<a href="https://github.com/Bevara/segy">segy_1</a>"&gt; &lt;/img&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>The specifications of the test sequence are : </p>
+    <table>
+        <colgroup>
+            <col>
+            <col>
+        </colgroup>
+        <tbody>
+            <tr>
+                <td>Format</td>
+                <td>Four files that were computed for these tests: a volume of 21 inlines and 120 crosslines in IBM floats, a line of 300 traces in IEEE floats, low byte first, a model of speeds in 16-bit whole numbers, and a shot in 8 bits</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>segy_1&nbsp;6&nbsp;KB, compressed</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_minimal_1.0.9, 378 KB</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>
+</body>
+
+</html>
