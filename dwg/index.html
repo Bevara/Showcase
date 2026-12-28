@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Draw DWG</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Draw the DWG drawings of AutoCAD in an &lt;img&gt;</h1>
+    <p>DWG is the file of AutoCAD, and no browser shows it. A filter of 24 KB takes it apart and passes the drawing on, in memory, as DXF, to the filter that draws DXF. Nothing is sent anywhere: the file is read in this page.</p>
+    <table>
+        <tbody>
+        <tr>
+            <td>The plan of a flat<br><small>Release 2000</small></td>
+            <td><img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="plan.dwg" using="mm_solver_minimal_1.0.10" with="dwg_1;dxf_1" alt="DWG plan of a flat with its dimensions" style="max-width: 480px"></td>
+        </tr>
+        <tr>
+            <td>One of each entity<br><small>Release 2000</small></td>
+            <td><img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="entities.dwg" using="mm_solver_minimal_1.0.10" with="dwg_1;dxf_1" alt="DWG drawing with one of each entity" style="max-width: 480px"></td>
+        </tr>
+        <tr>
+            <td>Leaders and lines<br><small>Release 2018</small></td>
+            <td><img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="leader.dwg" using="mm_solver_minimal_1.0.10" with="dwg_1;dxf_1" alt="DWG drawing with leaders" style="max-width: 480px"></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://github.com/LibreCAD/libdxfrw">libdxfrw</a> is what the reader is written after. It is by Jose F. Soriano (rallaz) and its contributors. Licence: GPL 2 or later, which is that of this filter.</li>
+        <li><a href="https://github.com/DomCR/ACadSharp">ACadSharp</a> is what the reading of leaders and tables is written after. It is by Albert Domenech. Licence: MIT.</li>
+        <li><a href="https://github.com/LibreDWG/libredwg">LibreDWG</a> wrote the first two files from our DXF drawings, and has the third one among its tests. It is a GNU project. Licence: GPL 3 or later.</li>
+        <li><a href="https://github.com/nothings/stb">stb</a> draws the text: a small single-file library by Sean Barrett. Licence: MIT or public domain.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="plan.dwg" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.10</a>"
+        with="<a href="https://github.com/Bevara/dwg">dwg_1</a>;<a href="https://github.com/Bevara/dxf">dxf_1</a>"&gt;
+</code></pre>
+    <p>Releases 13 to 2018 are read. Solids are not drawn, nor the pictures that a drawing refers to.</p>
+    <h2> Specifications : </h2>
+    <p>Three drawings, of 29, 23 and 34 KB, drawn 1600 pixels wide.</p>
+    <table>
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>plan.dwg, entities.dwg, leader.dwg</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>dwg_1&nbsp;22&nbsp;KB, dxf_1&nbsp;139&nbsp;KB<br>161 KB in all, compressed</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_minimal_1.0.10, 380 KB</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>
+</body>
+</html>
