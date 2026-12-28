@@ -58,8 +58,10 @@
 <body>
     <a href="javascript:history.back()">&larr; Back</a>
     <h1>Display 3D models using the &lt;img&gt; tag</h1>
-    <p>The formats of 3D printing, scanning and real-time graphics: STL, Wavefront OBJ, PLY, glTF 2.0, 3MF, FBX, USD (USDZ), COLLADA, OFF, the mechanical parts and assemblies of STEP and IGES, the clouds of points of LAS, LAZ, E57, PCD, PTX and PTS, the crystals and proteins of CIF, and the molecules of PDB, MOL, SDF, MOL2 and XYZ. The model is read and drawn in software, from one fixed point of view, into an ordinary picture: no WebGL, and nothing to interact with - to turn the models by hand, see <a href="../mesh3d-canvas/">the same ones in a canvas</a>. Drawn here with <a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>, which reads STL, OBJ and PLY; each other format has a small filter of its own, loaded only for its files.</p>
+    <p>The formats of 3D printing, scanning and real-time graphics: STL, Wavefront OBJ, PLY, glTF 2.0 (also compressed, with Draco or meshopt), 3MF, FBX, USD (USDZ), COLLADA, OFF, the mechanical parts and assemblies of STEP and IGES, the clouds of points of LAS, LAZ, E57, PCD, PTX and PTS, the crystals and proteins of CIF, and the molecules of PDB, MOL, SDF, MOL2 and XYZ. The model is read and drawn in software, from one fixed point of view, into an ordinary picture: no WebGL, and nothing to interact with - to turn the models by hand, see <a href="../mesh3d-canvas/">the same ones in a canvas</a>. Drawn here with <a href="https://github.com/Bevara/mesh3d">mesh3d_1</a>, which reads STL, OBJ and PLY; each other format has a small filter of its own, loaded only for its files.</p>
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="fox.glb" using="mm_solver_minimal_1.0.10" with="meshgltf_1;mesh3d_1" alt="glTF binary (GLB) model of a fox" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="truck-draco.glb" using="mm_solver_minimal_1.0.10" with="meshgltf_1;meshdraco_1;mesh3d_1" alt="glTF model of a delivery truck, compressed with Draco" />
+    <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="cubes-meshopt.glb" using="mm_solver_minimal_1.0.10" with="meshgltf_1;meshopt_1;mesh3d_1" alt="glTF model of rows of cubes, each compressed with meshopt in its own way" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="knot.stl" using="mm_solver_minimal_1.0.10" with="mesh3d_1" alt="STL model with VisCAM colours" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="knot.obj" using="mm_solver_minimal_1.0.10" with="mesh3d_1" alt="Wavefront OBJ model" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="knot.ply" using="mm_solver_minimal_1.0.10" with="mesh3d_1" alt="PLY model with colours" />
@@ -78,9 +80,12 @@
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="assembly.igs" using="mm_solver_minimal_1.0.10" with="meshiges_1;meshstep_1;mesh3d_1" alt="IGES file of the same assembly" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="knot.off" using="mm_solver_minimal_1.0.10" with="meshoff_1;mesh3d_1" alt="OFF model with colours" />
     <img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="teapots.dae" using="mm_solver_minimal_1.0.10" with="meshdae_1;mesh3d_1" alt="COLLADA scene of three teapots, one of them transparent" />
+    <p>The truck is by Cesium (CC BY 4.0) and the cubes by Arseny Kapoulkine (CC0), both from the samples of Khronos.</p>
     <h2>The open source projects behind it</h2>
     <ul>
         <li><a href="https://github.com/jkuhlmann/cgltf">cgltf</a> reads glTF. It is by Johannes Kuhlmann. Licence: MIT.</li>
+        <li><a href="https://github.com/google/draco">Draco</a> decompresses the geometry of a glTF. It is by Google. Licence: Apache 2.0.</li>
+        <li><a href="https://github.com/zeux/meshoptimizer">meshoptimizer</a> does it for the other compression of glTF. It is by Arseny Kapoulkine. Licence: MIT.</li>
         <li><a href="https://github.com/ufbx/ufbx">ufbx</a> reads FBX. It is by Samuli Raivio. Licence: MIT.</li>
         <li><a href="https://github.com/hobuinc/laz-perf">laz-perf</a> is what the LAZ decoder is written after, with LASzip. They are by Uday Verma and Hobu, Inc., and by rapidlasso. Licence: Apache 2.0.</li>
         <li><a href="https://github.com/nothings/stb">stb_image</a> reads the textures of the models. It is a single-file library by Sean Barrett. Licence: MIT or public domain.</li>
@@ -136,7 +141,7 @@
             </tr>
             <tr>
                 <td>Filters</td>
-                <td>meshgltf_1&nbsp;33&nbsp;KB, mesh3d_1&nbsp;17&nbsp;KB, mesh3mf_1&nbsp;19&nbsp;KB, meshfbx_1&nbsp;98&nbsp;KB, meshusd_1&nbsp;39&nbsp;KB, meshcif_1&nbsp;12&nbsp;KB, meshscan_1&nbsp;15&nbsp;KB, meshmol_1&nbsp;6&nbsp;KB, meshcloud_1&nbsp;6&nbsp;KB, meshstep_1&nbsp;31&nbsp;KB, meshiges_1&nbsp;20&nbsp;KB, meshoff_1&nbsp;4&nbsp;KB, meshdae_1&nbsp;10&nbsp;KB<br>309 KB in all, compressed</td>
+                <td>meshgltf_1&nbsp;35&nbsp;KB, mesh3d_1&nbsp;17&nbsp;KB, meshdraco_1&nbsp;38&nbsp;KB, meshopt_1&nbsp;4&nbsp;KB, mesh3mf_1&nbsp;19&nbsp;KB, meshfbx_1&nbsp;98&nbsp;KB, meshusd_1&nbsp;39&nbsp;KB, meshcif_1&nbsp;12&nbsp;KB, meshscan_1&nbsp;15&nbsp;KB, meshmol_1&nbsp;6&nbsp;KB, meshcloud_1&nbsp;6&nbsp;KB, meshstep_1&nbsp;31&nbsp;KB, meshiges_1&nbsp;20&nbsp;KB, meshoff_1&nbsp;4&nbsp;KB, meshdae_1&nbsp;10&nbsp;KB<br>353 KB in all, compressed</td>
             </tr>
             <tr>
                 <td>Solver</td>
