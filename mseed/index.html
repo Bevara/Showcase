@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Draw miniSEED</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Draw the records of seismometers in an &lt;img&gt;</h1>
+    <p>miniSEED is how the seismometers of the world send what they record. A filter of 6 KB reads it and draws each channel on the same time.</p>
+    <table>
+        <tbody>
+        <tr>
+            <td>miniSEED 2<br><small>the earthquake of Chile of 27 February 2010, felt in Alaska</small></td>
+            <td><img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="chile2010.mseed" using="mm_solver_minimal_1.0.10" with="mseed_1" alt="Three curves of an earthquake" style="max-width: 480px"></td>
+        </tr>
+        <tr>
+            <td>miniSEED 3<br><small>the same hour</small></td>
+            <td><img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="chile2010.mseed3" using="mm_solver_minimal_1.0.10" with="mseed_1" alt="The same three curves" style="max-width: 480px"></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li>The files are tests of <a href="https://github.com/EarthScope/libmseed">libmseed</a>, by EarthScope. Licence: Apache 2.0.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="chile2010.mseed" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.10</a>"
+        with="<a href="https://github.com/Bevara/mseed">mseed_1</a>" use-worker&gt;
+</code></pre>
+    <p>Each channel has its own scale, written next to its name.</p>
+    <h2> Specifications : </h2>
+    <p>Station IU.COLA, three channels, one hour.</p>
+    <table>
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>chile2010.mseed, chile2010.mseed3</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>mseed_1&nbsp;6&nbsp;KB, compressed</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_minimal_1.0.10, 380 KB</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>
+</body>
+</html>

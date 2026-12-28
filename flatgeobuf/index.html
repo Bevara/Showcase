@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Draw FlatGeobuf</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Draw FlatGeobuf maps in an &lt;img&gt;</h1>
+    <p>FlatGeobuf is a compact format for maps. A filter of 5 KB reads it and passes it on, in memory, to the filter that draws GeoJSON.</p>
+    <table>
+        <tbody>
+        <tr>
+            <td>The countries of the world<br><small></small></td>
+            <td><img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="countries.fgb" using="mm_solver_minimal_1.0.10" with="flatgeobuf_1;geomap_1" alt="A map of the world" style="max-width: 480px"></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li>The map is a test file of <a href="https://github.com/flatgeobuf/flatgeobuf">FlatGeobuf</a>, by Björn Harrtell, made from Natural Earth. Licence: BSD 2-Clause.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="countries.fgb" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.10</a>"
+        with="<a href="https://github.com/Bevara/flatgeobuf">flatgeobuf_1</a>;<a href="https://github.com/Bevara/geomap">geomap_1</a>" use-worker&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>179 countries, 206 KB.</p>
+    <table>
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>countries.fgb</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>flatgeobuf_1&nbsp;4&nbsp;KB, geomap_1&nbsp;82&nbsp;KB<br>86 KB in all, compressed</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_minimal_1.0.10, 380 KB</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>
+</body>
+</html>

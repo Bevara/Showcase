@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Draw HGT and DTED</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Draw the relief of the Earth in an &lt;img&gt;</h1>
+    <p>HGT files, from the SRTM mission of the space shuttle, and DTED files are nothing but heights. A filter of 3 KB gives them colours and shadows.</p>
+    <table>
+        <tbody>
+        <tr>
+            <td>HGT<br><small>Mount Rainier, and Mount Adams further south</small></td>
+            <td><img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="N46W122.hgt" using="mm_solver_minimal_1.0.10" with="relief_1" alt="Two volcanoes seen from above" style="max-width: 480px"></td>
+        </tr>
+        <tr>
+            <td>DTED level 1<br><small>the north of Denali, in Alaska</small></td>
+            <td><img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="denali.dt1" using="mm_solver_minimal_1.0.10" with="relief_1" alt="Mountains of Alaska seen from above" style="max-width: 480px"></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li>The heights are those of the U.S. Geological Survey, in the public domain.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="N46W122.hgt" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.10</a>"
+        with="<a href="https://github.com/Bevara/relief">relief_1</a>" use-worker&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>1201 x 1201 and 601 x 1201 heights.</p>
+    <table>
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>N46W122.hgt, denali.dt1</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>relief_1&nbsp;3&nbsp;KB, compressed</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_minimal_1.0.10, 380 KB</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>
+</body>
+</html>
