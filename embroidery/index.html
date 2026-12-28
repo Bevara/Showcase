@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Embroidery files in the browser</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>See embroidery files in a &lt;img&gt;</h1>
+    <p>The files of embroidery machines hold the places where the needle goes down. This filter of 10 KB reads eleven of their formats (PES, PEC, DST, DSB, U01, EXP, JEF, SEW, XXX, VP3 and HUS) and draws every stitch as a piece of thread. Here is the same flower, as six machines take it.</p>
+    <table>
+        <tbody>
+        <tr>
+            <td>Brother PES<br><small>with the colours of the threads</small></td>
+            <td><img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="flower.pes" using="mm_solver_minimal_1.0.10" with="embroidery_1" alt="A flower sewn in five threads, from a Brother PES file" style="max-width: 480px"></td>
+        </tr>
+        <tr>
+            <td>Tajima DST<br><small>the most common one, without colours: the player makes them up</small></td>
+            <td><img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="flower.dst" using="mm_solver_minimal_1.0.10" with="embroidery_1" alt="A flower sewn in five threads, from a Tajima DST file" style="max-width: 480px"></td>
+        </tr>
+        <tr>
+            <td>Janome JEF<br><small>threads by their number</small></td>
+            <td><img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="flower.jef" using="mm_solver_minimal_1.0.10" with="embroidery_1" alt="A flower sewn in five threads, from a Janome JEF file" style="max-width: 480px"></td>
+        </tr>
+        <tr>
+            <td>Husqvarna Viking VP3<br><small></small></td>
+            <td><img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="flower.vp3" using="mm_solver_minimal_1.0.10" with="embroidery_1" alt="A flower sewn in five threads, from a Husqvarna Viking VP3 file" style="max-width: 480px"></td>
+        </tr>
+        <tr>
+            <td>Melco EXP<br><small>without colours</small></td>
+            <td><img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="flower.exp" using="mm_solver_minimal_1.0.10" with="embroidery_1" alt="A flower sewn in five threads, from a Melco EXP file" style="max-width: 480px"></td>
+        </tr>
+        <tr>
+            <td>Singer XXX<br><small></small></td>
+            <td><img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="flower.xxx" using="mm_solver_minimal_1.0.10" with="embroidery_1" alt="A flower sewn in five threads, from a Singer XXX file" style="max-width: 480px"></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://github.com/EmbroidePy/pyembroidery">pyembroidery</a> is what the readers are written after, and what made these files. It is by Tatarize. Licence: MIT.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="flower.pes" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.10</a>"
+        with="<a href="https://github.com/Bevara/embroidery">embroidery_1</a>"&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>A flower of 7 by 10 cm, 2,107 stitches in satin and fill.</p>
+    <table>
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>PES, DST, JEF, VP3, EXP, XXX</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>embroidery_1&nbsp;9&nbsp;KB, compressed</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_minimal_1.0.10, 380 KB</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>
+</body>
+</html>
