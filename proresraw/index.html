@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play Apple ProRes RAW</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play Apple ProRes RAW using the &lt;video&gt; tag</h1>
+    <p>ProRes RAW is what cameras record through Atomos and other recorders for Final Cut: the samples of the sensor, one colour for each place, in linear light. No browser reads it. <a href="https://github.com/Bevara/isobmff">isobmff_1</a> opens the QuickTime file, <a href="https://github.com/Bevara/proresraw">proresraw_1</a> decodes the samples and develops them - white balance, colours, curve - and <a href="https://github.com/Bevara/libx264">libx264_1</a> encodes the pictures to H.264.</p>
+    <table>
+        <tbody>
+        <tr>
+            <td>ProRes RAW, 1280x720<br><small>the default curve</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="prores_raw.mov" using="mm_solver_1.0.20" with="isobmff_1;proresraw_1;mp4mx_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
+        </tr>
+        <tr>
+            <td>ProRes RAW HQ, 648x364<br><small>its own curve and margins</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="prores_raw_hq.mov" using="mm_solver_1.0.20" with="isobmff_1;proresraw_1;mp4mx_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://ffmpeg.org/">FFmpeg</a> is where this ProRes RAW decoder comes from. It was written by Paul B Mahol and Lynne. Licence: LGPL 2.1 or later.</li>
+        <li><a href="https://www.videolan.org/developers/x264.html">x264</a> encodes the video in H.264, which every browser plays. It is developed at VideoLAN. Licence: GPL 2 or later.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" src="prores_raw.mov" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.20</a>"
+        with="<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/proresraw">proresraw_1</a>;<a href="https://github.com/Bevara/mp4mx">mp4mx_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>" use-worker controls&gt; &lt;/video&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>No free sample exists: the clips are FFmpeg's test patterns as an imaginary camera would see them, coded by <code>gen_prores_raw_samples.py</code>. Every sample of the sensor is the same as FFmpeg's, and 89&nbsp;% of them the same as those of Apple's decoder, the others 3 away on average, out of 65535. The pictures are in BT.709, 8 bits; what is above white is cut.</p>
+    <table>
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>2, 0.2 to 0.4 s each</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>isobmff_1&nbsp;158&nbsp;KB, proresraw_1&nbsp;7&nbsp;KB, mp4mx_1&nbsp;206&nbsp;KB, libx264_1&nbsp;265&nbsp;KB<br>636 KB in all, compressed</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_1.0.20, 1.6 MB</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-video_1.js"></script>
+</body>
+</html>

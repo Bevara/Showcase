@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Display Krita and OpenRaster drawings</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Display Krita and OpenRaster drawings using the &lt;img&gt; tag</h1>
+    <p>Krita (.kra) and OpenRaster (.ora, the exchange format of Krita, GIMP and MyPaint) save a drawing with its layers, and with the picture they make together. <a href="https://github.com/Bevara/kra">kra_1</a>, 2&nbsp;KB, takes that picture out, and <a href="https://github.com/Bevara/libpng">libpng_1</a> decodes it. Sketch and Procreate files show their preview the same way.</p>
+    <table>
+        <tbody>
+        <tr>
+            <td>Krita<br><small>.kra</small></td>
+            <td><img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard.kra" using="mm_solver_minimal_1.0.10" with="kra_1;libpng_1" alt="Drawing of a disc, a triangle and a line, from a Krita file" style="max-width: 480px"></td>
+        </tr>
+        <tr>
+            <td>OpenRaster<br><small>.ora</small></td>
+            <td><img is="universal-img_1" registry="https://registry.bevara.ddns.net" src="testcard.ora" using="mm_solver_minimal_1.0.10" with="kra_1;libpng_1" alt="The same drawing, from an OpenRaster file" style="max-width: 480px"></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="http://www.libpng.org/pub/png/libpng.html">libpng</a> decodes PNG. It is by Guy Eric Schalnat, Andreas Dilger, Glenn Randers-Pehrson, Cosmin Truta and others. Licence: libpng licence.</li>
+        <li><a href="https://zlib.net/">zlib</a> opens the archive. It is by Jean-loup Gailly and Mark Adler. Licence: zlib licence.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;img is="<a href="https://github.com/Bevara/player">universal-img_1</a>" registry="https://registry.bevara.ddns.net" src="testcard.kra" using="<a href="https://github.com/Bevara/solver">mm_solver_minimal_1.0.10</a>"
+        with="<a href="https://github.com/Bevara/kra">kra_1</a>;<a href="https://github.com/Bevara/libpng">libpng_1</a>"&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>The drawings are made by <code>gen_ora_samples.py</code>: the picture shown is the merged one, pixel for pixel. Drawings of the Krita project were opened too. A file saved without its merged picture shows the preview, which is smaller.</p>
+    <table>
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>2</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>kra_1&nbsp;2&nbsp;KB, libpng_1&nbsp;46&nbsp;KB<br>48 KB in all, compressed</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_minimal_1.0.10, 380 KB</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-img_1.js"></script>
+</body>
+</html>
