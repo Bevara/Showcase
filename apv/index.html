@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play APV</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play APV using the &lt;video&gt; tag</h1>
+    <p>APV (Advanced Professional Video, RFC 9924) is the recording codec of recent Samsung phones: each picture is coded on its own, lightly, with 10 to 16 bits per sample, for editing. No browser reads it. <a href="https://github.com/Bevara/isobmff">isobmff_1</a> opens MP4 and QuickTime files, <a href="https://github.com/Bevara/apv">apv_1</a> decodes the pictures and reads raw <code>.apv</code> streams, and <a href="https://github.com/Bevara/libx264">libx264_1</a> encodes them to H.264.</p>
+    <table>
+        <tbody>
+        <tr>
+            <td>4:2:2, 10 bits, 1280x720<br><small>MP4, with sound</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="apv_422_10.mp4" using="mm_solver_1.0.20" with="isobmff_1;apv_1;mp4mx_1;libx264_1;libopusenc_1" use-worker controls style="max-width: 480px"></video></td>
+        </tr>
+        <tr>
+            <td>4:4:4, 10 bits, 640x360<br><small>QuickTime, with an alpha channel</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="apv_4444_10.mov" using="mm_solver_1.0.20" with="isobmff_1;apv_1;mp4mx_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
+        </tr>
+        <tr>
+            <td>Greys, 10 bits, 642x362<br><small>raw stream</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="apv_400_10.apv" using="mm_solver_1.0.20" with="apv_1;mp4mx_1;libx264_1" use-worker controls style="max-width: 480px"></video></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://github.com/AcademySoftwareFoundation/openapv">OpenAPV</a> decodes APV. It is by Samsung Electronics, now at the Academy Software Foundation. Licence: BSD 3-clause.</li>
+        <li><a href="https://www.videolan.org/developers/x264.html">x264</a> encodes the video in H.264, which every browser plays. It is developed at VideoLAN. Licence: GPL 2 or later.</li>
+        <li><a href="https://github.com/xiph/opus">libopus</a> encodes the sound for the browser. It is developed by the Xiph.Org Foundation, with Skype, Microsoft and others. Licence: BSD 3-clause.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" src="apv_422_10.mp4" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.20</a>"
+        with="<a href="https://github.com/Bevara/isobmff">isobmff_1</a>;<a href="https://github.com/Bevara/apv">apv_1</a>;<a href="https://github.com/Bevara/mp4mx">mp4mx_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>;<a href="https://github.com/Bevara/libopusenc">libopusenc_1</a>" use-worker controls&gt; &lt;/video&gt;
+</code></pre>
+    <p>A raw <code>.apv</code> file does not need <code>isobmff_1</code>; <code>libopusenc_1</code> is for the sound, if there is any.</p>
+    <h2> Specifications : </h2>
+    <p>The clips are test patterns of FFmpeg (<code>testsrc2</code>, <code>mandelbrot</code>) through the encoder of OpenAPV (<code>gen_apv_samples.sh</code>). On 11 streams, 9 of them the conformance ones of OpenAPV, every decoded sample is the same as FFmpeg's. The pictures shown here are reduced to 8 bits and 4:2:0, and the alpha channel is dropped.</p>
+    <table>
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>3, 0.4 to 1 s each</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>isobmff_1&nbsp;158&nbsp;KB, apv_1&nbsp;15&nbsp;KB, mp4mx_1&nbsp;206&nbsp;KB, libx264_1&nbsp;265&nbsp;KB, libopusenc_1&nbsp;112&nbsp;KB<br>755 KB in all, compressed</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_1.0.20, 1.6 MB</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-video_1.js"></script>
+</body>
+</html>
