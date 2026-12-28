@@ -11,7 +11,5 @@
   ],
   "copies": {},
   "registry": {},
-  "decode": {
-    "mkv": "Loads ffdmx_1, which is not published in the registry at all, so nothing keeps it in step with the solver; it dies on a missing stub (resolved is not a function). Either ffdmx is published or the demo points at a published demultiplexer."
-  }
+  "decode": {}
 }

@@ -58,20 +58,21 @@
     <a href="javascript:history.back()">&larr; Back</a>
     <h1> Render MKV video using the <code>&lt;video&gt;</code> tag </h1>
 
-    <p>This demo shows how a DivX Plus video can be played back in modern browsers using a WebAssembly-based filter pipeline. This particular source already contains H.264/AAC, so the pipeline repackages (remuxes) rather than re-encodes.</p>
+    <p>This demo plays a DivX Plus video, H.264 and AAC in Matroska, with WebAssembly filters: the container is read, the picture and the sound are decoded, and the video is encoded again in an MP4 that every browser plays.</p>
 
-    <p><strong>Known issue:</strong> the underlying GPAC pipeline currently fails on this source ("Cannot find any filter providing encoding for c=avc" - passthrough of an already-AVC track isn't resolving the way it should). No functional test covers the Matroska/<code>ffdmx_1</code> pipeline yet, so this demo is not verified by the test suite. If your browser natively supports this file's H.264/AAC-in-Matroska content, the &lt;video&gt; tag may still appear to play - that's the browser's own built-in decoder, not this pipeline.</p>
-
-    <video is="universal-video_1" registry="https://registry.bevara.ddns.net" force script-directory="./" src="../test_sequences/Sintel_Trailer.480p.DivX_Plus_HD.mkv" using="mm_solver_1.0.20" with="ffdmx_1;mp4mx_1" use-webcodec controls></video>
+    <video is="universal-video_1" registry="https://registry.bevara.ddns.net" force script-directory="./" src="../test_sequences/Sintel_Trailer.480p.DivX_Plus_HD.mkv" using="mm_solver_1.0.20" with="webmdmx_1;ffmpeg-h264_1;libfaad_1;mp4mx_1;libx264_1" use-worker controls></video>
 
     <h2>The open source projects behind it</h2>
     <ul>
-        <li><a href="https://ffmpeg.org/">FFmpeg</a> reads the Matroska file. It is developed by a large community of volunteers. Licence: LGPL 2.1 or later.</li>
+        <li><a href="https://github.com/mozilla/nestegg">nestegg</a>, by Mozilla, reads the container. Licence: ISC.</li>
+        <li><a href="https://ffmpeg.org/">FFmpeg</a>, of which only the H.264 decoder is built. Licence: LGPL 2.1 or later.</li>
+        <li><a href="https://github.com/knik0/faad2">FAAD2</a> decodes AAC. Licence: GPL 2 or later.</li>
+        <li><a href="https://www.videolan.org/developers/x264.html">x264</a> encodes the pictures again, for the browser. Licence: GPL 2 or later.</li>
     </ul>
 
     <h2>Code snippet</h2>
 
-    <pre><code>&lt;video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="../test_sequences/Sintel_Trailer.480p.DivX_Plus_HD.mkv" using="mm_solver_1.0.20" with="ffdmx_1;mp4mx_1" use-webcodec controls&gt; &lt;/video&gt;</code></pre>
+    <pre><code>&lt;video is="universal-video_1" registry="https://registry.bevara.ddns.net" force src="../test_sequences/Sintel_Trailer.480p.DivX_Plus_HD.mkv" using="mm_solver_1.0.20" with="webmdmx_1;ffmpeg-h264_1;libfaad_1;mp4mx_1;libx264_1" use-worker controls&gt; &lt;/video&gt;</code></pre>
 
     <h2> Specifications : </h2>
 
@@ -88,7 +89,7 @@
             </tr>
             <tr>
                 <td>Filters</td>
-                <td>ffdmx_1&nbsp;707&nbsp;KB, mp4mx_1&nbsp;206&nbsp;KB<br>913 KB in all, compressed</td>
+                <td>webmdmx_1&nbsp;12&nbsp;KB, ffmpeg-h264_1&nbsp;216&nbsp;KB, libfaad_1&nbsp;127&nbsp;KB, mp4mx_1&nbsp;206&nbsp;KB, libx264_1&nbsp;265&nbsp;KB<br>826 KB in all, compressed</td>
             </tr>
             <tr>
                 <td>Duration</td>
