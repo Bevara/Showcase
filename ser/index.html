@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Play SER astronomy videos</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 2rem; background: #f9f9f9; color: #333; }
+        h1, h2 { color: #0b3d91; }
+        code { background: #eee; padding: 0.2em 0.4em; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; vertical-align: middle; }
+        small { color: #666; }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()">&larr; Back</a>
+    <h1>Play the videos of astronomers in a &lt;video&gt;</h1>
+    <p>SER is what astronomers record planets in, with thousands of uncompressed pictures to be sorted and stacked. A filter of 4 KB reads it.</p>
+    <table>
+        <tbody>
+        <tr>
+            <td>Colour sensor, 8 bits<br><small>the colours are interpolated</small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="planet_bayer_8bit.ser" using="mm_solver_1.0.20" with="ser_1;mp4mx_1;libx264_1" use-worker controls muted loop style="max-width: 480px"></video></td>
+        </tr>
+        <tr>
+            <td>Black and white, 12 bits<br><small></small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="planet_mono_12bit.ser" using="mm_solver_1.0.20" with="ser_1;mp4mx_1;libx264_1" use-worker controls muted loop style="max-width: 480px"></video></td>
+        </tr>
+        <tr>
+            <td>RGB<br><small></small></td>
+            <td><video is="universal-video_1" registry="https://registry.bevara.ddns.net" src="planet_rgb_8bit.ser" using="mm_solver_1.0.20" with="ser_1;mp4mx_1;libx264_1" use-worker controls muted loop style="max-width: 480px"></video></td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>The open source projects behind it</h2>
+    <ul>
+        <li><a href="https://www.videolan.org/developers/x264.html">x264</a> encodes the video in H.264, which every browser plays. It is developed at VideoLAN. Licence: GPL 2 or later.</li>
+    </ul>
+
+    <h2>Code snippet</h2>
+    <pre><code>&lt;video is="<a href="https://github.com/Bevara/player">universal-video_1</a>" registry="https://registry.bevara.ddns.net" src="planet_bayer_8bit.ser" using="<a href="https://github.com/Bevara/solver">mm_solver_1.0.20</a>"
+        with="<a href="https://github.com/Bevara/ser">ser_1</a>;<a href="https://github.com/Bevara/mp4mx">mp4mx_1</a>;<a href="https://github.com/Bevara/libx264">libx264_1</a>" use-worker controls&gt; &lt;/video&gt;
+</code></pre>
+    <h2> Specifications : </h2>
+    <p>320 x 180, 24 pictures of an imaginary planet, computed for this page.</p>
+    <table>
+        <tbody>
+            <tr>
+                <td>Files</td>
+                <td>planet_bayer_8bit.ser, planet_mono_12bit.ser, planet_rgb_8bit.ser</td>
+            </tr>
+            <tr>
+                <td>Filters</td>
+                <td>ser_1&nbsp;4&nbsp;KB, mp4mx_1&nbsp;206&nbsp;KB, libx264_1&nbsp;265&nbsp;KB<br>474 KB in all, compressed</td>
+            </tr>
+            <tr>
+                <td>Solver</td>
+                <td>mm_solver_1.0.20, 1.6 MB</td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="https://registry.bevara.ddns.net/accessors/universal-video_1.js"></script>
+</body>
+</html>
